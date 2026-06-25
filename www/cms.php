@@ -160,8 +160,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    /* UPDATE FACTSHEETS (CONTENT ONLY)
+    /* UPDATE FACTSHEET
     ------------------------------------------------------------------- */
+    // CONNECT EXISTING FACTSHEET
+    if (isset($_POST['add_existing_factsheet'])) {
+
+        $fid = (int)($_POST['existing_factsheet_id'] ?? 0);
+        if ($fid > 0) {
+            $query = $db->prepare("
+                INSERT IGNORE INTO question_factsheet
+                (questionID, factsheetID)
+                VALUES (?, ?)
+            ");
+            $query->execute([$qid, $fid]);
+        }
+    }
+    // CREATE NEW FACTSHEET
+    if (isset($_POST['create_factsheet'])) {
+
+        $query = $db->prepare("
+            INSERT INTO factsheets (factsheet)
+            VALUES (?)
+        ");
+        $query->execute(['']);
+        $newFid = $db->lastInsertId();
+        $query = $db->prepare("
+            INSERT INTO question_factsheet
+            (questionID, factsheetID)
+            VALUES (?, ?)
+        ");
+        $query->execute([$qid, $newFid]);
+    }
+    // UPDATE FACTSHEET CONTENT
     foreach ($_POST['factsheets'] ?? [] as $fid => $text) {
         $query = $db->prepare("
             UPDATE factsheets
@@ -171,6 +201,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $query->execute([$text, $fid]);
     }
 
+    /* UPDATE (= GO TO) EDIT PAGE
+    ------------------------------------------------------------------- */
     header("Location: cms.php?qid=$qid");
     exit;
 }
@@ -225,6 +257,19 @@ $queryFactsheet = $db->prepare("
 ");
 $queryFactsheet->execute([$qid]);
 $factsheets = $queryFactsheet->fetchAll();
+
+$queryAllFactsheets = $db->prepare("
+    SELECT f.FID, f.factsheet
+    FROM factsheets f
+    WHERE f.FID NOT IN (
+        SELECT factsheetID
+        FROM question_factsheet
+        WHERE questionID = ?
+    )
+    ORDER BY f.FID
+");
+$queryAllFactsheets->execute([$qid]);
+$allFactsheets = $queryAllFactsheets->fetchAll();
 
 /* 4. GET TOPICS
 ---------------------------------------------------------------------------- */
@@ -349,11 +394,28 @@ $selected = array_column($topics, 'TID');
 </button>
 
 
-<h2>Factsheets</h2>
+<h2>Factsheet</h2>
 
 <?php foreach ($factsheets as $f): ?>
     <textarea name="factsheets[<?= $f['FID'] ?>]"><?= htmlspecialchars($f['factsheet']) ?></textarea>
 <?php endforeach; ?>
+<select name="existing_factsheet_id">
+    <option value="">-- select factsheet --</option>
+
+    <?php foreach ($allFactsheets as $f): ?>
+        <option value="<?= $f['FID'] ?>">
+            <?= htmlspecialchars(substr(strip_tags($f['factsheet']), 0, 60)) ?>
+        </option>
+    <?php endforeach; ?>
+</select>
+
+<button type="submit" name="add_existing_factsheet" value="1">
+    Add factsheet
+</button>
+<button type="submit" name="create_factsheet" value="1">
+    + New Factsheet
+</button>
+
 
 <br><br>
 <button type="submit">Save</button>
