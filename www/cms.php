@@ -27,29 +27,56 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-/* ----------------------------------------------------------------------- - */
-/* WIP: SHOW PAIRINGS
+/* ========================================================================= */
+/* WIP: SHOW DATA (PER QID)
 ---------------------------------------------------------------------------- */
 $qid = (int)($_GET['qid'] ?? 0);
 
-$query = $db->prepare("
-    SELECT
-        q.QID,
-        q.question,
-        a.AID,
-        a.answer,
-        qaf.fitness
+/* 1. GET QUESTION
+---------------------------------------------------------------------------- */
+$queryQuestion = $db->prepare("
+    SELECT QID, question
+    FROM questions
+    WHERE QID = ?
+");
+$queryQuestion->execute([$qid]);
+$question = $queryQuestion->fetch();
+
+/* 2. GET ANSWERS + FITNESS
+---------------------------------------------------------------------------- */
+$queryAnswers = $db->prepare("
+    SELECT a.AID, a.answer, qaf.fitness
     FROM q_a_fit qaf
-    JOIN questions q ON q.QID = qaf.questionID
     JOIN answers a ON a.AID = qaf.answerID
     WHERE qaf.questionID = ?
     ORDER BY qaf.fitness DESC
 ");
+$queryAnswers->execute([$qid]);
+$answers = $queryAnswers->fetchAll();
 
-$query->execute([$qid]);
-$results = $query->fetchAll();
+/* 3. GET FACTSHEETS
+---------------------------------------------------------------------------- */
+$queryFactsheet = $db->prepare("
+    SELECT f.FID, f.factsheet
+    FROM question_factsheet qf
+    JOIN factsheets f ON f.FID = qf.factsheetID
+    WHERE qf.questionID = ?
+");
+$queryFactsheet->execute([$qid]);
+$factsheets = $queryFactsheet->fetchAll();
 
-/* ------------------------------------------------------------------------- */
+/* 4. GET TOPICS
+---------------------------------------------------------------------------- */
+$queryTopics = $db->prepare("
+    SELECT t.TID, t.topic
+    FROM question_topic qt
+    JOIN topics t ON t.TID = qt.topicID
+    WHERE qt.questionID = ?
+");
+$queryTopics->execute([$qid]);
+$topics = $queryTopics->fetchAll();
+
+/* ========================================================================= */
 ?>
 <!doctype html>
 <html>
@@ -58,18 +85,48 @@ $results = $query->fetchAll();
 </head>
 <body>
 
-<?php if (!empty($results)): ?>
-    <h1><?= htmlspecialchars($results[0]['question']) ?></h1>
-    <ul>
-        <?php foreach ($results as $row): ?>
-            <li>
-                <?= htmlspecialchars($row['answer']) ?>
-                (fitness: <?= (int)$row['fitness'] ?>)
-            </li>
+<?php if ($question): ?>
+
+    <h1><?= htmlspecialchars($question['question']) ?></h1>
+
+    <h2>Topics</h2>
+    <?php if ($topics): ?>
+        <ul>
+            <?php foreach ($topics as $t): ?>
+                <li><?= htmlspecialchars($t['topic']) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php else: ?>
+        <p>No topics</p>
+    <?php endif; ?>
+
+    <h2>Answers</h2>
+    <?php if ($answers): ?>
+        <ul>
+            <?php foreach ($answers as $a): ?>
+                <li>
+                    <?= htmlspecialchars($a['answer']) ?>
+                    (fitness: <?= (int)$a['fitness'] ?>)
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php else: ?>
+        <p>No answers</p>
+    <?php endif; ?>
+
+    <h2>Factsheets</h2>
+    <?php if ($factsheets): ?>
+        <?php foreach ($factsheets as $f): ?>
+            <div class="factsheet">
+                <?= $f['factsheet'] /* intentional HTML output */ ?>
+            </div>
         <?php endforeach; ?>
-    </ul>
+    <?php else: ?>
+        <p>No factsheets</p>
+    <?php endif; ?>
+
 <?php else: ?>
-    <p>No results found.</p>
+    <p>Question not found</p>
 <?php endif; ?>
 
 </body>
