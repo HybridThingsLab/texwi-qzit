@@ -97,6 +97,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     /* UPDATE TOPICS (RESET APPROACH)
     ------------------------------------------------------------------- */
+
+    /* UPDATE TOPICS */
     $db->prepare("DELETE FROM question_topic WHERE questionID = ?")
        ->execute([$qid]);
 
@@ -106,6 +108,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             VALUES (?, ?)
         ");
         $query->execute([$qid, $tid]);
+    }
+
+    /* ADD TOPIC */
+    if (isset($_POST['add_topic'])) {
+
+        $topicName = trim($_POST['new_topic'] ?? '');
+
+        if ($topicName !== '') {
+
+            // 1. CHECK IF TOPIC EXISTS
+            $query = $db->prepare("SELECT TID FROM topics WHERE topic = ?");
+            $query->execute([$topicName]);
+            $topic = $query->fetch();
+
+            if ($topic) {
+                $tid = $topic['TID'];
+            } else {
+                // 2. CREATE
+                $query = $db->prepare("INSERT INTO topics (topic) VALUES (?)");
+                $query->execute([$topicName]);
+                $tid = $db->lastInsertId();
+            }
+
+            // 3. LINK TO QUESTION
+            $query = $db->prepare("
+                INSERT IGNORE INTO question_topic (questionID, topicID)
+                VALUES (?, ?)
+            ");
+            $query->execute([$qid, $tid]);
+        }
     }
 
     /* UPDATE FACTSHEETS (CONTENT ONLY)
@@ -236,6 +268,9 @@ $selected = array_column($topics, 'TID');
         <?= htmlspecialchars($t['topic']) ?>
     </label><br>
 <?php endforeach; ?>
+
+<input type="text" name="new_topic" placeholder="New topic">
+<button type="submit" name="add_topic" value="1">Add topic</button>
 
 <h2>Answers</h2>
 
