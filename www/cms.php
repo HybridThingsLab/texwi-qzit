@@ -338,9 +338,8 @@ function addExistingAnswer() {
 <form method="post">
 
 <h2>Question</h2>
-<input type="text"
-       name="question"
-       value="<?= htmlspecialchars($question['question']) ?>">
+<textarea name="question"><?=
+ htmlspecialchars($question['question']) ?></textarea>
 
 <h2>Topics</h2>
 
@@ -367,10 +366,8 @@ $selected = array_column($topics, 'TID');
 <div id="answersContainer">
 <?php foreach ($answers as $a): ?>
     <div>
-        <input type="text"
-               name="answers[<?= $a['AID'] ?>][text]"
-               value="<?= htmlspecialchars($a['answer']) ?>">
-
+        <textarea name="answers[<?= $a['AID'] ?>][text]"><?=
+         htmlspecialchars($a['answer']) ?></textarea>
         <input type="number"
                name="answers[<?= $a['AID'] ?>][fitness]"
                value="<?= (int)$a['fitness'] ?>">
@@ -381,7 +378,8 @@ $selected = array_column($topics, 'TID');
 
 <?php for ($i = 0; $i < 3; $i++): ?>
     <div>
-        <input type="text" name="new_answers[<?= $i ?>][text]" placeholder="new answer">
+        <textarea name="new_answers[<?= $i ?>][text]"
+         placeholder="new answer"></textarea>
         <input type="number" name="new_answers[<?= $i ?>][fitness]" value="0">
     </div>
 <?php endfor; ?>
