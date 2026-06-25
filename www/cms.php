@@ -31,6 +31,26 @@ error_reporting(E_ALL);
 $qid = (int)($_GET['qid'] ?? 0);
 
 /* ========================================================================= */
+/* CREATE NEW QUESTION
+============================================================================ */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' &&
+    isset($_POST['create_question'])) {
+
+    // CREATE NEW QUESTION
+    $query = $db->prepare("
+        INSERT INTO questions (question)
+        VALUES ('')
+    ");
+    $query->execute();
+
+    $newQid = $db->lastInsertId();
+
+    // redirect directly into editor
+    header("Location: cms.php?qid=$newQid");
+    exit;
+}
+
+/* ========================================================================= */
 /* POST DATA
 ============================================================================ */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -102,7 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $db->prepare("DELETE FROM question_topic WHERE questionID = ?")
        ->execute([$qid]);
 
-    foreach ($_POST['topics'] as $tid) {
+    foreach ($_POST['topics'] ?? [] as $tid) {
         $query = $db->prepare("
             INSERT INTO question_topic (questionID, topicID)
             VALUES (?, ?)
@@ -142,7 +162,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     /* UPDATE FACTSHEETS (CONTENT ONLY)
     ------------------------------------------------------------------- */
-    foreach ($_POST['factsheets'] as $fid => $text) {
+    foreach ($_POST['factsheets'] ?? [] as $fid => $text) {
         $query = $db->prepare("
             UPDATE factsheets
             SET factsheet = ?
@@ -218,6 +238,19 @@ $queryTopics->execute([$qid]);
 $topics = $queryTopics->fetchAll();
 
 /* ========================================================================= */
+if (!$question) {
+?>
+<!doctype html>
+<html>
+<body>
+    <h1>Question not found</h1>
+    <p>No question exists with QID <?= $qid ?>.</p>
+</body>
+</html>
+<?php
+    exit;
+}
+/* ========================================================================= */
 ?>
 <!doctype html>
 <html>
@@ -244,6 +277,12 @@ function addExistingAnswer() {
 </script>
 </head>
 <body>
+
+<form method="post">
+    <button type="submit" name="create_question" value="1">
+        + New Question
+    </button>
+</form>
 
 <form method="post">
 
