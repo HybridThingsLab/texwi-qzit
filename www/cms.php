@@ -46,21 +46,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     /* UPDATE ANSWERS
     ------------------------------------------------------------------- */
-    foreach ($_POST['answers'] as $aid => $data) {
 
-        $query = $db->prepare("
-            UPDATE answers
-            SET answer = ?
-            WHERE AID = ?
-        ");
-        $query->execute([$data['text'], $aid]);
+    /*  ADD FROM EXISTING ANSWERS */
+    if (isset($_POST['add_existing'])) {
 
-        $query = $db->prepare("
-            UPDATE q_a_fit
-            SET fitness = ?
-            WHERE questionID = ? AND answerID = ?
-        ");
-        $query->execute([$data['fitness'], $qid, $aid]);
+        $aid = (int)($_POST['existing_answer_id'] ?? 0);
+        $fitness = 100;
+
+        if ($aid > 0) {
+            $query = $db->prepare("
+                INSERT INTO q_a_fit (questionID, answerID, fitness)
+                VALUES (?, ?, ?)
+                ON DUPLICATE KEY UPDATE fitness = VALUES(fitness)
+            ");
+            $query->execute([$qid, $aid, $fitness]);
+        }
+    }
+
+    /* EDIT EXISTING ANSWERS */
+    foreach ($_POST['answers'] ?? [] as $aid => $data) {
+
+        $text = trim($data['text']);
+        if ($text === '') {
+        // DELETE ANSWER AND CONNECTION
+            $db->prepare("DELETE FROM q_a_fit WHERE questionID = ? AND answerID = ?")
+               ->execute([$qid, $aid]);
+            continue;
+        }
+        $db->prepare("UPDATE answers SET answer = ? WHERE AID = ?")
+           ->execute([$text, $aid]);
+        $db->prepare("UPDATE q_a_fit SET fitness = ? WHERE questionID = ? AND answerID = ?")
+           ->execute([(int)$data['fitness'], $qid, $aid]);
+    }
+
+    /* NEW ANSWERS */
+    foreach ($_POST['new_answers'] ?? [] as $new) {
+
+        $text = trim($new['text'] ?? '');
+        if ($text === '') continue;
+        // INSERT ANSWER
+        $db->prepare("INSERT INTO answers (answer) VALUES (?)")
+           ->execute([$text]);
+        $newAid = $db->lastInsertId();
+        // CONNECT TO QUESTION
+        $db->prepare("
+            INSERT INTO q_a_fit (questionID, answerID, fitness)
+            VALUES (?, ?, ?)
+        ")->execute([$qid, $newAid, (int)$new['fitness']]);
     }
 
     /* UPDATE TOPICS (RESET APPROACH)
@@ -118,6 +150,19 @@ $queryAnswers = $db->prepare("
 $queryAnswers->execute([$qid]);
 $answers = $queryAnswers->fetchAll();
 
+$queryAllAnswers = $db->prepare("
+    SELECT a.AID, a.answer
+    FROM answers a
+    WHERE a.AID NOT IN (
+        SELECT answerID
+        FROM q_a_fit
+        WHERE questionID = ?
+    )
+    ORDER BY a.answer
+");
+$queryAllAnswers->execute([$qid]);
+$allAnswers = $queryAllAnswers->fetchAll();
+
 /* 3. GET FACTSHEETS
 ---------------------------------------------------------------------------- */
 $queryFactsheet = $db->prepare("
@@ -146,6 +191,25 @@ $topics = $queryTopics->fetchAll();
 <html>
 <head>
     <meta charset="utf-8">
+<script>
+function addExistingAnswer() {
+    const select = document.getElementById('existingAnswerSelect');
+    const aid = select.value;
+    const text = select.options[select.selectedIndex].text;
+
+    if (!aid) return;
+
+    const container = document.getElementById('answersContainer');
+
+    const div = document.createElement('div');
+    div.innerHTML = `
+        <input type="text" name="answers[${aid}][text]" value="${text}">
+        <input type="number" name="answers[${aid}][fitness]" value="0">
+    `;
+
+    container.appendChild(div);
+}
+</script>
 </head>
 <body>
 
@@ -175,6 +239,7 @@ $selected = array_column($topics, 'TID');
 
 <h2>Answers</h2>
 
+<div id="answersContainer">
 <?php foreach ($answers as $a): ?>
     <div>
         <input type="text"
@@ -186,6 +251,29 @@ $selected = array_column($topics, 'TID');
                value="<?= (int)$a['fitness'] ?>">
     </div>
 <?php endforeach; ?>
+<p><small>Leave empty to remove from question</small></p>
+</div>
+
+<?php for ($i = 0; $i < 3; $i++): ?>
+    <div>
+        <input type="text" name="new_answers[<?= $i ?>][text]" placeholder="new answer">
+        <input type="number" name="new_answers[<?= $i ?>][fitness]" value="0">
+    </div>
+<?php endfor; ?>
+
+<select name="existing_answer_id">
+    <option value="">-- select answer --</option>
+    <?php foreach ($allAnswers as $a): ?>
+        <option value="<?= $a['AID'] ?>">
+            <?= htmlspecialchars($a['answer']) ?>
+        </option>
+    <?php endforeach; ?>
+</select>
+
+<button type="submit" name="add_existing" value="1">
+    Add existing answer
+</button>
+
 
 <h2>Factsheets</h2>
 
