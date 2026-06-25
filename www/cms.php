@@ -166,39 +166,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['add_existing_factsheet'])) {
 
         $fid = (int)($_POST['existing_factsheet_id'] ?? 0);
+        $db->prepare("
+            DELETE FROM question_factsheet
+            WHERE questionID = ?
+        ")->execute([$qid]);
         if ($fid > 0) {
-            $query = $db->prepare("
-                INSERT IGNORE INTO question_factsheet
+            $db->prepare("
+                INSERT INTO question_factsheet
                 (questionID, factsheetID)
                 VALUES (?, ?)
-            ");
-            $query->execute([$qid, $fid]);
+            ")->execute([$qid, $fid]);
         }
     }
     // CREATE NEW FACTSHEET
     if (isset($_POST['create_factsheet'])) {
 
-        $query = $db->prepare("
+        $db->prepare("
             INSERT INTO factsheets (factsheet)
             VALUES (?)
-        ");
-        $query->execute(['']);
+        ")->execute(['']);
         $newFid = $db->lastInsertId();
-        $query = $db->prepare("
+        $db->prepare("
+            DELETE FROM question_factsheet
+            WHERE questionID = ?
+        ")->execute([$qid]);
+
+        $db->prepare("
             INSERT INTO question_factsheet
             (questionID, factsheetID)
             VALUES (?, ?)
-        ");
-        $query->execute([$qid, $newFid]);
+        ")->execute([$qid, $newFid]);
     }
     // UPDATE FACTSHEET CONTENT
-    foreach ($_POST['factsheets'] ?? [] as $fid => $text) {
-        $query = $db->prepare("
+    if (isset($_POST['factsheet_id'], $_POST['factsheet_text'])) {
+
+        $db->prepare("
             UPDATE factsheets
             SET factsheet = ?
             WHERE FID = ?
-        ");
-        $query->execute([$text, $fid]);
+        ")->execute([
+            $_POST['factsheet_text'],
+            (int)$_POST['factsheet_id']
+        ]);
     }
 
     /* UPDATE (= GO TO) EDIT PAGE
@@ -254,9 +263,11 @@ $queryFactsheet = $db->prepare("
     FROM question_factsheet qf
     JOIN factsheets f ON f.FID = qf.factsheetID
     WHERE qf.questionID = ?
+    LIMIT 1
 ");
 $queryFactsheet->execute([$qid]);
-$factsheets = $queryFactsheet->fetchAll();
+$factsheet = $queryFactsheet->fetch();
+$currentFactsheetId = $factsheet['FID'] ?? 0;
 
 $queryAllFactsheets = $db->prepare("
     SELECT f.FID, f.factsheet
@@ -396,9 +407,13 @@ $selected = array_column($topics, 'TID');
 
 <h2>Factsheet</h2>
 
-<?php foreach ($factsheets as $f): ?>
-    <textarea name="factsheets[<?= $f['FID'] ?>]"><?= htmlspecialchars($f['factsheet']) ?></textarea>
-<?php endforeach; ?>
+<?php if ($factsheet): ?>
+    <input type="hidden"
+           name="factsheet_id"
+           value="<?= $factsheet['FID'] ?>">
+    <textarea name="factsheet_text"><?= htmlspecialchars($factsheet['factsheet']) ?></textarea><br>
+<?php endif; ?>
+
 <select name="existing_factsheet_id">
     <option value="">-- select factsheet --</option>
 
@@ -409,15 +424,15 @@ $selected = array_column($topics, 'TID');
     <?php endforeach; ?>
 </select>
 
-<button type="submit" name="add_existing_factsheet" value="1">
-    Add factsheet
-</button>
-<button type="submit" name="create_factsheet" value="1">
-    + New Factsheet
+<button type="submit" name="add_existing_factsheet">
+    Use factsheet
 </button>
 
+<button type="submit" name="create_factsheet">
+    New factsheet
+</button>
 
-<br><br>
+<br><br><br><br><br><br>
 <button type="submit">Save</button>
 
 </form>
