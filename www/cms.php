@@ -68,19 +68,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ------------------------------------------------------------------- */
 
     /*  ADD FROM EXISTING ANSWERS */
-    if (isset($_POST['add_existing'])) {
+    $aid = (int)($_POST['existing_answer_id'] ?? 0);
+    $fitness = 100;
 
-        $aid = (int)($_POST['existing_answer_id'] ?? 0);
-        $fitness = 100;
-
-        if ($aid > 0) {
-            $query = $db->prepare("
-                INSERT INTO q_a_fit (questionID, answerID, fitness)
-                VALUES (?, ?, ?)
-                ON DUPLICATE KEY UPDATE fitness = VALUES(fitness)
-            ");
-            $query->execute([$qid, $aid, $fitness]);
-        }
+    if ($aid > 0) {
+        $query = $db->prepare("
+            INSERT INTO q_a_fit (questionID, answerID, fitness)
+            VALUES (?, ?, ?)
+            ON DUPLICATE KEY UPDATE fitness = VALUES(fitness)
+        ");
+        $query->execute([$qid, $aid, $fitness]);
     }
 
     /* EDIT EXISTING ANSWERS */
@@ -163,14 +160,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     /* UPDATE FACTSHEET
     ------------------------------------------------------------------- */
     // CONNECT EXISTING FACTSHEET
-    if (isset($_POST['add_existing_factsheet'])) {
-
+    if (isset($_POST['existing_factsheet_id'])) {
         $fid = (int)($_POST['existing_factsheet_id'] ?? 0);
-        $db->prepare("
-            DELETE FROM question_factsheet
-            WHERE questionID = ?
-        ")->execute([$qid]);
         if ($fid > 0) {
+            $db->prepare("
+                DELETE FROM question_factsheet
+                WHERE questionID = ?
+            ")->execute([$qid]);
             $db->prepare("
                 INSERT INTO question_factsheet
                 (questionID, factsheetID)
@@ -209,7 +205,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             (int)$_POST['factsheet_id']
         ]);
     }
-
     /* UPDATE (= GO TO) EDIT PAGE
     ------------------------------------------------------------------- */
     header("Location: cms.php?qid=$qid");
