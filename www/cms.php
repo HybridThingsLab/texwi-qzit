@@ -1,8 +1,8 @@
 <?php
 
-/* ----------------------------------------------------------------------- - */
+/* ========================================================================= */
 /* CONNECT TO DATABASE
----------------------------------------------------------------------------- */
+============================================================================ */
 require __DIR__ . '/../inc/database.php';
 
 try {
@@ -21,16 +21,80 @@ try {
     die("Database connection failed: " . $e->getMessage());
 
 }
-/* ------------------------------------------------------------------------- */
+/* ========================================================================= */
 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-/* ========================================================================= */
-/* WIP: SHOW DATA (PER QID)
----------------------------------------------------------------------------- */
+
 $qid = (int)($_GET['qid'] ?? 0);
+
+/* ========================================================================= */
+/* POST DATA
+============================================================================ */
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    /* UPDATE QUESTION
+    ------------------------------------------------------------------- */
+    $query = $db->prepare("
+        UPDATE questions
+        SET question = ?
+        WHERE QID = ?
+    ");
+    $query->execute([$_POST['question'], $qid]);
+
+    /* UPDATE ANSWERS
+    ------------------------------------------------------------------- */
+    foreach ($_POST['answers'] as $aid => $data) {
+
+        $query = $db->prepare("
+            UPDATE answers
+            SET answer = ?
+            WHERE AID = ?
+        ");
+        $query->execute([$data['text'], $aid]);
+
+        $query = $db->prepare("
+            UPDATE q_a_fit
+            SET fitness = ?
+            WHERE questionID = ? AND answerID = ?
+        ");
+        $query->execute([$data['fitness'], $qid, $aid]);
+    }
+
+    /* UPDATE TOPICS (RESET APPROACH)
+    ------------------------------------------------------------------- */
+    $db->prepare("DELETE FROM question_topic WHERE questionID = ?")
+       ->execute([$qid]);
+
+    foreach ($_POST['topics'] as $tid) {
+        $query = $db->prepare("
+            INSERT INTO question_topic (questionID, topicID)
+            VALUES (?, ?)
+        ");
+        $query->execute([$qid, $tid]);
+    }
+
+    /* UPDATE FACTSHEETS (CONTENT ONLY)
+    ------------------------------------------------------------------- */
+    foreach ($_POST['factsheets'] as $fid => $text) {
+        $query = $db->prepare("
+            UPDATE factsheets
+            SET factsheet = ?
+            WHERE FID = ?
+        ");
+        $query->execute([$text, $fid]);
+    }
+
+    header("Location: cms.php?qid=$qid");
+    exit;
+}
+/* ========================================================================= */
+
+/* ========================================================================= */
+/* GET DATA (PER QUESTION)
+============================================================================ */
 
 /* 1. GET QUESTION
 ---------------------------------------------------------------------------- */
@@ -85,49 +149,54 @@ $topics = $queryTopics->fetchAll();
 </head>
 <body>
 
-<?php if ($question): ?>
+<form method="post">
 
-    <h1><?= htmlspecialchars($question['question']) ?></h1>
+<h2>Question</h2>
+<input type="text"
+       name="question"
+       value="<?= htmlspecialchars($question['question']) ?>">
 
-    <h2>Topics</h2>
-    <?php if ($topics): ?>
-        <ul>
-            <?php foreach ($topics as $t): ?>
-                <li><?= htmlspecialchars($t['topic']) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php else: ?>
-        <p>No topics</p>
-    <?php endif; ?>
+<h2>Topics</h2>
 
-    <h2>Answers</h2>
-    <?php if ($answers): ?>
-        <ul>
-            <?php foreach ($answers as $a): ?>
-                <li>
-                    <?= htmlspecialchars($a['answer']) ?>
-                    (fitness: <?= (int)$a['fitness'] ?>)
-                </li>
-            <?php endforeach; ?>
-        </ul>
-    <?php else: ?>
-        <p>No answers</p>
-    <?php endif; ?>
+<?php
+$allTopics = $db->query("SELECT * FROM topics")->fetchAll();
+$selected = array_column($topics, 'TID');
+?>
 
-    <h2>Factsheets</h2>
-    <?php if ($factsheets): ?>
-        <?php foreach ($factsheets as $f): ?>
-            <div class="factsheet">
-                <?= $f['factsheet'] /* intentional HTML output */ ?>
-            </div>
-        <?php endforeach; ?>
-    <?php else: ?>
-        <p>No factsheets</p>
-    <?php endif; ?>
+<?php foreach ($allTopics as $t): ?>
+    <label>
+        <input type="checkbox"
+               name="topics[]"
+               value="<?= $t['TID'] ?>"
+               <?= in_array($t['TID'], $selected) ? 'checked' : '' ?>>
+        <?= htmlspecialchars($t['topic']) ?>
+    </label><br>
+<?php endforeach; ?>
 
-<?php else: ?>
-    <p>Question not found</p>
-<?php endif; ?>
+<h2>Answers</h2>
+
+<?php foreach ($answers as $a): ?>
+    <div>
+        <input type="text"
+               name="answers[<?= $a['AID'] ?>][text]"
+               value="<?= htmlspecialchars($a['answer']) ?>">
+
+        <input type="number"
+               name="answers[<?= $a['AID'] ?>][fitness]"
+               value="<?= (int)$a['fitness'] ?>">
+    </div>
+<?php endforeach; ?>
+
+<h2>Factsheets</h2>
+
+<?php foreach ($factsheets as $f): ?>
+    <textarea name="factsheets[<?= $f['FID'] ?>]"><?= htmlspecialchars($f['factsheet']) ?></textarea>
+<?php endforeach; ?>
+
+<br><br>
+<button type="submit">Save</button>
+
+</form>
 
 </body>
 </html>
