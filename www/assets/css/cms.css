@@ -1,0 +1,98 @@
+/* ===================================================== */
+/* RESET SOME COMMON BROWSER DEFAULTS
+======================================================== */
+*, *::before, *::after {
+  margin: 0; 
+  padding: 0;
+  box-sizing: border-box;
+}
+/* ===================================================== */
+/* BASIC/GLOBAL STUFF
+======================================================== */
+html { background-color: #000000; }
+body {
+  padding: 1%;
+  padding-bottom: 15vh;
+}
+/* ===================================================== */
+/* Q/A BACKEND
+======================================================== */
+body {
+  background-color: #ffffff;
+}
+body, div.save {
+  max-width: 50rem;
+}
+h2 {
+  margin-top: 2vh;
+}
+.qa.cms div {
+  display: grid;
+  grid-template-columns: 89% 10%;
+  gap: 0 1%;
+}
+textarea {
+  resize: vertical;
+  overflow: auto;
+}
+input,
+button,
+select,
+textarea,
+div > a {
+  padding: 1vw;
+  padding-top: .5vw;
+  margin-top: .5vw;
+}
+/* ===================================================== */
+/* INPUT TYPES
+-------------------------------------------------------- */
+/* QUESTION
+-------------------------------------------------------- */
+textarea.question {
+  width: 100%;
+  font-size: 1.5em;
+  min-height: 5em;
+}
+/* ANSWERS
+-------------------------------------------------------- */
+div.answers {
+  width: 100%;
+}
+.answers textarea {
+  min-height: 4em;
+}
+.answers input {
+}
+div.answers.new,
+div.answers.select {
+  margin-top: 1em;
+}
+.qa.cms div.button {
+  grid-template-columns: 69% 30%;
+
+}
+.answers select {
+  width: 100%;
+}
+.answers p.info {
+  font-size: .8em;
+  margin-top: .5em;
+}
+/* FACTSHEET
+-------------------------------------------------------- */
+textarea.factsheet {
+  min-height: 20em;
+}
+/* SAVE
+-------------------------------------------------------- */
+div.save {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 102%;
+  height: 10vh;
+  padding: 1%;
+  background-color: #44ff00d4;
+}
+/* ----------------------------------------------------- */

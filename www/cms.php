@@ -294,8 +294,8 @@ if (!$question) {
 <!doctype html>
 <html>
 <body>
-    <h1>Question not found</h1>
-    <p>No question exists with QID <?= $qid ?>.</p>
+    <h1>Frage nicht gefunden :)</h1>
+    <p>Es existiert keine Frage mit der  QID <?= $qid ?>.</p>
 </body>
 </html>
 <?php
@@ -307,6 +307,7 @@ if (!$question) {
 <html>
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 function addExistingAnswer() {
     const select = document.getElementById('existingAnswerSelect');
@@ -326,23 +327,24 @@ function addExistingAnswer() {
     container.appendChild(div);
 }
 </script>
+<link rel="stylesheet" href="/assets/css/cms.css" />
 </head>
-<body>
+<body class="cms qa">
 
 <form method="post">
     <button type="submit" name="create_question" value="1">
-        + New Question
+        + Neue Frage anlegen
     </button>
 </form>
 
 <form method="post">
 
-<h2>Question</h2>
-<textarea name="question"><?=
+<textarea name="question"
+          placeholder="Hier die Frage eingeben"
+          class="question"><?=
  htmlspecialchars($question['question']) ?></textarea>
 
-<h2>Topics</h2>
-
+<h2>Themengebiete</h2>
 <?php
 $allTopics = $db->query("SELECT * FROM topics")->fetchAll();
 $selected = array_column($topics, 'TID');
@@ -358,75 +360,78 @@ $selected = array_column($topics, 'TID');
     </label><br>
 <?php endforeach; ?>
 
-<input type="text" name="new_topic" placeholder="New topic">
-<button type="submit" name="add_topic" value="1">Add topic</button>
+<input type="text" name="new_topic" placeholder="Neues Themengebiet">
+<button type="submit" name="add_topic" value="1">anlegen</button>
 
-<h2>Answers</h2>
-
-<div id="answersContainer">
+<h2>Antworten</h2>
+<div class="answers">
 <?php foreach ($answers as $a): ?>
-    <div>
-        <textarea name="answers[<?= $a['AID'] ?>][text]"><?=
+        <textarea name="answers[<?= $a['AID'] ?>][text]"
+         placeholder="Antwort wird entfernt"><?=
          htmlspecialchars($a['answer']) ?></textarea>
         <input type="number"
                name="answers[<?= $a['AID'] ?>][fitness]"
                value="<?= (int)$a['fitness'] ?>">
-    </div>
 <?php endforeach; ?>
-<p><small>Leave empty to remove from question</small></p>
+<?php if ($answers): ?>
+<p class="info">Text löschen um Antwort hier  zu entfernen (wird NICHT gelöscht)</p>
+<?php endif; ?>
 </div>
 
+<div class="answers new">
 <?php for ($i = 0; $i < 3; $i++): ?>
-    <div>
         <textarea name="new_answers[<?= $i ?>][text]"
-         placeholder="new answer"></textarea>
+         placeholder="Antwort eingeben"></textarea>
         <input type="number" name="new_answers[<?= $i ?>][fitness]" value="0">
-    </div>
 <?php endfor; ?>
+</div>
 
+<div class="answers button">
 <select name="existing_answer_id">
-    <option value="">-- select answer --</option>
+    <option value="">-- Bestehende Antworten --</option>
     <?php foreach ($allAnswers as $a): ?>
         <option value="<?= $a['AID'] ?>">
             <?= htmlspecialchars($a['answer']) ?>
         </option>
     <?php endforeach; ?>
 </select>
-
 <button type="submit" name="add_existing" value="1">
-    Add existing answer
+    hinzufügen
 </button>
-
+</div>
 
 <h2>Factsheet</h2>
-
+<div class="button">
 <?php if ($factsheet): ?>
     <input type="hidden"
            name="factsheet_id"
            value="<?= $factsheet['FID'] ?>">
-    <textarea name="factsheet_text"><?= htmlspecialchars($factsheet['factsheet']) ?></textarea><br>
+    <textarea name="factsheet_text" class="factsheet"><?=
+      htmlspecialchars($factsheet['factsheet']) ?></textarea>
 <?php endif; ?>
+<button type="submit" name="create_factsheet">
+    Neues Factsheet anlegen
+</button>
+</div>
 
-<select name="existing_factsheet_id">
-    <option value="">-- select factsheet --</option>
-
+<div class="factsheet button">
+<select name="existing_factsheet_id" class="factsheet">
+    <option value="">-- Bestehendes Factsheet auswählen --</option>
     <?php foreach ($allFactsheets as $f): ?>
         <option value="<?= $f['FID'] ?>">
             <?= htmlspecialchars(substr(strip_tags($f['factsheet']), 0, 60)) ?>
         </option>
-    <?php endforeach; ?>
+    <?PHP ENDforeach; ?>
 </select>
-
-<button type="submit" name="add_existing_factsheet">
-    Use factsheet
+<button type="submit" name="add_existing_factsheet" class="add factsheet">
+    Dieses Factsheet verwenden
 </button>
+</div>
 
-<button type="submit" name="create_factsheet">
-    New factsheet
-</button>
-
-<br><br><br><br><br><br>
+<div class="save button">
 <button type="submit">Save</button>
+<a href="">Abbrechen</a>
+</div>
 
 </form>
 
