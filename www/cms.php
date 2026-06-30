@@ -344,25 +344,6 @@ function addExistingAnswer() {
           class="question"><?=
  htmlspecialchars($question['question']) ?></textarea>
 
-<h2>Themengebiete</h2>
-<?php
-$allTopics = $db->query("SELECT * FROM topics")->fetchAll();
-$selected = array_column($topics, 'TID');
-?>
-
-<?php foreach ($allTopics as $t): ?>
-    <label>
-        <input type="checkbox"
-               name="topics[]"
-               value="<?= $t['TID'] ?>"
-               <?= in_array($t['TID'], $selected) ? 'checked' : '' ?>>
-        <?= htmlspecialchars($t['topic']) ?>
-    </label><br>
-<?php endforeach; ?>
-
-<input type="text" name="new_topic" placeholder="Neues Themengebiet">
-<button type="submit" name="add_topic" value="1">anlegen</button>
-
 <h2>Antworten</h2>
 <div class="answers">
 <?php foreach ($answers as $a): ?>
@@ -428,11 +409,28 @@ $selected = array_column($topics, 'TID');
 </button>
 </div>
 
+<h2>Themengebiete</h2>
+<?php
+$allTopics = $db->query("SELECT * FROM topics")->fetchAll();
+$selected = array_column($topics, 'TID');
+?>
+
+<?php foreach ($allTopics as $t): ?>
+    <label>
+        <input type="checkbox"
+               name="topics[]"
+               value="<?= $t['TID'] ?>"
+               <?= in_array($t['TID'], $selected) ? 'checked' : '' ?>>
+        <?= htmlspecialchars($t['topic']) ?>
+    </label><br>
+<?php endforeach; ?>
+<input type="text" name="new_topic" placeholder="Neues Themengebiet">
+<button type="submit" name="add_topic" value="1">anlegen</button>
+
 <div class="save button">
 <button type="submit">Save</button>
 <a href="">Abbrechen</a>
 </div>
-
 </form>
 
 </body>
