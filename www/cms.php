@@ -233,7 +233,6 @@ $queryAnswers = $db->prepare("
     FROM q_a_fit qaf
     JOIN answers a ON a.AID = qaf.answerID
     WHERE qaf.questionID = ?
-    ORDER BY qaf.fitness DESC
 ");
 $queryAnswers->execute([$qid]);
 $answers = $queryAnswers->fetchAll();
