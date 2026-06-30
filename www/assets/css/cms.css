@@ -63,6 +63,17 @@ div.answers {
   min-height: 4em;
 }
 .answers input {
+  text-align: center;
+}
+/* Chrome, Edge, Safari */
+.answers input[type="number"]::-webkit-outer-spin-button,
+.answers input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+/* Firefox */
+.answers input[type="number"] {
+  appearance: textfield;
 }
 div.answers.new,
 div.answers.select {

@@ -350,7 +350,8 @@ function addExistingAnswer() {
         <textarea name="answers[<?= $a['AID'] ?>][text]"
          placeholder="Antwort wird entfernt"><?=
          htmlspecialchars($a['answer']) ?></textarea>
-        <input type="number"
+        <input type="number" class="fitness"
+               min="0" max="100" step="1"
                name="answers[<?= $a['AID'] ?>][fitness]"
                value="<?= (int)$a['fitness'] ?>">
 <?php endforeach; ?>
