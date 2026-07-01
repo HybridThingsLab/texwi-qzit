@@ -50,7 +50,7 @@ button,
 select,
 textarea,
 div > a {
-  padding: 1vw;
+  padding: 10px;
   margin-top: .5vw;
 }
 .qa.cms div.button {
@@ -65,7 +65,6 @@ textarea.question {
   width: 100%;
   min-height: 5em;
   font-size: 2em;
-  line-height: 1.4;
 }
 button.new.question {
   width: 100%;
