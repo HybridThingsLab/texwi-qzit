@@ -308,6 +308,24 @@ if (!$question) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('input[type="number"]').forEach(input => {
+        function update() {
+            input.dataset.value = input.value;
+            if (input.value !== "0" && input.value !== "100") {
+                input.setCustomValidity("Bitte nur 0 oder 100 eingeben.");
+            } else {
+                input.setCustomValidity("");
+            }
+        }
+        update(); // SET INITIAL STATE
+        input.addEventListener("input", update);
+        input.addEventListener("change", () => {
+            update();
+            input.reportValidity();
+        });
+    });
+});
 function addExistingAnswer() {
     const select = document.getElementById('existingAnswerSelect');
     const aid = select.value;
