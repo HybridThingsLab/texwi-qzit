@@ -23,6 +23,13 @@ body {
 body, div.save {
   max-width: 50rem;
 }
+body,
+input,
+button,
+select,
+textarea {
+  font-family: monospace;
+}
 h2 {
   margin-top: 4vh;
 }
@@ -34,6 +41,9 @@ h2 {
 textarea {
   resize: vertical;
   overflow: auto;
+  color: #ffffff;
+  background-color: #1f1f1f;
+  border: 1px solid #1f1f1f;
 }
 input,
 button,
@@ -41,7 +51,6 @@ select,
 textarea,
 div > a {
   padding: 1vw;
-  padding-top: .5vw;
   margin-top: .5vw;
 }
 .qa.cms div.button {
@@ -54,8 +63,9 @@ div > a {
 -------------------------------------------------------- */
 textarea.question {
   width: 100%;
-  font-size: 1.5em;
   min-height: 5em;
+  font-size: 2em;
+  line-height: 1.4;
 }
 /* ANSWERS
 -------------------------------------------------------- */
@@ -64,6 +74,10 @@ div.answers {
 }
 .answers textarea {
   min-height: 4em;
+}
+.answers textarea:placeholder-shown {
+  color: #000000;
+  background-color: #ffffff;
 }
 .answers input {
   text-align: center;
@@ -101,8 +115,9 @@ div.save {
   left: 0;
   bottom: 0;
   width: 102%;
-  height: 10vh;
+  height: 12vh;
   padding: 1%;
+  padding-bottom: 4vh;
   background-color: #44ff00d4;
 }
 /* ----------------------------------------------------- */
