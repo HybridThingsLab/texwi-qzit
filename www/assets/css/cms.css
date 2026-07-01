@@ -9,18 +9,27 @@
 /* ===================================================== */
 /* BASIC/GLOBAL STUFF
 ======================================================== */
-html { background-color: #000000; }
-body {
-  padding: 1%;
-  padding-bottom: 15vh;
+html { background-color: #0e0c56; }
+@media ( min-width: 50rem ) {
+  html { padding-left: 10vw; }
+}
+footer {
+  height: 100vh;
+  background-color: #6043ee;
 }
 /* ===================================================== */
 /* Q/A BACKEND
 ======================================================== */
 body {
   background-color: #ffffff;
+  padding: 10px;
+  padding-bottom: 0;
 }
-body, div.save {
+footer, div.save {
+  width: calc(100% + 20px);
+  margin-left: -10px;
+}
+body, footer, div.save {
   max-width: 50rem;
 }
 body,
@@ -31,7 +40,11 @@ textarea {
   font-family: monospace;
 }
 h2 {
-  margin-top: 4vh;
+  margin-top: 5vh;
+  margin-bottom: .25vh;
+  padding-left: .25em;
+  font-size: 1.2em;
+  text-transform: uppercase;
 }
 .qa.cms div {
   display: grid;
@@ -57,6 +70,7 @@ textarea,
 div > a {
   padding: 10px;
   margin-top: .5vw;
+  margin-bottom: .5vw;
 }
 .qa.cms div.button {
   grid-template-columns: 69% 30%;
@@ -68,7 +82,7 @@ div > a {
 -------------------------------------------------------- */
 textarea.question {
   width: 100%;
-  min-height: 5em;
+  min-height: 7em;
   font-size: 2em;
 }
 button.new.question {
@@ -125,13 +139,11 @@ textarea.factsheet {
 /* SAVE
 -------------------------------------------------------- */
 div.save {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  width: 102%;
+  position: sticky;
   height: 12vh;
-  padding: 1%;
-  padding-bottom: 4vh;
+  bottom: 0;
+  margin-top: 4vh;
+  padding: 10px;
   background-color: #44ff00d4;
 }
 /* ----------------------------------------------------- */

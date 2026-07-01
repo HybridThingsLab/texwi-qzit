@@ -451,5 +451,7 @@ $selected = array_column($topics, 'TID');
 </div>
 </form>
 
+<footer></footer>
+
 </body>
 </html>
