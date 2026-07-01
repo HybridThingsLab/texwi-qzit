@@ -428,7 +428,7 @@ $selected = array_column($topics, 'TID');
 <button type="submit" name="add_topic" value="1">anlegen</button>
 
 <div class="save button">
-<button type="submit">Save</button>
+<button type="submit">Speichern</button>
 <a href="">Abbrechen</a>
 </div>
 </form>
