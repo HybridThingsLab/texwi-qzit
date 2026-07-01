@@ -44,6 +44,9 @@ div > a {
   padding-top: .5vw;
   margin-top: .5vw;
 }
+.qa.cms div.button {
+  grid-template-columns: 69% 30%;
+}
 /* ===================================================== */
 /* INPUT TYPES
 -------------------------------------------------------- */
@@ -78,10 +81,6 @@ div.answers {
 div.answers.new,
 div.answers.select {
   margin-top: 1em;
-}
-.qa.cms div.button {
-  grid-template-columns: 69% 30%;
-
 }
 .answers select {
   width: 100%;
