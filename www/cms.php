@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     /*  ADD FROM EXISTING ANSWERS */
     $aid = (int)($_POST['existing_answer_id'] ?? 0);
-    $fitness = 100;
+    $fitness = 0;
 
     if ($aid > 0) {
         $query = $db->prepare("
@@ -349,7 +349,7 @@ function addExistingAnswer() {
 <body class="cms qa">
 
 <form method="post">
-    <button type="submit" name="create_question" value="1">
+    <button type="submit" name="create_question" value="1" class="new question">
         + Neue Frage anlegen
     </button>
 </form>

@@ -67,6 +67,10 @@ textarea.question {
   font-size: 2em;
   line-height: 1.4;
 }
+button.new.question {
+  width: 100%;
+  margin-bottom: 2vh;
+}
 /* ANSWERS
 -------------------------------------------------------- */
 div.answers {
