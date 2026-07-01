@@ -378,9 +378,9 @@ function addExistingAnswer() {
 </div>
 
 <div class="answers new">
-<?php for ($i = 0; $i < 3; $i++): ?>
+<?php for ($i = 0; $i < max(1, 3 - count($answers)); $i++): ?>
         <textarea name="new_answers[<?= $i ?>][text]"
-         placeholder="Antwort eingeben"></textarea>
+         placeholder="Antwort hinzufügen"></textarea>
         <input type="number" name="new_answers[<?= $i ?>][fitness]" value="0">
 <?php endfor; ?>
 </div>
