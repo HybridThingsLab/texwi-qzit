@@ -9,6 +9,15 @@ require __DIR__ . '/assets/php/db.php';
 /* DECIDE + DO WHAT TO DO
 ============================================================================ */
 
+/* LIST ALL QUESTIONS
+---------------------------------------------------------------------------- */
+if (isset($_GET['qid']) && 
+    $_GET['qid'] === 'all') {
+
+    require __DIR__ . '/assets/php/cms-lsq.php';
+    exit;
+}
+
 /* Q/A BACKEND
 ---------------------------------------------------------------------------- */
 if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
@@ -16,9 +25,10 @@ if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
      isset($_POST['question']) ||
      isset($_POST['create_factsheet']))
     ) ||
-    isset($_GET['qid'])
-) {
+    isset($_GET['qid'])) {
+
     require __DIR__ . '/assets/php/cms-qa.php';
+    exit;    
 } /*
 ---------------------------------------------------------------------------- */
 
