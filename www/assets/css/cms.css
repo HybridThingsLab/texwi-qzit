@@ -38,6 +38,11 @@ h2 {
   grid-template-columns: 89% 10%;
   gap: 0 1%;
 }
+@media ( max-width: 600px ) {
+  .qa.cms div {
+    grid-template-columns: 84% 15%;
+  }
+}
 textarea {
   resize: vertical;
   overflow: auto;
