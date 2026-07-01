@@ -32,6 +32,9 @@ footer, div.save {
 body, footer, div.save {
   max-width: 50rem;
 }
+footer {
+  padding: 10px;
+}
 body,
 input,
 button,

@@ -423,7 +423,9 @@ $selected = array_column($topics, 'TID');
 </div>
 </form>
 
-<footer></footer>
+<footer>
+<a href="/cms.php?qid=all">Alle Fragen anzeigen</a>
+</footer>
 
 </body>
 </html>
