@@ -400,7 +400,7 @@ function addExistingAnswer() {
     <option value="">-- Bestehendes Factsheet auswählen --</option>
     <?php foreach ($allFactsheets as $f): ?>
         <option value="<?= $f['FID'] ?>">
-            <?= htmlspecialchars(substr(strip_tags($f['factsheet']), 0, 60)) ?>
+            <?= htmlspecialchars(substr(strip_tags($f['factsheet']), 0, 40)) ?> ...
         </option>
     <?PHP ENDforeach; ?>
 </select>
