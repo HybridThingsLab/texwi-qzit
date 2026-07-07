@@ -31,15 +31,25 @@ if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
     exit;    
 }
 
-/* ROUTE BACKEND
+/* ROUTE MANAGER
+---------------------------------------------------------------------------- */
+if (isset($_GET['rid']) && 
+    $_GET['rid'] === 'manager') {
+
+    require __DIR__ . '/assets/php/cms-routemanager.php';
+    exit;
+}
+
+/* ROUTE EDITOR
 ---------------------------------------------------------------------------- */
 if (($_SERVER['REQUEST_METHOD'] === 'POST'
     && (isset($_POST['action']))
     ) ||
     isset($_GET['rid'])) {
 
-    require __DIR__ . '/assets/php/cms-routes.php';
+    require __DIR__ . '/assets/php/cms-routeeditor.php';
     exit;    
-} /*
----------------------------------------------------------------------------- */
+}
+
+/* ------------------------------------------------------------------------- */
 

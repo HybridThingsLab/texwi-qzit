@@ -149,8 +149,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
             }
         }
-        break; /* MOVE
+        break;
+
+    /* SAVE/CREATE ROUTE
     ------------------------------------------------------------------- */
+    case 'save_route':
+
+        $routeName = trim($_POST['routeName']);
+        $shareCode = trim($_POST['shareCode']);
+        $query = $db->prepare("
+            UPDATE routes
+            SET
+                routeName = ?,
+                shareCode = ?
+            WHERE RID = ?
+        ");
+        $query->execute([
+            $routeName,
+            $shareCode,
+            $rid
+        ]);
+        break;
+
+    /* --------------------------------------------------------------- */
    }
 /* ------------------------------------------------------------------------- */
    /* NORMALIZE POSITIONS
@@ -194,6 +215,25 @@ $queryQuestions = $db->prepare("
 ");
 $queryQuestions->execute();
 $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
+
+/* GET ROUTE INFO
+---------------------------------------------------------------------------- */
+$routeInfo = [
+    'routeName' => '',
+    'shareCode' => ''
+];
+$routeExists = false;
+if ($rid > 0) {
+    $query = $db->prepare("
+        SELECT routeName, shareCode
+        FROM routes
+        WHERE RID = ?
+    ");
+    $query->execute([$rid]);
+    if ($routeInfo = $query->fetch(PDO::FETCH_ASSOC)) {
+        $routeExists = true;
+    }
+}
 
 /* LOAD EXISTING NODES
 ---------------------------------------------------------------------------- */
@@ -241,6 +281,29 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
 </style>
 </head>
 <body class="cms routes">
+
+<form method="post">
+    <label>
+        Route Name
+        <input
+            type="text"
+            name="routeName"
+            value="<?= htmlspecialchars($routeInfo['routeName']) ?>"
+            required>
+    </label>
+    <label>
+        shareCode
+        <input
+            type="text"
+            name="shareCode"
+            value="<?= htmlspecialchars($routeInfo['shareCode']) ?>"
+            required>
+    </label>
+    <button type="submit" name="action" value="save_route">
+        <?= $rid > 0 ? 'Save Route' : 'Create Route' ?>
+    </button>
+</form>
+
 
 <ol id="route">
 <?php foreach($route as $node): ?>
