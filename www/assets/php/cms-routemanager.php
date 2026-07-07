@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ");
         $query->execute([
             'Neue Route',
-            ''
+            date('ymdHis')
         ]);
 
         $rid = $db->lastInsertId();

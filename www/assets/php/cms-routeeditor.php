@@ -156,19 +156,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     case 'save_route':
 
         $routeName = trim($_POST['routeName']);
-        $shareCode = trim($_POST['shareCode']);
-        $query = $db->prepare("
-            UPDATE routes
-            SET
-                routeName = ?,
-                shareCode = ?
-            WHERE RID = ?
-        ");
-        $query->execute([
-            $routeName,
-            $shareCode,
-            $rid
-        ]);
+        $shareCode = strtolower(trim($_POST['shareCode']));
+        if (!preg_match('/^[a-z0-9_-]+$/', $shareCode)) {
+           $_SESSION['message'] = 'Der ShareCode enthält ungültige Zeichen.';
+           break;
+        }
+
+        try {
+           $query = $db->prepare("
+               UPDATE routes
+               SET
+                   routeName = ?,
+                   shareCode = ?
+               WHERE RID = ?
+           ");
+           $query->execute([
+               $routeName,
+               $shareCode,
+               $rid
+           ]);
+            //$_SESSION['message'] = 'Route gespeichert.';
+            $_SESSION['message'] = '';
+
+        } catch (PDOException $e) {
+
+           if ($e->errorInfo[1] == 1062) {
+               $_SESSION['message'] = 'Dieser ShareCode wird bereits verwendet.';
+           } else {
+               throw $e;
+           }
+        }
         break;
 
     /* --------------------------------------------------------------- */
@@ -282,6 +299,15 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body class="cms routes">
 
+<?php if (!empty($_SESSION['message'])): ?>
+<script>
+alert(<?= json_encode($_SESSION['message']) ?>);
+</script>
+<?php
+unset($_SESSION['message']);
+endif;
+?>
+
 <form method="post">
     <label>
         Route Name
@@ -295,12 +321,22 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
         shareCode
         <input
             type="text"
+            id="shareCode"
             name="shareCode"
             value="<?= htmlspecialchars($routeInfo['shareCode']) ?>"
             required>
+            <script>
+            document
+                .getElementById('shareCode')
+                .addEventListener('input', function () {
+                    this.value = this.value
+                        .toLowerCase()
+                        .replace(/[^a-z0-9_-]/g, '');
+                });
+            </script>
     </label>
     <button type="submit" name="action" value="save_route">
-        <?= $rid > 0 ? 'Save Route' : 'Create Route' ?>
+      Speichern
     </button>
 </form>
 
@@ -344,7 +380,7 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
 
 <form method="post">
 <select name="node">
-<option value="">-- Node hinzufügen --</option>
+<option value="">-- Node wählen --</option>
     <optgroup label="Fragen">
         <?php foreach ($allQuestions as $question): ?>
             <option value="question:<?= (int)$question['QID'] ?>">
@@ -358,7 +394,7 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
     </optgroup>
 </select>
     <button type="submit" name="action" value="add_node">
-        Add
+        Hinzufügen
     </button>
 </form>
 
