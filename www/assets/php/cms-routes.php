@@ -5,52 +5,212 @@
 /* ========================================================================= */
 /* POST DATA
 ============================================================================ */
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+/* ------------------------------------------------------------------------- */
+   $action = $_POST['action'] ?? '';
+/* ------------------------------------------------------------------------- */
+   switch ($action) {
 
     /* ADD NODE
     ------------------------------------------------------------------- */
-    if ($_POST['action'] === 'add_node') {
+    case 'add_node':
 
-       [$type, $qid] = explode(':', $_POST['node']);    
-       $qid = (int)$qid;
+        if (!empty($_POST['node'])) {
 
-       // DETERMINE NEXT POSITION
-       $query = $db->prepare("
-           SELECT COALESCE(MAX(position), 0) + 1
-           FROM nodes_route
-           WHERE routeID = ?
-       ");
-       $query->execute([$rid]);
-       $nextPosition = $query->fetchColumn();
+            [$type, $id] = explode(':', $_POST['node']);
+            $id = (int)$id;
+            $query = $db->prepare("
+                SELECT COALESCE(MAX(position),0)+1
+                FROM nodes_route
+                WHERE routeID = ?
+            ");
+            $query->execute([$rid]);
 
-       // INSERT NODE
-       $insert = $db->prepare("
-           INSERT INTO nodes_route
-               (routeID, isType, isID, position)
-           VALUES
-               (?, ?, ?, ?)
-       ");
-       $insert->execute([
-           $rid,
-           $type,
-           $qid,
-           $nextPosition
+            $position = $query->fetchColumn();
+
+            $insert = $db->prepare("
+                INSERT INTO nodes_route
+                (routeID,isType,isID,position)
+                VALUES (?,?,?,?)
+            ");
+            $insert->execute([
+                $rid,
+                $type,
+                $id,
+                $position
+            ]);
+        }
+        break;
+
+    /* DELETE NODE
+    ------------------------------------------------------------------- */
+    case 'delete_node':
+
+        $nid = (int)$_POST['nid'];
+        $delete = $db->prepare("
+            DELETE FROM nodes_route
+            WHERE NID = ?
+        ");
+        $delete->execute([$nid]);
+        break;
+
+    /* MOVE UP
+    ------------------------------------------------------------------- */
+    case 'move_up':
+
+        $nid = (int)$_POST['nid'];
+        $query = $db->prepare("
+            SELECT *
+            FROM nodes_route
+            WHERE NID = ?
+        ");
+        $query->execute([$nid]);
+        $node = $query->fetch(PDO::FETCH_ASSOC);
+
+        if ($node) {
+
+            $query = $db->prepare("
+                SELECT *
+                FROM nodes_route
+                WHERE routeID = ?
+                  AND position < ?
+                ORDER BY position DESC
+                LIMIT 1
+            ");
+            $query->execute([
+                $rid,
+                $node['position']
+            ]);
+            $other = $query->fetch(PDO::FETCH_ASSOC);
+
+            if ($other) {
+
+                $update = $db->prepare("
+                    UPDATE nodes_route
+                    SET position = ?
+                    WHERE NID = ?
+                ");
+                $update->execute([
+                    $other['position'],
+                    $node['NID']
+                ]);
+                $update->execute([
+                    $node['position'],
+                    $other['NID']
+                ]);
+            }
+        }
+        break;
+
+    /* MOVE DOWN
+    ------------------------------------------------------------------- */
+    case 'move_down':
+
+        $nid = (int)$_POST['nid'];
+        $query = $db->prepare("
+            SELECT *
+            FROM nodes_route
+            WHERE NID = ?
+        ");
+        $query->execute([$nid]);
+        $node = $query->fetch(PDO::FETCH_ASSOC);
+
+        if ($node) {
+
+            $query = $db->prepare("
+                SELECT *
+                FROM nodes_route
+                WHERE routeID = ?
+                  AND position > ?
+                ORDER BY position ASC
+                LIMIT 1
+            ");
+            $query->execute([
+                $rid,
+                $node['position']
+            ]);
+            $other = $query->fetch(PDO::FETCH_ASSOC);
+
+            if ($other) {
+
+                $update = $db->prepare("
+                    UPDATE nodes_route
+                    SET position = ?
+                    WHERE NID = ?
+                ");
+                $update->execute([
+                    $other['position'],
+                    $node['NID']
+                ]);
+                $update->execute([
+                    $node['position'],
+                    $other['NID']
+                ]);
+            }
+        }
+        break; /* MOVE
+    ------------------------------------------------------------------- */
+   }
+/* ------------------------------------------------------------------------- */
+   /* NORMALIZE POSITIONS
+   ------------------------------------------------------------------- */
+   $query = $db->prepare("
+       SELECT NID
+       FROM nodes_route
+       WHERE routeID = ?
+       ORDER BY position
+   ");
+   $query->execute([$rid]);
+   $nodes = $query->fetchAll(PDO::FETCH_ASSOC);
+   $update = $db->prepare("
+       UPDATE nodes_route
+       SET position = ?
+       WHERE NID = ?
+   ");
+
+   $position = 1;
+   foreach ($nodes as $node) {
+       $update->execute([
+           $position++,
+           $node['NID']
        ]);
-       header("Location: cms.php?rid=".$rid);
-       exit;
-    }
+   }
+   /*
+   ------------------------------------------------------------------- */
+   header("Location: cms.php?rid=".$rid);
+   exit;
 }
 
 /* ========================================================================= */
-/* GET ALL QUESTIONS
+/* GET DATA
 ============================================================================ */
+
+/* GET QUESTIONS
+---------------------------------------------------------------------------- */
 $queryQuestions = $db->prepare("
     SELECT QID, question
     FROM questions
 ");
 $queryQuestions->execute();
 $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
+
+/* LOAD EXISTING NODES
+---------------------------------------------------------------------------- */
+$query = $db->prepare("
+    SELECT
+        nr.*,
+        q.question
+    FROM nodes_route nr
+    LEFT JOIN questions q
+        ON nr.isType='question'
+       AND nr.isID=q.QID
+    WHERE nr.routeID=?
+    ORDER BY nr.position
+");
+$query->execute([$rid]);
+$route = $query->fetchAll(PDO::FETCH_ASSOC);
+
 /* ========================================================================= */
 
 ?>
@@ -59,9 +219,65 @@ $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="/assets/css/cms.css" />
+<style>
+#route {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+}
+#route li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1px solid #ccc;
+
+}
+.controls {
+    display: flex;
+    gap: .25rem;
+}
+</style>
 </head>
 <body class="cms routes">
 
+<ol id="route">
+<?php foreach($route as $node): ?>
+<li data-nid="<?= $node['NID'] ?>">
+ <div>
+<?php
+  switch($node['isType']){
+      case 'question':
+          echo htmlspecialchars($node['question']);
+      break;
+      default:
+          echo htmlspecialchars($node['isType']).' #'.$node['isID'];
+  }
+?>
+ </div>
+ <div class="controls">
+ <form method="post">
+  <input
+   type="hidden"
+   name="nid"
+   value="<?= $node['NID'] ?>">
+  <button
+   name="action"
+   value="move_up">↑</button>
+  <button
+   name="action"
+   value="move_down">↓</button>
+  <button
+   name="action"
+   value="delete_node">✕</button>
+ </form>
+ </div>
+</li>
+<?php endforeach; ?>
+</ol>
+
+<br><br><br><br><br><hr>
 
 <form method="post">
 <select name="node">

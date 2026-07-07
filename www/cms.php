@@ -33,9 +33,8 @@ if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
 
 /* ROUTE BACKEND
 ---------------------------------------------------------------------------- */
-if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
-    (isset($_POST['add_node']) ||
-     isset($_POST['rm_node']))
+if (($_SERVER['REQUEST_METHOD'] === 'POST'
+    && (isset($_POST['action']))
     ) ||
     isset($_GET['rid'])) {
 
