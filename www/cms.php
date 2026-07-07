@@ -29,6 +29,18 @@ if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
 
     require __DIR__ . '/assets/php/cms-qa.php';
     exit;    
+}
+
+/* ROUTE BACKEND
+---------------------------------------------------------------------------- */
+if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
+    (isset($_POST['add_node']) ||
+     isset($_POST['rm_node']))
+    ) ||
+    isset($_GET['rid'])) {
+
+    require __DIR__ . '/assets/php/cms-routes.php';
+    exit;    
 } /*
 ---------------------------------------------------------------------------- */
 
