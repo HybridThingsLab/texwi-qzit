@@ -103,32 +103,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         break;
 
-    /* SAVE AFTER SORT
-    ------------------------------------------------------------------- */
-    case 'sort_nodes':
-
-        $order = $_POST['order'] ?? [];
-        if (is_array($order)) {
-
-            $update = $db->prepare("
-                UPDATE nodes_route
-                SET position = ?
-                WHERE NID = ?
-                  AND routeID = ?
-            ");
-            $position = 1;
-            foreach ($order as $nodeID) {
-                $nid = (int)str_replace('node-', '', $nodeID);
-                $update->execute([
-                    $position,
-                    $nid,
-                    $rid
-                ]);
-                $position++;
-            }
-        }
-        break;
-
     /* MOVE DOWN
     ------------------------------------------------------------------- */
     case 'move_down':
@@ -176,6 +150,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
         break;
+
+    /* SAVE AFTER SORT
+    ------------------------------------------------------------------- */
+    case 'sort_nodes':
+
+        $order = $_POST['order'] ?? [];
+        if (is_array($order)) {
+
+            $update = $db->prepare("
+                UPDATE nodes_route
+                SET position = ?
+                WHERE NID = ?
+                  AND routeID = ?
+            ");
+            $position = 1;
+            foreach ($order as $nodeID) {
+                $nid = (int)str_replace('node-', '', $nodeID);
+                $update->execute([
+                    $position++,
+                    $nid,
+                    $rid
+                ]);
+            }
+        }
+        exit;
 
     /* SAVE/CREATE ROUTE
     ------------------------------------------------------------------- */
@@ -329,27 +328,33 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
+    let saving = false;
     const sortable = new Sortable(route, {
         animation: 150,
         dataIdAttr: 'id',
         onEnd() {
-            const form = document.createElement('form');
-            form.method = 'post';
-            const action = document.createElement('input');
-            action.type = 'hidden';
-            action.name = 'action';
-            action.value = 'sort_nodes';
-            form.appendChild(action);
+            if (saving) return;
+            saving = true;
+            const formData = new FormData();
+            formData.append('action', 'sort_nodes');
             sortable.toArray().forEach(function(id) {
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = 'order[]';
-                input.value = id;
-                form.appendChild(input);
-
+                formData.append('order[]', id);
             });
-            document.body.appendChild(form);
-            form.submit();
+            fetch(window.location.href, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Save failed');
+                }
+            })
+            .catch(error => {
+                alert('Could not save order.');
+            })
+            .finally(() => {
+                saving = false;
+            });
         }
     });
 
