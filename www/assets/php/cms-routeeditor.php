@@ -563,5 +563,9 @@ endif;
     </button>
 </form>
 
+<footer>
+<a href="/cms.php?rid=manager">Alle Routen anzeigen</a>
+</footer>
+
 </body>
 </html>
