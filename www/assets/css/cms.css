@@ -157,6 +157,24 @@ div.save {
 /* ===================================================== */
 /* ROUTES BACKEND
 ======================================================== */
+#routeinfo {
+  width: 100%;
+  padding: 1em;
+  background-color: #cccccc;
+}
+#routeinfo label {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 30% 70%;
+  align-items: center;
+  text-align: right;
+}
+#routeinfo label input {
+  margin-left: 1em;
+}
+#routeinfo button{
+  width: 100%;
+}
 #route {
     list-style: none;
     padding: 0;

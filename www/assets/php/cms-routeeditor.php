@@ -467,17 +467,19 @@ unset($_SESSION['message']);
 endif;
 ?>
 
-<form method="post">
+<form method="post" id="routeinfo">
     <label>
-        Route Name
+        Titel
         <input
             type="text"
             name="routeName"
             value="<?= htmlspecialchars($routeInfo['routeName']) ?>"
             required>
     </label>
-    <label>
-        shareCode
+    <label><a href="https://texquizit.h-t-t-p.de/<?=
+                    htmlspecialchars($routeInfo['shareCode']) ?>">
+            https://texquiz.it/
+           </a>
         <input
             type="text"
             id="shareCode"
