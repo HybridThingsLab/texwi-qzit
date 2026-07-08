@@ -434,7 +434,9 @@ function addNodeToRoute(data) {
     const li = document.createElement('li');
     li.id = 'node-' + data.nid;
     li.innerHTML = `
-        <div>${data.text}</div>
+        <div><a href="/cms.php?qid=${data.id}">
+        ${data.text}
+        </a></div>
         <div class="controls buttons move">
             <form method="post">
                 <input type="hidden"
@@ -505,7 +507,11 @@ endif;
 <?php
   switch($node['isType']){
       case 'question':
+          echo '<a href="/cms.php?qid='
+                        . $node['isID'] . '" '
+                        . '>';
           echo htmlspecialchars($node['question']);
+          echo '</a>';
       break;
       default:
           echo htmlspecialchars($node['isType']).' #'.$node['isID'];
