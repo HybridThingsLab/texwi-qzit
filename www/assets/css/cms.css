@@ -192,13 +192,12 @@ div.save {
   text-decoration: underline;
 }
 #route li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px;
-    margin-bottom: 8px;
-    border: 1px solid #ccc;
-
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #ccc;
 }
 #route li:hover {
   background-color: #ff00ff;
@@ -208,11 +207,10 @@ div.save {
   cursor: grabbing;
 }
 .controls {
-    display: flex;
-    gap: .25rem;
+  display: flex;
+  gap: .25rem;
 }
 .js .buttons.move {
-    display: none;
+  display: none;
 }
 /* ===================================================== */
-
