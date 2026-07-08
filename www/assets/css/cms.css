@@ -197,6 +197,8 @@ div.save {
   align-items: center;
   padding: 12px;
   margin-bottom: 8px;
+  color: #ffffff;
+  background-color: #1f1f1f;
   border: 1px solid #ccc;
 }
 #route li:hover {
@@ -205,6 +207,10 @@ div.save {
 }
 #route li:active {
   cursor: grabbing;
+}
+#route li div:first-of-type {
+  padding-left: 1em;
+  padding-right: 1em;
 }
 .controls {
   display: flex;
