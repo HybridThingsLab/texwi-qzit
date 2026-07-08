@@ -456,7 +456,6 @@ function addNodeToRoute(data) {
     const route = document.getElementById('route');
     const li = document.createElement('li');
     li.id = 'node-' + data.nid;
-    li.dataset.nid = data.nid;
     li.innerHTML = `
         <div>${data.text}</div>
         <div class="controls buttons move">
