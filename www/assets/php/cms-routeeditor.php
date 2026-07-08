@@ -54,7 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // AJAX RESPONSE
         if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) &&
             $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest'
-        ) { echo json_encode([
+        ) { header('Content-Type: application/json');
+            echo json_encode([
                 'success' => true,
                 'nid' => $newNID,
                 'type' => $type,
