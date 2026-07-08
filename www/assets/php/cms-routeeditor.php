@@ -543,8 +543,6 @@ endif;
 <?php endforeach; ?>
 </ol>
 
-<br><br><br><br><br><hr>
-
 <form method="post" id="addNodeForm">
 <select name="node">
 <option value="">-- Node wählen --</option>

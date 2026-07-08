@@ -213,4 +213,11 @@ div.save {
 .js .buttons.move {
   display: none;
 }
+#addNodeForm {
+  margin-top: 8vh;
+  margin-bottom: 2vh;
+}
+#addNodeForm button {
+  width: 100%;
+}
 /* ===================================================== */
