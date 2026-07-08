@@ -103,6 +103,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         break;
 
+    /* SAVE AFTER SORT
+    ------------------------------------------------------------------- */
+    case 'sort_nodes':
+
+        $order = $_POST['order'] ?? [];
+        if (is_array($order)) {
+
+            $update = $db->prepare("
+                UPDATE nodes_route
+                SET position = ?
+                WHERE NID = ?
+                  AND routeID = ?
+            ");
+            $position = 1;
+            foreach ($order as $nodeID) {
+                $nid = (int)str_replace('node-', '', $nodeID);
+                $update->execute([
+                    $position,
+                    $nid,
+                    $rid
+                ]);
+                $position++;
+            }
+        }
+        break;
+
     /* MOVE DOWN
     ------------------------------------------------------------------- */
     case 'move_down':
@@ -295,7 +321,41 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
     display: flex;
     gap: .25rem;
 }
+.js .buttons.move {
+    display: none;
+}
 </style>
+<script src="/assets/vendor/sortable.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const sortable = new Sortable(route, {
+        animation: 150,
+        dataIdAttr: 'id',
+        onEnd() {
+            const form = document.createElement('form');
+            form.method = 'post';
+            const action = document.createElement('input');
+            action.type = 'hidden';
+            action.name = 'action';
+            action.value = 'sort_nodes';
+            form.appendChild(action);
+            sortable.toArray().forEach(function(id) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'order[]';
+                input.value = id;
+                form.appendChild(input);
+
+            });
+            document.body.appendChild(form);
+            form.submit();
+        }
+    });
+
+    document.documentElement.classList.add('js');
+});
+</script>
 </head>
 <body class="cms routes">
 
@@ -343,7 +403,7 @@ endif;
 
 <ol id="route">
 <?php foreach($route as $node): ?>
-<li data-nid="<?= $node['NID'] ?>">
+<li id="node-<?= $node['NID'] ?>">
  <div>
 <?php
   switch($node['isType']){
@@ -361,12 +421,14 @@ endif;
    type="hidden"
    name="nid"
    value="<?= $node['NID'] ?>">
+<div class="controls buttons move">
   <button
    name="action"
    value="move_up">↑</button>
   <button
    name="action"
    value="move_down">↓</button>
+</div>
   <button
    name="action"
    value="delete_node">✕</button>
