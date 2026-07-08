@@ -75,6 +75,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             WHERE NID = ?
         ");
         $delete->execute([$nid]);
+
+        if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) &&
+            $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest'
+        ) { header('Content-Type: application/json');
+            echo json_encode([
+                'success' => true,
+                'nid' => $nid
+            ]);
+            exit;
+        }
         break;
 
     /* MOVE UP
@@ -407,6 +417,35 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error(error);
             alert('Could not add node.');
         });
+    });
+
+    document.getElementById('route')
+            .addEventListener('submit', function (event) {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement)) {
+            return;
+        }
+        const submitter = event.submitter;
+        if (!submitter || submitter.value !== 'delete_node') {
+            return;
+        }
+        event.preventDefault();
+        const formData = new FormData(form);
+        formData.append('action', 'delete_node');
+        fetch(window.location.href, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                form.closest('li').remove();
+            }
+        })
+        .catch(console.error);
     });
 
     document.documentElement.classList.add('js');
