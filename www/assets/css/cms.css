@@ -17,9 +17,6 @@ footer {
   height: 100vh;
   background-color: #6043ee;
 }
-/* ===================================================== */
-/* Q/A BACKEND
-======================================================== */
 body {
   background-color: #ffffff;
   padding: 10px;
@@ -50,6 +47,13 @@ h2 {
   font-size: 1.2em;
   text-transform: uppercase;
 }
+select {
+  width: 100%;
+}
+
+/* ===================================================== */
+/* Q/A BACKEND
+======================================================== */
 .qa.cms div {
   display: grid;
   grid-template-columns: 89% 10%;
@@ -127,9 +131,6 @@ div.answers {
 div.answers.new,
 div.answers.select {
   margin-top: 1em;
-}
-.answers select {
-  width: 100%;
 }
 .answers p.info {
   font-size: .8em;
