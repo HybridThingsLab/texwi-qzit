@@ -41,6 +41,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $position
             ]);
         }
+        $newNID = $db->lastInsertId();
+        if ($type === 'question') {
+            $query = $db->prepare("
+                SELECT question
+                FROM questions
+                WHERE QID = ?
+            ");
+            $query->execute([$id]);
+            $displayText = $query->fetchColumn();
+        }
+        // AJAX RESPONSE
+        if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) &&
+            $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest'
+        ) { echo json_encode([
+                'success' => true,
+                'nid' => $newNID,
+                'type' => $type,
+                'id' => $id,
+                'text' => $displayText
+            ]);
+            exit;
+        }
         break;
 
     /* DELETE NODE
@@ -358,8 +380,62 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    const addForm = document.getElementById('addNodeForm');
+    if (!addForm) { return; }
+    addForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const formData = new FormData(addForm);
+        formData.append('action', 'add_node');
+        fetch(window.location.href, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                addNodeToRoute(data);
+                // RESET DROPDOWN
+                addForm.reset();
+            } else {
+                alert('Could not add node.');
+            }
+        })
+        .catch(error => {
+            console.error(error);
+            alert('Could not add node.');
+        });
+    });
+
     document.documentElement.classList.add('js');
 });
+
+function addNodeToRoute(data) {
+    const route = document.getElementById('route');
+    const li = document.createElement('li');
+    li.id = 'node-' + data.nid;
+    li.dataset.nid = data.nid;
+    li.innerHTML = `
+        <div>${data.text}</div>
+        <div class="controls buttons move">
+            <form method="post">
+                <input type="hidden"
+                       name="nid"
+                       value="${data.nid}">
+                <button name="action"
+                        value="move_up">↑</button>
+                <button name="action"
+                        value="move_down">↓</button>
+        </div>
+                <button name="action"
+                        value="delete_node">✕</button>
+            </form>
+    `;
+    route.appendChild(li);
+}
+
 </script>
 </head>
 <body class="cms routes">
@@ -445,7 +521,7 @@ endif;
 
 <br><br><br><br><br><hr>
 
-<form method="post">
+<form method="post" id="addNodeForm">
 <select name="node">
 <option value="">-- Node wählen --</option>
     <optgroup label="Fragen">
