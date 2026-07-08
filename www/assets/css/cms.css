@@ -150,4 +150,30 @@ div.save {
   padding: 10px;
   background-color: #44ff00d4;
 }
-/* ----------------------------------------------------- */
+
+/* ===================================================== */
+/* ROUTES BACKEND
+======================================================== */
+#route {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+}
+#route li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1px solid #ccc;
+
+}
+.controls {
+    display: flex;
+    gap: .25rem;
+}
+.js .buttons.move {
+    display: none;
+}
+/* ===================================================== */
+

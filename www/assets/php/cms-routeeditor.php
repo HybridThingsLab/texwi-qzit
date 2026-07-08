@@ -334,29 +334,6 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="/assets/css/cms.css" />
-<style>
-#route {
-    list-style: none;
-    padding: 0;
-    margin: 2rem 0;
-}
-#route li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px;
-    margin-bottom: 8px;
-    border: 1px solid #ccc;
-
-}
-.controls {
-    display: flex;
-    gap: .25rem;
-}
-.js .buttons.move {
-    display: none;
-}
-</style>
 <script src="/assets/vendor/sortable.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
