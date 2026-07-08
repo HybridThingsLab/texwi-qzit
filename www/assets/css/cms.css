@@ -180,6 +180,17 @@ div.save {
     padding: 0;
     margin: 2rem 0;
 }
+#route a {
+  color: inherit;
+  text-decoration: none;
+}
+#route div > a {
+  padding: 0;
+}
+#route a:hover {
+  color: #0000ff;
+  text-decoration: underline;
+}
 #route li {
     display: flex;
     justify-content: space-between;
@@ -188,6 +199,13 @@ div.save {
     margin-bottom: 8px;
     border: 1px solid #ccc;
 
+}
+#route li:hover {
+  background-color: #ff00ff;
+  cursor: move;
+}
+#route li:active {
+  cursor: grabbing;
 }
 .controls {
     display: flex;
