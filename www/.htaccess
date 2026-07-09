@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# DO NOT REWRITE cms.php
+RewriteRule ^cms\.php$ - [L]
+
+# DO NOT REWRITE EXISTING FILES/DIRECTORIES
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# /good2know/03 -> /index.php?route=good2know&node=03
+RewriteRule ^([^/]+)/([^/]+)/?$ index.php?route=$1&node=$2 [L,QSA]
+
+# /good2know -> /index.php?route=good2know
+RewriteRule ^([^/]+)/?$ index.php?route=$1 [L,QSA]
