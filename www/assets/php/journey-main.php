@@ -4,9 +4,11 @@ $shareCode = htmlspecialchars($_GET['route']);
 
 // CHECK/SET NODE (NUMBER)
 if (!isset($_GET['node'])) {
-  $nodeNum = 1;
+  $nodeNum = 0;
+} elseif (is_numeric($_GET['node'])) {
+  $nodeNum = (int)($_GET['node'] - 1 );
 } else {
-  $nodeNum = (int)($_GET['node'] - 1 ?? 0);
+    $nodeNum = -1;
 }
 
 /* ========================================================================= */
@@ -75,7 +77,7 @@ if ($nodeNum >= $nodeMax) {
 <body class="journey main">
 
 <?php if ($nodeNum > -1): ?>
-  NODENUM: <?= $nodeNum ?><br>
+  NODENUM: <?= $nodeNum + 1 ?><br>
   QUESTION: <?= $question ?><br>
   QID: <?= $qid ?><br>
   TYPE: <?= $type ?><br>
