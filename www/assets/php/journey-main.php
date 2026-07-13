@@ -11,7 +11,7 @@ $shareCode = htmlspecialchars($_GET['route']);
 if (!isset($_GET['node'])) {
    $nid = 0;
 } elseif (is_numeric($_GET['node'])) {
-   $nid = (int)($_GET['node'] - 1 );
+   $nid = (int)(max($_GET['node'] - 1,0));
 } else {
    $nid = -1;
 }

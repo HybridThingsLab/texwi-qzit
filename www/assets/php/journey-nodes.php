@@ -8,9 +8,12 @@ function renderNode(PDO $db, array $route, int $nid): void
     global $routeUrl;
 
     $nodeMax = count($route);
-    if ($nid >= $nodeMax) {
+    if ($nid > $nodeMax) {
         echo 'NO SUCH NODE. GO TO START.';
-        exit;
+        return;
+    } elseif ($nid == $nodeMax) {
+        echo 'THIS IS THE END. THE ONLY END MY FRIEND.';
+        return;
     }
 
     $node = $route[$nid];
