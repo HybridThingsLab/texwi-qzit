@@ -1,15 +1,20 @@
 <?php
 
+  $journey = 'tmpquiz'; // TBD. PER USER/ETCPP+
+
 $shareCode = htmlspecialchars($_GET['route']);
+ $routeUrl = "https://texquizit.h-t-t-p.de/" . $shareCode;
 
 // CHECK/SET NODE (NUMBER)
 if (!isset($_GET['node'])) {
-  $nodeNum = 0;
+   $nid = 0;
 } elseif (is_numeric($_GET['node'])) {
-  $nodeNum = (int)($_GET['node'] - 1 );
+   $nid = (int)($_GET['node'] - 1 );
 } else {
-    $nodeNum = -1;
+   $nid = -1;
 }
+
+$nodeUrl =  $routeUrl . '/' . (int)($nid + 1);
 
 /* ========================================================================= */
 /* GET DATA
@@ -53,15 +58,22 @@ $query = $db->prepare("
 ");
 $query->execute([$rid]);
 $route = $query->fetchAll(PDO::FETCH_ASSOC);
-$nodeMax = count($route);
 
-if ($nodeNum >= $nodeMax) {
-    $nodeNum = -1; // UNVALIDATE $nodeNum
-} else {
+/* ========================================================================= */
+/* POST DATA
+============================================================================ */
 
-  $question = $route[$nodeNum]["question"];
-       $qid = $route[$nodeNum]["isID"];
-      $type = $route[$nodeNum]["isType"];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $nid = (int)$nid;
+    $qid = (int)$_POST['qid'];
+    $aid = (int)$_POST['answer'];
+
+    $_SESSION['journey']['nodes'][$nid]['questions'][$qid] = [
+        'answer' => $aid
+    ];
+    header("Location: " . $nodeUrl);
+    exit;
 }
 
 /* ========================================================================= */
@@ -75,45 +87,15 @@ if ($nodeNum >= $nodeMax) {
 <link rel="stylesheet" href="/assets/css/base.css" />
 </head>
 <body class="journey main">
-<?php if ($nodeNum > -1): ?>
-<?php require __DIR__ . '/journey-qaff.php';
 
- $routeUrl = "https://texquizit.h-t-t-p.de/"
-          . $shareCode;
+<?php require __DIR__ . '/journey-nodes.php';
 
- $data = loadQuestion($db, $qid);
-
- $question      = $data['question'];
- $answers       = $data['answers'];
- $allAnswers    = $data['allAnswers'];
- $factsheet     = $data['factsheet'];
-
- echo '<h1>' . $question['question'] . '</h1>' . "\n";
-
- echo '<ul>' . "\n";
- foreach ($data['answers'] as $answer) {
-    echo '<li>';
-    echo $answer['answer'];
-    echo '</li>' . "\n";
- }
- echo '</ul>' . "\n";
-
- echo '<br><br><br>';
-
- $nodeNext = $nodeNum + 2;
- if ($nodeNext <= $nodeMax) {
-
-     echo '<a href="'
-        . $routeUrl . '/'
-        . $nodeNext . '">'
-        . 'Weiter' . '</a>';
- }
+ renderNode($db, $route, $nid);
 
 ?>
 
-<?php else: ?>
- NO NODE. GO TO START.
-<?php endif; ?>
+<br><br><br><br>
+<?php var_dump($_SESSION['journey']); ?>
 
 </body>
 </html>

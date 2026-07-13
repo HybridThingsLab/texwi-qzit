@@ -11,9 +11,11 @@ require __DIR__ . '/assets/php/db.php';
 /* DECIDE + DO WHAT TO DO
 ============================================================================ */
 
-/* START JOURNEY
+/* HANDLE JOURNEY
 ---------------------------------------------------------------------------- */
-if (isset($_GET['route'])) {
+if (($_SERVER['REQUEST_METHOD'] === 'POST'
+    ) ||
+    isset($_GET['route'])) {
 
     require __DIR__ . '/assets/php/journey-main.php';
     exit;
