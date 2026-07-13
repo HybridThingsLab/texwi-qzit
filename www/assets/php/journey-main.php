@@ -1,9 +1,11 @@
 <?php
 
-  $journey = 'tmpquiz'; // TBD. PER USER/ETCPP+
+require __DIR__ . '/journey-nodes.php';
 
 $shareCode = htmlspecialchars($_GET['route']);
  $routeUrl = "https://texquizit.h-t-t-p.de/" . $shareCode;
+
+  $journey = md5($shareCode); // TBD. PER USER/ETCPP+
 
 // CHECK/SET NODE (NUMBER)
 if (!isset($_GET['node'])) {
@@ -13,8 +15,14 @@ if (!isset($_GET['node'])) {
 } else {
    $nid = -1;
 }
-
 $nodeUrl =  $routeUrl . '/' . (int)($nid + 1);
+
+// CHECK/SET VIEW
+if (isset($_GET['view'])) {
+  $view = $_GET['view'];
+} else {
+  $view = '';
+}
 
 /* ========================================================================= */
 /* GET DATA
@@ -69,9 +77,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $qid = (int)$_POST['qid'];
     $aid = (int)$_POST['answer'];
 
-    $_SESSION['journey']['nodes'][$nid]['questions'][$qid] = [
-        'answer' => $aid
-    ];
+    storeAnswer($nid, $qid, $aid);
+
     header("Location: " . $nodeUrl);
     exit;
 }
@@ -88,14 +95,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="journey main">
 
-<?php require __DIR__ . '/journey-nodes.php';
+<?php
 
  renderNode($db, $route, $nid);
 
 ?>
-
-<br><br><br><br>
-<?php var_dump($_SESSION['journey']); ?>
 
 </body>
 </html>

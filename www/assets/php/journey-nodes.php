@@ -3,25 +3,14 @@
 /* ========================================================================= */
 /* RENDER NODE
 ============================================================================ */
-
 function renderNode(PDO $db, array $route, int $nid): void
 {
     global $routeUrl;
 
     $nodeMax = count($route);
-
     if ($nid >= $nodeMax) {
         echo 'NO SUCH NODE. GO TO START.';
         exit;
-    }
-    $nodeNext = $nid + 2;
-    if ($nodeNext <= $nodeMax) {
-        $buttonNext = '<a href="'
-                      . $routeUrl . '/'
-                      . $nodeNext . '">'
-                      . 'Weiter' . '</a>';
-    } else {
-        $buttonNext = '';
     }
 
     $node = $route[$nid];
@@ -35,15 +24,12 @@ function renderNode(PDO $db, array $route, int $nid): void
 
             $data = loadQuestion($db, $id);
             renderQuestion($data, $nid);
-            echo $buttonNext;
-
             break;
 
-        case 'factsheet':
+        case 'standalone':
 
-            renderFactsheet($db, $id);
-            echo $buttonNext;
-
+            //$data = loadStandalone($db, $id);
+            //renderStandalone($data, $nid);
             break;
 
         default:
@@ -51,12 +37,12 @@ function renderNode(PDO $db, array $route, int $nid): void
             echo 'Unknown node type.';
             exit;
     }
+
 }
 
 /* ========================================================================= */
 /* LOAD QUESTION DATA (QID)
 ============================================================================ */
-
 function loadQuestion(PDO $db, int $qid): array
 {
     /* QUESTION ------------------------------------------------------------ */
@@ -113,15 +99,55 @@ function loadQuestion(PDO $db, int $qid): array
 }
 
 /* ========================================================================= */
+/* ANSWER HELPERS
+============================================================================ */
+function storeAnswer(int $nid, int $qid, int $aid): void {
+
+    global $journey;
+    $_SESSION[$journey]['nodes'][$nid] = [
+        'qid' => $qid,
+        'answer' => $aid
+    ];
+}
+function getStoredAnswer(int $nid): ?int {
+
+    global $journey;
+    return $_SESSION[$journey]['nodes'][$nid]['answer'] ?? null;
+}
+
+/* ========================================================================= */
 /* RENDER QUESTION
 ============================================================================ */
-
 function renderQuestion(array $data, int $nid): void
 {
+    global $view;
+    global $route;
+    global $routeUrl;
+
+    $factsheet = $data['factsheet']['factsheet'];
+    $storedAnswer = getStoredAnswer($nid);
+
+    if ($view === 'info') {
+
+      echo $factsheet; // DISPLAY FACTSHEET
+
+      if ( $storedAnswer !== null ) {
+        echo '<a href="'
+             . $routeUrl . '/'
+             . (int)($nid + 2) . '">→</a>';
+      } /* else { // LINK FROM FACTSHEET
+              // BACK TO QUESTIONS (IF UNANSWERED)
+        echo '<a href="'
+             . $routeUrl . '/'
+             . (int)($nid + 1) . '">→</a>';
+      } */
+      return;
+    }
+
     $question = $data['question'];
     $answers  = $data['answers'];
-    ?>
 
+    ?>
     <form id="quiz-form" method="post">
         <input
             type="hidden"
@@ -138,11 +164,21 @@ function renderQuestion(array $data, int $nid): void
                 <?= htmlspecialchars($question['question']) ?>
             </legend>
             <?php foreach ($answers as $answer): ?>
-                <label class="quiz-option">
+                <label class="quiz-option<?php
+                             if ($storedAnswer != null) {
+                               if ($answer['fitness'] > 99) {
+                                   echo " y";
+                               } else {
+                                   echo " n";
+                               }
+                              }
+                           ?>">
                     <input
                         type="radio"
                         name="answer"
                         value="<?= $answer['AID'] ?>"
+                        <?= $answer['AID'] == $storedAnswer ? 'checked' : '' ?>
+                        <?= ($storedAnswer !== null) ? 'disabled' : '' ?>
                         required
                     >
                     <span>
@@ -151,9 +187,17 @@ function renderQuestion(array $data, int $nid): void
                 </label>
             <?php endforeach; ?>
         </fieldset>
-        <button type="submit">→</button>
+        <?php if ($storedAnswer === null) {
+            echo '<button type="submit">→</button>';
+        } else {
+            echo '<a href="' . $routeUrl . '/';
+          if (trim($factsheet) != '') {
+               echo (int)($nid + 1) . '/info">→</a>';
+          } else {
+               echo (int)($nid + 2) . '">→</a>';
+          }
+        } ?>
     </form>
-
     <?php
 }
 

@@ -7,6 +7,9 @@ RewriteRule ^cms\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 
+# /good2know/03/info -> /index.php?route=good2know&node=03&view=info
+RewriteRule ^([^/]+)/([^/]+)/([^/]+)/?$ index.php?route=$1&node=$2&view=$3 [L,QSA]
+
 # /good2know/03 -> /index.php?route=good2know&node=03
 RewriteRule ^([^/]+)/([^/]+)/?$ index.php?route=$1&node=$2 [L,QSA]
 
