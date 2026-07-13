@@ -75,12 +75,41 @@ if ($nodeNum >= $nodeMax) {
 <link rel="stylesheet" href="/assets/css/base.css" />
 </head>
 <body class="journey main">
-
 <?php if ($nodeNum > -1): ?>
-  NODENUM: <?= $nodeNum + 1 ?><br>
-  QUESTION: <?= $question ?><br>
-  QID: <?= $qid ?><br>
-  TYPE: <?= $type ?><br>
+<?php require __DIR__ . '/journey-qaff.php';
+
+ $routeUrl = "https://texquizit.h-t-t-p.de/"
+          . $shareCode;
+
+ $data = loadQuestion($db, $qid);
+
+ $question      = $data['question'];
+ $answers       = $data['answers'];
+ $allAnswers    = $data['allAnswers'];
+ $factsheet     = $data['factsheet'];
+
+ echo '<h1>' . $question['question'] . '</h1>' . "\n";
+
+ echo '<ul>' . "\n";
+ foreach ($data['answers'] as $answer) {
+    echo '<li>';
+    echo $answer['answer'];
+    echo '</li>' . "\n";
+ }
+ echo '</ul>' . "\n";
+
+ echo '<br><br><br>';
+
+ $nodeNext = $nodeNum + 2;
+ if ($nodeNext <= $nodeMax) {
+
+     echo '<a href="'
+        . $routeUrl . '/'
+        . $nodeNext . '">'
+        . 'Weiter' . '</a>';
+ }
+
+?>
 
 <?php else: ?>
  NO NODE. GO TO START.
