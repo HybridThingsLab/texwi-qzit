@@ -225,6 +225,9 @@ function renderQuestion(array $data, int $nid): void
                                } else {
                                    echo " n";
                                }
+                               if ( $answer['AID'] == $storedAnswer ) {
+                                   echo ' selected';
+                               }
                               }
                            ?>">
                     <input
