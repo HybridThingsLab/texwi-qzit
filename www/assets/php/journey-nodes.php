@@ -237,7 +237,8 @@ function renderQuestion(array $data, int $nid): void
                         name="answer"
                         value="<?= $answer['AID'] ?>"<?php
                               if ($answer['AID'] == $storedAnswer) {
-                                  echo ' checked';
+                                  echo ' checked ';
+                                  echo 'id="check"';
                               }
                               if ($storedAnswer !== null) {
                                   echo ' disabled';

@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     storeAnswer($nid, $qid, $aid);
 
-    header("Location: " . $nodeUrl);
+    header("Location: " . $nodeUrl . "/#check");
     exit;
 }
 
