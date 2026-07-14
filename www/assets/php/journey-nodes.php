@@ -21,6 +21,9 @@ function renderNode(PDO $db, array $route, int $nid): void
     $type = $node['isType'];
     $id   = $node['isID'];
 
+    echo '<link rel="stylesheet" href="/assets/css/journey.css" />';
+    echo '</head>';
+
     switch ($type) {
 
         case 'question':
@@ -132,8 +135,11 @@ function renderQuestion(array $data, int $nid): void
 
     if ($view === 'info') {
 
+      // DISPLAY FACTSHEET
       echo '<body class="journey factsheet">';
-      echo $factsheet; // DISPLAY FACTSHEET
+      echo '<main class="factsheet">';
+      echo $factsheet;
+      echo '</main>';
 
       if ( $storedAnswer !== null ) {
         echo '<a class="button next" href="'
@@ -202,6 +208,7 @@ function renderQuestion(array $data, int $nid): void
     <body class="journey questions<?= $storedAnswer !== null ? ' done '
                                    . ($storedAnswerRight ? ' y' : ' n')
                                    : '' ?>">
+    <main class="quiz">
     <form id="quiz-form" method="post">
         <input
             type="hidden"
@@ -244,6 +251,7 @@ function renderQuestion(array $data, int $nid): void
                 </label>
             <?php endforeach; ?>
         </fieldset>
+        </main>
         <?php if ($storedAnswer === null) {
             echo '<button class="button next" type="submit">→</button>';
         } else {
