@@ -136,7 +136,7 @@ function renderQuestion(array $data, int $nid): void
       echo $factsheet; // DISPLAY FACTSHEET
 
       if ( $storedAnswer !== null ) {
-        echo '<a href="'
+        echo '<a class="button next" href="'
              . $routeUrl . '/'
              . (int)($nid + 2) . '">→</a>';
       } /* else { // LINK FROM FACTSHEET
@@ -245,9 +245,9 @@ function renderQuestion(array $data, int $nid): void
             <?php endforeach; ?>
         </fieldset>
         <?php if ($storedAnswer === null) {
-            echo '<button type="submit">→</button>';
+            echo '<button class="button next" type="submit">→</button>';
         } else {
-            echo '<a href="' . $routeUrl . '/';
+            echo '<a class="button next" href="' . $routeUrl . '/';
           if (trim($factsheet) != '') {
                echo (int)($nid + 1) . '/info">→</a>';
           } else {
