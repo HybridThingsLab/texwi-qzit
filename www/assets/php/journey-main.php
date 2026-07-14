@@ -93,13 +93,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title><?php echo $routeName ?></title>
 <link rel="stylesheet" href="/assets/css/base.css" />
 </head>
-<body class="journey main">
 
-<?php
-
- renderNode($db, $route, $nid);
-
-?>
+<?php renderNode($db, $route, $nid); ?>
 
 </body>
 </html>

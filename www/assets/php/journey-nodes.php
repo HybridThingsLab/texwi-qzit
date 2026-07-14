@@ -132,6 +132,7 @@ function renderQuestion(array $data, int $nid): void
 
     if ($view === 'info') {
 
+      echo '<body class="journey factsheet">';
       echo $factsheet; // DISPLAY FACTSHEET
 
       if ( $storedAnswer !== null ) {
@@ -186,6 +187,7 @@ function renderQuestion(array $data, int $nid): void
     $answers = $result;
 
     ?>
+    <body class="journey questions">
     <form id="quiz-form" method="post">
         <input
             type="hidden"
