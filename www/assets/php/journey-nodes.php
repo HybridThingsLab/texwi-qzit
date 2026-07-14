@@ -21,8 +21,8 @@ function renderNode(PDO $db, array $route, int $nid): void
     $type = $node['isType'];
     $id   = $node['isID'];
 
-    echo '<link rel="stylesheet" href="/assets/css/journey.css" />';
-    echo '</head>';
+    echo '<link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
+    echo '</head>' . "\n";
 
     switch ($type) {
 
@@ -40,8 +40,9 @@ function renderNode(PDO $db, array $route, int $nid): void
 
         default:
 
+            echo '<body>' . "\n";
             echo 'Unknown node type.';
-            exit;
+            break;
     }
 
 }
@@ -139,7 +140,6 @@ function renderQuestion(array $data, int $nid): void
       echo '<body class="journey factsheet">';
       echo '<main class="factsheet">';
       echo $factsheet;
-      echo '</main>';
 
       if ( $storedAnswer !== null ) {
         echo '<a class="button next" href="'
@@ -153,6 +153,7 @@ function renderQuestion(array $data, int $nid): void
       } */
       return;
     }
+    echo '</main>';
 
     $question = $data['question'];
     $answers  = $data['answers'];
@@ -233,18 +234,20 @@ function renderQuestion(array $data, int $nid): void
                     <input
                         type="radio"
                         name="answer"
-                        value="<?= $answer['AID'] ?>"
-                        <?= $answer['AID'] == $storedAnswer ? 'checked' : '' ?>
-                        <?= ($storedAnswer !== null) ? 'disabled' : '' ?>
-                        required
+                        value="<?= $answer['AID'] ?>"<?php
+                              if ($answer['AID'] == $storedAnswer) {
+                                  echo ' checked';
+                              }
+                              if ($storedAnswer !== null) {
+                                  echo ' disabled';
+                              }
+
+                        ?> required
                     >
-                    <span>
-                        <?= htmlspecialchars($answer['answer']) ?>
-                    </span>
+                    <span><?= htmlspecialchars($answer['answer']) ?></span>
                 </label>
             <?php endforeach; ?>
         </fieldset>
-        </main>
         <?php if ($storedAnswer === null) {
             echo '<button class="button next" type="submit">→</button>';
         } else {
@@ -256,6 +259,7 @@ function renderQuestion(array $data, int $nid): void
           }
         } ?>
     </form>
+    </main>
     <?php
 }
 
