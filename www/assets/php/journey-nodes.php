@@ -175,18 +175,11 @@ function renderQuestion(array $data, int $nid): void
     $result = [];
     if (!empty($right)) {
         $result[] = $right[array_rand($right)];
-        // REMOVE THE SELECTED RIGHT ANSWER FROM THE POOL
-        $pool = array_filter(
-            array_merge($right, $wrong),
-            fn($a) => $a['AID'] !== $result[0]['AID']
-        );
-    } else {
-        $pool = $wrong;
     }
     // SHUFFLE DETERMINISTICALLY
-    shuffle($pool);
+    shuffle($wrong);
     // FILL UP TO 3 ANSWERS
-    $result = array_merge($result, array_slice($pool, 0, 3 - count($result)));
+    $result = array_merge($result, array_slice($wrong, 0, 3 - count($result)));
     // SHUFFLE FINAL ORDER
     shuffle($result);
     // SET ANSWERS
