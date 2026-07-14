@@ -139,8 +139,9 @@ function renderQuestion(array $data, int $nid): void
       // DISPLAY FACTSHEET
       echo '<body class="journey factsheet">';
       echo '<main class="factsheet">';
+      echo '<div>' . "\n";
       echo $factsheet;
-
+      echo '</div>' . "\n";
       if ( $storedAnswer !== null ) {
         echo '<a class="button next" href="'
              . $routeUrl . '/'
