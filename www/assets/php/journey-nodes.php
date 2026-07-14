@@ -186,8 +186,22 @@ function renderQuestion(array $data, int $nid): void
     // SET ANSWERS
     $answers = $result;
 
+    /* CHECK IF STORED ANSWER IS RIGHT
+    ------------------------------------------------------------------- */
+    $storedAnswerRight = false;
+    if ($storedAnswer !== null) {
+        foreach ($answers as $answer) {
+            if ($answer['AID'] == $storedAnswer) {
+                $storedAnswerRight = $answer['fitness'] >= 100;
+                break;
+            }
+        }
+    }
+
     ?>
-    <body class="journey questions">
+    <body class="journey questions<?= $storedAnswer !== null ? ' done '
+                                   . ($storedAnswerRight ? ' y' : ' n')
+                                   : '' ?>">
     <form id="quiz-form" method="post">
         <input
             type="hidden"
@@ -206,7 +220,7 @@ function renderQuestion(array $data, int $nid): void
             <?php foreach ($answers as $answer): ?>
                 <label class="quiz-option<?php
                              if ($storedAnswer != null) {
-                               if ($answer['fitness'] > 99) {
+                               if ($answer['fitness'] >= 100) {
                                    echo " y";
                                } else {
                                    echo " n";
