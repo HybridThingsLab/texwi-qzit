@@ -150,6 +150,41 @@ function renderQuestion(array $data, int $nid): void
     $question = $data['question'];
     $answers  = $data['answers'];
 
+    /* PREPARE ANSWER SET
+    ------------------------------------------------------------------- */
+    $seed = crc32(json_encode($route)); // 12345; // SET SEED
+    mt_srand($seed);
+    $right = [];
+    $wrong = [];
+    // SORT RIGHT/WRONG
+    foreach ($answers as $answer) {
+        if ($answer['fitness'] >= 100) {
+            $right[] = $answer;
+        } else {
+            $wrong[] = $answer;
+        }
+    }
+    // ADD ONE RIGHT ANSWER IF AVAILABLE
+    $result = [];
+    if (!empty($right)) {
+        $result[] = $right[array_rand($right)];
+        // REMOVE THE SELECTED RIGHT ANSWER FROM THE POOL
+        $pool = array_filter(
+            array_merge($right, $wrong),
+            fn($a) => $a['AID'] !== $result[0]['AID']
+        );
+    } else {
+        $pool = $wrong;
+    }
+    // SHUFFLE DETERMINISTICALLY
+    shuffle($pool);
+    // FILL UP TO 3 ANSWERS
+    $result = array_merge($result, array_slice($pool, 0, 3 - count($result)));
+    // SHUFFLE FINAL ORDER
+    shuffle($result);
+    // SET ANSWERS
+    $answers = $result;
+
     ?>
     <form id="quiz-form" method="post">
         <input
