@@ -34,9 +34,16 @@ body {
 main.quiz,
 main.factsheet {
   max-width: 40rem;
-  min-height: 60vh;
+
   margin: 0 auto;
   border-radius: 1rem;
+}
+main.quiz,
+main.quiz form,
+main.factsheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 70vh;
 }
 fieldset {
   border: none;
@@ -47,11 +54,11 @@ fieldset {
 -------------------------------------------------------- */
 legend {
   width: 100%;
-  min-height: 15vh;
+  min-height: 10vh;
 
   margin: auto;
   margin-bottom: 1rem;
-  font-size: 2rem;
+  font-size: 1.5rem;
   line-height: 1.2;
   padding: .5em;
 /*background-color: #ff0000;*/
@@ -111,15 +118,36 @@ body.done .quiz-option.y span {
   background-color: #00ff00;
 }
 body.done .quiz-option.n span {
-  background-color: #ff0000;
-  opacity: 0.2;
+  opacity: 1;
+  background-color: #ff00002e;
+  color: #ff00003b;
 }
-body.done .quiz-option.selected span {
-  border: 2px solid var(--border);
-  border-color: #00ffff;
+body.done .quiz-option.selected.y span {
+  border: 2px solid #30dd00;
+}
+body.done .quiz-option.selected.n span {
+  opacity: 1;
+  background-color: #ff00002e;
+  border: 2px solid #dd000024;
+  color: #ff00003b;
+  text-decoration: line-through;
 }
 
 
+body.y {
+  animation: y 0.5s ease-out forwards;
+}
+@keyframes y {
+    from { background-color: #00ff00; }
+    to { background-color: #fffffff; }
+}
+body.n {
+  animation: n 0.5s ease-out forwards;
+}
+@keyframes n {
+    from { background-color: #ff0000; }
+    to { background-color: #fffffff; }
+}
 
 
 /* SHARED BUTTON STYLES */
@@ -133,21 +161,25 @@ button.button.next {
   bottom: 10vh;
 */
 
-  display: block;
   position: sticky;
   bottom: 0;
   opacity: 0.8;
 
-  width: 96%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
   height: 20vh;
-  min-height: 10vh;
+  min-height: 150px;
   max-width: 40rem;
 
   padding: 0.75rem 1.5rem;
   margin: auto;
+  margin-bottom: 0;
 
   border: 1px solid #007bff;
-  border-radius: 4px;
+  border-radius: .2em;
 
   background: #007bff;
   color: #fff;
@@ -159,8 +191,8 @@ button.button.next {
   appearance: none;
  -webkit-appearance: none;
 
-  font-size: 48px;
-  line-height: 48px;
+  font-size: 64px;
+  line-height: 0;
 }
 /* HOVER */
 a.button.next:hover,
@@ -180,4 +212,14 @@ button.button.next:focus-visible {
   outline-offset: 2px;
 }
 
+/* FACTSHEET
+-------------------------------------------------------- */
+main.factsheet {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+main.factsheet > div {
+  padding: .25em;
+  padding-bottom: 4vh;
+}
 /* ===================================================== */
