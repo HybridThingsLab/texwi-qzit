@@ -1,3 +1,14 @@
+# --------------------------------------------- #
+# TMP REDIRECTS TO SIMULATE GLOSSARY
+# --------------------------------------------- #
+Redirect /-/etikett https://de.wikipedia.org/wiki/Etikett
+Redirect /-/baumwolle https://de.wikipedia.org/wiki/Baumwolle
+Redirect /-/china https://de.wikipedia.org/wiki/China
+Redirect /-/turkei https://tr.wikipedia.org/wiki/T%C3%BCrkiye
+Redirect /-/herkunftsangabe https://www.europarl.europa.eu/news/de/agenda/plenary-news/2010-05-17/4/verpflichtende-ursprungskennzeichnung-hergestellt-in-fur-textilien
+Redirect /-/greenwashing https://www.un.org/en/climatechange/science/climate-issues/greenwashing
+# --------------------------------------------- #
+
 RewriteEngine On
 
 # DO NOT REWRITE cms.php
