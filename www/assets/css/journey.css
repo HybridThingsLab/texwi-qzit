@@ -131,6 +131,15 @@ body.done .quiz-option.selected.n span {
   text-decoration: line-through;
 }
 
+fieldset.is-invalid .quiz-option span {
+  color: #ff0000;
+  border: 2px solid #ff0000;
+}
+fieldset.is-invalid .quiz-error {
+  color: #ff0000;
+  padding-left: 1rem;
+}
+
 
 body.y {
   animation: y 0.5s ease-out forwards;

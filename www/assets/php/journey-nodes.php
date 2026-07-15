@@ -263,6 +263,7 @@ function renderQuestion(array $data, int $nid): void
         } ?>
     </form>
     </main>
+    <script src="/assets/js/ux.js"></script>
     <?php
 }
 
