@@ -105,7 +105,7 @@ if ($view === 'again') {
     <link rel="stylesheet" href="/assets/css/base.css" />
     <title><?php echo $routeName ?></title>
 <?php renderNode($db, $route, $nid); ?>
-<footer></footer>
+<!--<footer></footer>-->
 <script src="/assets/js/targetblank.js"></script>
 </body>
 </html>
