@@ -31,10 +31,8 @@ body {
 /* ===================================================== */
 /* QAFF
 -------------------------------------------------------- */
-main.quiz,
-main.factsheet {
+body.journey > main {
   max-width: 40rem;
-
   margin: 0 auto;
   border-radius: 1rem;
 }
@@ -222,4 +220,12 @@ main.factsheet > div {
   padding: .25em;
   padding-bottom: 4vh;
 }
+
+/* THE END
+-------------------------------------------------------- */
+main.theend {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
 /* ===================================================== */

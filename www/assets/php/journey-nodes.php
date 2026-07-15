@@ -12,12 +12,12 @@ function renderNode(PDO $db, array $route, int $nid): void
         echo 'NO SUCH NODE. GO TO START.';
         return;
     } elseif ($nid == $nodeMax) {
-        echo 'THIS IS THE END. THE ONLY END MY FRIEND.';
+        // THIS IS THE END. THE ONLY END MY FRIEND
+        renderEnd($route);
         return;
     }
 
     $node = $route[$nid];
-
     $type = $node['isType'];
     $id   = $node['isID'];
 
@@ -263,6 +263,24 @@ function renderQuestion(array $data, int $nid): void
     </form>
     </main>
     <?php
+}
+
+/* ========================================================================= */
+/* RENDER THE END
+============================================================================ */
+function renderEnd(array $route): void
+{
+  global $routeUrl;
+
+  echo '<link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
+  echo '</head>' . "\n";
+  echo '<body class="journey theend">' . "\n";
+  echo '<main class="theend">' . "\n";
+  echo '<p>THIS IS THE END. THE ONLY END MY FRIEND.</p>' . "\n";
+  echo '<p><a href="' . $routeUrl  . '/-/again">Nochmal probieren</a></p>' . "\n";
+  echo '<p><a href="/another/quiz">Anderes Quiz</a></p>' . "\n";
+  echo '</main>' . "\n";
+
 }
 
 /* ========================================================================= */
