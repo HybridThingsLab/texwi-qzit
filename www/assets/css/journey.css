@@ -34,6 +34,7 @@ body {
 body.journey > main {
   max-width: 40rem;
   margin: 0 auto;
+  margin-top: 2vh;
   border-radius: 1rem;
 }
 main.quiz,
@@ -59,6 +60,7 @@ legend {
   font-size: 1.5rem;
   line-height: 1.2;
   padding: .5em;
+  padding-top: 0;
 /*background-color: #ff0000;*/
 }
 
@@ -227,7 +229,14 @@ main.factsheet {
 }
 main.factsheet > div {
   padding: .25em;
+  padding-top: 0;
   padding-bottom: 4vh;
+}
+main.factsheet p {
+  margin-top: .5em;
+}
+main.factsheet p:first-of-type {
+  margin-top: 0;
 }
 
 /* THE END
