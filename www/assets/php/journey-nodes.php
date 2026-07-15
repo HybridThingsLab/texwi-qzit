@@ -152,9 +152,10 @@ function renderQuestion(array $data, int $nid): void
              . $routeUrl . '/'
              . (int)($nid + 1) . '">→</a>';
       } */
+      echo '</main>';
       return;
     }
-    echo '</main>';
+
 
     $question = $data['question'];
     $answers  = $data['answers'];
