@@ -17,10 +17,10 @@
   --background: #f8fafc;
   --white: #ffffff;
 }
-
 body {
   margin: 0;
   padding: 2rem;
+  padding-bottom: 0;
   font-family: system-ui, sans-serif;
   background: var(--background);
   color: var(--text);
@@ -28,6 +28,14 @@ body {
 
   overflow-y: scroll;
 }
+footer {
+  height: 100vh;
+  width: calc(100% + 4rem);
+  margin-left: -2rem;
+  margin-top: 10vh;
+  background-color: #cccccc;
+}
+
 /* ===================================================== */
 /* QAFF
 -------------------------------------------------------- */
