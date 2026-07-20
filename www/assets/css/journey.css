@@ -287,6 +287,11 @@ body.done.n div.splash {
 body.factsheet {
   color: #ffffff;
   background-color: #007bff;
+
+  background-image: url("/assets/svg/drippy_01.svg");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 100% auto;
 }
 body.factsheet a.button.next,
 body.factsheet button.button.next {
