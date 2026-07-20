@@ -19,7 +19,7 @@
 }
 body {
   margin: 0;
-  padding: 2rem;
+  padding: 1rem;
   padding-bottom: 0;
   font-family: system-ui, sans-serif;
   background: var(--background);
@@ -54,7 +54,7 @@ main.factsheet {
 }
 fieldset {
   border: none;
-  padding: 0;
+  padding: 0 10px;
   margin: 0 0 2rem;
 }
 /* QUESTION
@@ -256,8 +256,8 @@ div.splash {
   animation: hidesplash 1.5s forwards;
 }
 @keyframes hidesplash {
-  0% { opacity: 0.95; }
-  50% { opacity: 0.70; }
+  0% { opacity: 0.90; }
+  80% { opacity: 0.90; }
   100% { opacity: 0.00; }
 }
 
@@ -269,7 +269,7 @@ body.done div.splash {
   animation: hidesplash 1.5s forwards,
              feedbacktxt 1.5s forwards;
 }
-@keyframes feedbacktxt {
+@keyframes XXfeedbacktxt {
   0% { background-size: 180% auto; }
   100% { background-size: 50% auto; }
 }
