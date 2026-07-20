@@ -132,10 +132,20 @@ body.done .quiz-option.n span {
 }
 body.done .quiz-option.selected span {
   border: 2px solid #b9b9b9;
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: auto 80%;
+}
+body.done .quiz-option.selected.y span {
+  background-image: url("/assets/svg/option_y.svg");
+}
+body.done .quiz-option.selected.n span {
+  background-image: url("/assets/svg/option_n.svg");
 }
 body.done .quiz-option.selected.n span {
   opacity: 1;
   background-color: #ff00002e;
+  background-image: url("/assets/svg/option_n.svg");
   color: #ff00003b;
   text-decoration: line-through;
 }
