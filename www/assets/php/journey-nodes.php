@@ -131,10 +131,16 @@ function renderQuestion(array $data, int $nid): void
     global $route;
     global $routeUrl;
 
+    $buttontext = '→';
+    $buttonclass = ' arrow';
+
     $factsheet = $data['factsheet']['factsheet'];
     $storedAnswer = getStoredAnswer($nid);
 
     if ($view === 'info') {
+
+      $buttontext = 'Nächste Frage →';
+      $buttonclass = ' text';
 
       // DISPLAY FACTSHEET
       echo '<body class="journey factsheet">';
@@ -143,9 +149,12 @@ function renderQuestion(array $data, int $nid): void
       echo $factsheet;
       echo '</div>' . "\n";
       if ( $storedAnswer !== null ) {
-        echo '<a class="button next" href="'
+        echo '<a class="button next'
+             . $buttonclass
+             . '" href="'
              . $routeUrl . '/'
-             . (int)($nid + 2) . '">→</a>';
+             . (int)($nid + 2) . '">'
+             . $buttontext . '</a>';
       } /* else { // LINK FROM FACTSHEET
               // BACK TO QUESTIONS (IF UNANSWERED)
         echo '<a href="'
@@ -155,7 +164,6 @@ function renderQuestion(array $data, int $nid): void
       echo '</main>';
       return;
     }
-
 
     $question = $data['question'];
     $answers  = $data['answers'];
@@ -253,14 +261,31 @@ function renderQuestion(array $data, int $nid): void
             <?php endforeach; ?>
         </fieldset>
         <?php if ($storedAnswer === null) {
-            echo '<button class="button next" type="submit">→</button>';
+            $buttonclass = ' text';
+            $buttontext = 'Nächste Frage →';
+            echo '<button class="button next'
+                 . $buttonclass
+                 . '" type="submit">'
+                 . $buttontext
+                 . '</button>';
         } else {
-            echo '<a class="button next" href="' . $routeUrl . '/';
-          if (trim($factsheet) != '') {
-               echo (int)($nid + 1) . '/info">→</a>';
-          } else {
-               echo (int)($nid + 2) . '">→</a>';
-          }
+            if (trim($factsheet) != '') {
+                 $buttonclass = ' text';
+                 $buttontext = 'Mehr erfahren!';
+                 echo '<a class="button next' . $buttonclass
+                                              . '" href="'
+                                              . $routeUrl . '/';
+                 echo (int)($nid + 1) . '/info">'
+                                      . $buttontext . '</a>';
+            } else {
+                 $buttonclass = ' text';
+                 $buttontext = 'Nächste Frage →';
+                 echo '<a class="button next' . $buttonclass
+                                              . '" href="'
+                                              . $routeUrl . '/';
+                 echo (int)($nid + 2) . '" class="' . $buttonclass .
+                                      '">' . $buttontext . '</a>';
+            }
         } ?>
     </form>
     </main>
