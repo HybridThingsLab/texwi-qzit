@@ -130,13 +130,12 @@ body.done .quiz-option.n span {
   background-color: #ff00002e;
   color: #ff00003b;
 }
-body.done .quiz-option.selected.y span {
-  border: 2px solid #30dd00;
+body.done .quiz-option.selected span {
+  border: 2px solid #b9b9b9;
 }
 body.done .quiz-option.selected.n span {
   opacity: 1;
   background-color: #ff00002e;
-  border: 2px solid #dd000024;
   color: #ff00003b;
   text-decoration: line-through;
 }
