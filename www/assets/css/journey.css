@@ -284,6 +284,21 @@ body.done.n div.splash {
 
 /* FACTSHEET
 -------------------------------------------------------- */
+body.factsheet {
+  color: #ffffff;
+  background-color: #007bff;
+}
+body.factsheet a.button.next,
+body.factsheet button.button.next {
+  background: #0056b3;
+  border-color: #0056b3;
+}
+body.factsheet a.button.next:hover,
+body.factsheet button.button.next:hover {
+  border: 2px solid #ffffff;
+}
+
+
 main.factsheet {
   font-size: 1.5rem;
   line-height: 1.3;
