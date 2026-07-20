@@ -209,9 +209,9 @@ function renderQuestion(array $data, int $nid): void
     }
 
     ?>
-    <body class="journey questions<?= $storedAnswer !== null ? ' done '
-                                   . ($storedAnswerRight ? ' y' : ' n')
-                                   : '' ?>">
+    <body class="journey questions
+        <?= $storedAnswer !== null ? ' done' . ($storedAnswerRight ? ' y' : ' n') : '' ?>
+        <?= !empty(trim((string)$factsheet)) ? ' proceed' : '' ?>">
     <div class="splash"></div>
     <main class="quiz">
     <form id="quiz-form" method="post">
@@ -270,7 +270,7 @@ function renderQuestion(array $data, int $nid): void
                  . '</button>';
         } else {
             if (trim($factsheet) != '') {
-                 $buttonclass = ' text';
+                 $buttonclass = ' text factsheet';
                  $buttontext = 'Mehr erfahren!';
                  echo '<a class="button next' . $buttonclass
                                               . '" href="'
@@ -280,7 +280,7 @@ function renderQuestion(array $data, int $nid): void
                  echo '<script>setTimeout(()=>location.href=\''
                       . $routeUrl . '/';
                  echo (int)($nid + 1) . '/info'
-                      . '\',2500);</script>' . "\n";
+                      . '\',3000);</script>' . "\n";
             } else {
                  $buttonclass = ' text';
                  $buttontext = 'Nächste Frage →';
