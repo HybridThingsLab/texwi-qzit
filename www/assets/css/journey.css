@@ -85,9 +85,9 @@ legend {
 }
 .quiz-option span {
   display: block;
-  padding: 1rem;
+  padding: 20px 30px;
   border: 2px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: 50px;
   background: white;
   transition:
     background-color 150ms ease,
@@ -133,7 +133,7 @@ body.done .quiz-option.n span {
 body.done .quiz-option.selected span {
   border: 2px solid #b9b9b9;
   background-repeat: no-repeat;
-  background-position: right 10px center;
+  background-position: right 20px center;
   background-size: auto 80%;
 }
 body.done .quiz-option.selected.y span {
@@ -204,7 +204,7 @@ button.button.next {
   margin-bottom: 0;
 
   border: 1px solid #007bff;
-  border-radius: 100px;
+  border-radius: 50px;
 
   background: #007bff;
   color: #fff;
