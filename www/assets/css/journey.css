@@ -229,6 +229,47 @@ button.button.next:focus-visible {
   outline-offset: 2px;
 }
 
+/* SPLASH
+-------------------------------------------------------- */
+div.splash {
+
+  position: fixed;
+  display: none;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  justify-content: center;
+  align-items: center;
+
+  z-index: 100;
+  pointer-events: none;
+  animation: hidesplash 1.5s forwards;
+}
+@keyframes hidesplash {
+  0% { opacity: 0.95; }
+  50% { opacity: 0.70; }
+  100% { opacity: 0.00; }
+}
+
+body.done div.splash {
+  display: flex;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 80% auto;
+  animation: hidesplash 1.5s forwards,
+             feedbacktxt 1.5s forwards;
+}
+@keyframes feedbacktxt {
+  0% { background-size: 180% auto; }
+  100% { background-size: 50% auto; }
+}
+body.done.y div.splash {
+  background-color: #00ff00;
+  background-image: url("/assets/svg/splash_richtig.svg");
+}
+body.done.n div.splash {
+  background-color: #ff0000;
+  background-image: url("/assets/svg/splash_falsch.svg");
+}
+
 /* FACTSHEET
 -------------------------------------------------------- */
 main.factsheet {

@@ -204,6 +204,7 @@ function renderQuestion(array $data, int $nid): void
     <body class="journey questions<?= $storedAnswer !== null ? ' done '
                                    . ($storedAnswerRight ? ' y' : ' n')
                                    : '' ?>">
+    <div class="splash"></div>
     <main class="quiz">
     <form id="quiz-form" method="post">
         <input
