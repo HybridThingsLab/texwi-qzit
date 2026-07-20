@@ -168,15 +168,57 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // UPDATE FACTSHEET CONTENT
     if (isset($_POST['factsheet_id'], $_POST['factsheet_text'])) {
 
-        $db->prepare("
-            UPDATE factsheets
-            SET factsheet = ?
-            WHERE FID = ?
-        ")->execute([
-            $_POST['factsheet_text'],
-            (int)$_POST['factsheet_id']
-        ]);
+        $fid  = (int)$_POST['factsheet_id'];
+        $text = trim($_POST['factsheet_text']);
+
+        if ($text === '-') {
+            // UNLINK THE FACTSHEET FROM ALL QUESTIONS
+            // AND DELETE IT
+            $db->prepare("
+                DELETE FROM question_factsheet
+                WHERE factsheetID = ?
+            ")->execute([
+                $fid
+            ]);
+            $db->prepare("
+                DELETE FROM factsheets
+                WHERE FID = ?
+            ")->execute([
+                $fid
+            ]);
+        } elseif ($text === '') {
+
+            // UNLINK THE FACTSHEET FROM THIS QUESTION
+            $db->prepare("
+                DELETE FROM question_factsheet
+                WHERE questionID = ?
+                  AND factsheetID = ?
+            ")->execute([
+                $qid,
+                $fid
+            ]);
+        } else {
+            // UPDATE THE FACTSHEET
+            $db->prepare("
+                UPDATE factsheets
+                SET factsheet = ?
+                WHERE FID = ?
+            ")->execute([
+                $text,
+                $fid
+            ]);
+        }
     }
+    // CLEAN-UP: DELETE EMPTY FACTSHEETS (+ REFERENCES)
+    $db->prepare("
+        DELETE FROM factsheets
+        WHERE TRIM(COALESCE(factsheet, '')) IN ('', '-')
+          AND NOT EXISTS (
+              SELECT 1
+              FROM question_factsheet qf
+              WHERE qf.factsheetID = factsheets.FID
+          )
+    ")->execute();
     /* UPDATE (= GO TO) EDIT PAGE
     ------------------------------------------------------------------- */
     header("Location: cms.php?qid=$qid");
@@ -381,7 +423,7 @@ function addExistingAnswer() {
       htmlspecialchars($factsheet['factsheet']) ?></textarea>
 <?php endif; ?>
 <button type="submit" name="create_factsheet">
-    Neues Factsheet anlegen
+    Leeres Factsheet anlegen
 </button>
 </div>
 
