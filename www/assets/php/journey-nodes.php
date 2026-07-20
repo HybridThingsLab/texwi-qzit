@@ -276,7 +276,11 @@ function renderQuestion(array $data, int $nid): void
                                               . '" href="'
                                               . $routeUrl . '/';
                  echo (int)($nid + 1) . '/info">'
-                                      . $buttontext . '</a>';
+                                      . $buttontext . '</a>' . "\n";
+                 echo '<script>setTimeout(()=>location.href=\''
+                      . $routeUrl . '/';
+                 echo (int)($nid + 1) . '/info'
+                      . '\',4000);</script>' . "\n";
             } else {
                  $buttonclass = ' text';
                  $buttontext = 'Nächste Frage →';
