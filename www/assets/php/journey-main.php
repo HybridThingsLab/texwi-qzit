@@ -102,6 +102,7 @@ if ($view === 'again') {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="/assets/css/base.css" />
     <title><?php echo $routeName ?></title>
 <?php renderNode($db, $route, $nid); ?>
