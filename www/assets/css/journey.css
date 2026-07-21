@@ -19,8 +19,7 @@
 }
 body {
   margin: 0;
-  padding: 1rem;
-  padding-bottom: 0;
+  padding: 0 1rem;
   font-family: system-ui, sans-serif;
   background: var(--background);
   color: var(--text);
@@ -45,10 +44,9 @@ html { scrollbar-color: #e0e0e0 #ffffff; } /* Firefox */
 /* QAFF
 -------------------------------------------------------- */
 body.journey > main {
-  max-width: 40rem;
+  max-width: 650px;
   margin: 0 auto;
-  margin-top: 2vh;
-  border-radius: 1rem;
+  padding-top: 170px;
 }
 main.quiz,
 main.quiz form,
@@ -56,6 +54,9 @@ main.factsheet {
   display: flex;
   flex-direction: column;
   min-height: 70vh;
+}
+main.quiz form {
+  min-height: calc(70vh - 170px);
 }
 fieldset {
   border: none;
@@ -164,22 +165,6 @@ fieldset.is-invalid .quiz-error {
   padding-left: 1rem;
 }
 
-
-body.y {
-  animation: y 0.5s ease-out forwards;
-}
-@keyframes y {
-    from { background-color: #00ff00; }
-    to { background-color: #fffffff; }
-}
-body.n {
-  animation: n 0.5s ease-out forwards;
-}
-@keyframes n {
-    from { background-color: #ff0000; }
-    to { background-color: #fffffff; }
-}
-
 /* SHARED BUTTON STYLES */
 a.button.next,
 button.button.next {
@@ -194,7 +179,7 @@ button.button.next {
 
   width: 100%;
   height: 5rem;
-  max-width: 40rem;
+  max-width: 650px;
 
   padding: 0.75rem 1.5rem;
   margin: auto;
@@ -241,7 +226,6 @@ button.button.next.text {
 /* SPLASH
 -------------------------------------------------------- */
 div.splash {
-
   position: fixed;
   display: none;
   inset: 0; /* top:0; right:0; bottom:0; left:0 */
@@ -250,86 +234,48 @@ div.splash {
 
   z-index: 100;
   pointer-events: none;
-  animation: hidesplash 0.2s forwards;
 }
-@keyframes hidesplash {
-  0% { opacity: 0.80; }
-  60% { opacity: 0.80; }
+@keyframes splash {
+  0% { opacity: 0.00; }
+  20% { opacity: 0.90; }
+  80% { opacity: 0.90; }
   100% { opacity: 0.00; }
 }
-/* HANDLE AUTO-PROCEED */
-html.js body.proceed div.splash {
-  background-image: none;
-  animation: proceedsplash 3.0s forwards;
-}
-@keyframes proceedsplash {
-  0% { opacity: 0.20; }
-  100% { opacity: 1.00; }
-}
-html.js body.done.proceed a.button.factsheet,
-html.js body.done.proceed button.button.factsheet {
-  display: none;
-}
-html.js body.done legend,
-html.js body.done .quiz-option.y span,
-html.js body.done .quiz-option.selected span {
-  position: relative;
-  z-index: 200;
-}
-html.js body.done .quiz-option.n span {
-  opacity: 0.5;
-  color: #ffffff;
-}
-
 body.done div.splash {
   display: flex;
   background-repeat: no-repeat;
-  background-position: center center;
-  background-size: 80% auto;
-  animation: hidesplash 1.5s forwards,
-             feedbacktxt 1.5s forwards;
+  background-position: center top;
+  background-size: 2250px auto;
+  animation: splash 2.5s forwards;
 }
-@keyframes XXfeedbacktxt {
-  0% { background-size: 180% auto; }
-  100% { background-size: 50% auto; }
+body.done.proceed div.splash {
+  animation: splashproceed 2.5s forwards;
+}
+@keyframes splashproceed {
+  0% { opacity: 0.00; }
+  20% { opacity: 0.90; }
+  100% { opacity: 0.90; }
 }
 body.done.y div.splash {
-  background-color: #00ff00;
-/*background-image: url("/assets/svg/splash_richtig.svg");*/
+  background-image: url("/assets/svg/bg_diagonale.svg");
 }
 body.done.n div.splash {
-  background-color: #ff0000;
-/*background-image: url("/assets/svg/splash_falsch.svg");*/
+  background-image: url("/assets/svg/bg_diagonale.svg");
 }
 
 /* FACTSHEET
 -------------------------------------------------------- */
 body.factsheet {
-  color: #ffffff;
-  background-color: #007bff;
-
-  background-image: url("/assets/svg/drippy_01.svg");
+  background-image: url("/assets/svg/bg_factsheet.svg");
   background-repeat: no-repeat;
-  background-position: right center;
-  background-size: 100% auto;
+  background-position: center top;
+  background-size: 2250px auto;
 }
-body.factsheet.y {
-  animation: fadein-y 2.0s forwards;
-}
-@keyframes fadein-y {
-  0% { background-color: #00ff00; }
-  100% { background-color: #007bff; }
-}
-body.factsheet.n {
-  animation: fadein-n 2.0s forwards;
-}
-@keyframes fadein-n {
-  0% { background-color: #ff0000; }
-  100% { background-color: #007bff; }
-}
-main.factsheet {
+body.factsheet > main {
   font-size: 1.5rem;
   line-height: 1.3;
+
+  padding-top: 300px;
 }
 main.factsheet > div {
   padding: .25em;
