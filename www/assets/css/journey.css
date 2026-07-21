@@ -175,17 +175,9 @@ body.n {
     to { background-color: #fffffff; }
 }
 
-
 /* SHARED BUTTON STYLES */
 a.button.next,
 button.button.next {
-
-/*
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 10vh;
-*/
 
   position: sticky;
   bottom: 0;
