@@ -137,13 +137,32 @@ function renderQuestion(array $data, int $nid): void
     $factsheet = $data['factsheet']['factsheet'];
     $storedAnswer = getStoredAnswer($nid);
 
+    $question = $data['question'];
+    $answers  = $data['answers'];
+
+    /* CHECK IF STORED ANSWER IS RIGHT
+    ------------------------------------------------------------------- */
+    $storedAnswerRight = false;
+    if ($storedAnswer !== null) {
+        foreach ($answers as $answer) {
+            if ($answer['AID'] == $storedAnswer) {
+                $storedAnswerRight = $answer['fitness'] >= 100;
+                break;
+            }
+        }
+    }
+
+    /* DISPLAY FACTSHEET (view=info)
+    ------------------------------------------------------------------- */
     if ($view === 'info') {
 
       $buttontext = 'Nächste Frage →';
       $buttonclass = ' text';
 
-      // DISPLAY FACTSHEET
-      echo '<body class="journey factsheet">';
+      echo '<body class="journey factsheet';
+           if ( $storedAnswerRight ) { echo ' y'; }
+           else { echo ' n'; }
+      echo '">';
       echo '<main class="factsheet">';
       echo '<div>' . "\n";
       echo $factsheet;
@@ -164,9 +183,6 @@ function renderQuestion(array $data, int $nid): void
       echo '</main>';
       return;
     }
-
-    $question = $data['question'];
-    $answers  = $data['answers'];
 
     /* PREPARE ANSWER SET
     ------------------------------------------------------------------- */
@@ -195,18 +211,6 @@ function renderQuestion(array $data, int $nid): void
     shuffle($result);
     // SET ANSWERS
     $answers = $result;
-
-    /* CHECK IF STORED ANSWER IS RIGHT
-    ------------------------------------------------------------------- */
-    $storedAnswerRight = false;
-    if ($storedAnswer !== null) {
-        foreach ($answers as $answer) {
-            if ($answer['AID'] == $storedAnswer) {
-                $storedAnswerRight = $answer['fitness'] >= 100;
-                break;
-            }
-        }
-    }
 
     ?>
     <body class="journey questions
