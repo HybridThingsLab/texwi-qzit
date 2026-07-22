@@ -306,3 +306,23 @@ main.theend {
 }
 
 /* ===================================================== */
+/* R E S P O N S I V E
+-------------------------------------------------------- */
+@media ( max-width: 800px ) {
+
+  body.journey > main {
+    padding-top: 100px;
+  }
+  main.quiz form {
+    min-height: calc(70vh - 100px);
+  }
+  body.factsheet,
+  body.done div.splash {
+    background-size: 1100px auto;
+    background-position: center top 40px;
+  }
+  body.factsheet > main {
+    padding-top: 190px;
+  }
+}
+/* ===================================================== */
