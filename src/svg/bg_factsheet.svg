@@ -26,18 +26,18 @@
      guidetolerance="10"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:window-width="2085"
-     inkscape:window-height="1213"
+     inkscape:window-width="1737"
+     inkscape:window-height="1253"
      id="namedview888"
      showgrid="false"
      inkscape:pagecheckerboard="true"
      inkscape:zoom="0.7919596"
-     inkscape:cx="1381.3242"
-     inkscape:cy="493.8602"
-     inkscape:window-x="0"
+     inkscape:cx="1101.9897"
+     inkscape:cy="589.96558"
+     inkscape:window-x="348"
      inkscape:window-y="25"
      inkscape:window-maximized="0"
-     inkscape:current-layer="g4308" />
+     inkscape:current-layer="g2562" />
   <metadata
      id="metadata833">
     <rdf:RDF>
@@ -46,7 +46,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title />
+        <dc:title></dc:title>
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -54,8 +54,7 @@
      inkscape:groupmode="layer"
      id="layer1"
      inkscape:label="XX_REF"
-     style="display:none"
-     sodipodi:insensitive="true">
+     style="display:none">
     <g
        id="drippy_01"
        transform="translate(1621.7042,-561.38335)">
@@ -528,7 +527,7 @@
        inkscape:connector-curvature="0" />
   </g>
   <g
-     style="display:inline"
+     style="display:none"
      inkscape:label="diagonale"
      id="g4308"
      inkscape:groupmode="layer">
@@ -537,5 +536,128 @@
        d="M 2342.1887,25.26108 -136.43592,255.6766 -126.07709,367.11249 2352.5476,136.69822 Z"
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-variant-east-asian:normal;font-feature-settings:normal;font-variation-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;shape-margin:0;inline-size:0;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;vector-effect:none;fill:#cccccc;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:200px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate;stop-color:#000000"
        inkscape:connector-curvature="0" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="g2293"
+     inkscape:label="falsch"
+     style="display:none">
+    <path
+       inkscape:connector-curvature="0"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-variant-east-asian:normal;font-feature-settings:normal;font-variation-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;shape-margin:0;inline-size:0;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;vector-effect:none;fill:#ff5555;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:200px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate;stop-color:#000000"
+       d="M 2342.1887,25.26108 -136.43592,255.6766 -126.07709,367.11249 2352.5476,136.69822 Z"
+       id="path2291" />
+    <g
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:85.4275px;line-height:1.25;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.999998"
+       id="text2297"
+       transform="rotate(-6.3623511,229.41586,409.72475)"
+       aria-label="Falsch">
+      <path
+         inkscape:connector-curvature="0"
+         id="path2303"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1054.6943,264.93897 h -35.2816 v 59.20126 h 14.0101 v -23.49256 h 17.2564 v -9.99502 h -17.2564 v -15.71866 h 19.8192 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2305"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1093.7493,310.98439 v -17.59806 c 0,-10.50758 -5.6382,-16.06037 -18.794,-16.06037 -5.1257,0 -11.3619,1.19598 -17.0855,3.33167 l 3.0754,8.88446 c 4.5276,-1.53769 8.9698,-2.39197 11.8744,-2.39197 5.5528,0 7.6885,1.62312 7.6885,7.00506 v 1.96483 h -4.6131 c -13.7539,0 -21.2715,5.38193 -21.2715,15.29152 0,8.28647 5.7237,14.18097 14.779,14.18097 5.3819,0 10.4221,-1.79398 13.6684,-6.74878 2.1357,4.44223 5.6382,6.06536 10.9347,6.49249 l 2.8191,-8.79903 c -2.1357,-0.76885 -3.0754,-2.05026 -3.0754,-5.55279 z m -20.4172,4.9548 c -3.3316,0 -5.2965,-2.13569 -5.2965,-5.72364 0,-4.52766 2.99,-6.66335 9.1408,-6.66335 h 3.3317 v 8.11561 c -1.6232,2.64826 -4.1006,4.27138 -7.176,4.27138 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2307"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1116.6292,325.5925 c 3.2462,0 6.1508,-0.68342 8.201,-1.5377 l -2.6482,-9.56788 c -0.598,0.25628 -1.2814,0.42714 -2.2211,0.42714 -1.6231,0 -2.3066,-0.9397 -2.3066,-2.81911 v -52.79419 l -13.4975,1.45226 v 51.8545 c 0,8.28646 4.6131,12.98498 12.4724,12.98498 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2309"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1145.9202,277.32596 c -11.4473,0 -18.5378,6.06535 -18.5378,13.83925 0,7.00506 4.4422,11.61814 13.4121,14.18097 8.201,2.30654 9.5679,3.24624 9.5679,6.32163 0,2.73368 -2.4774,4.27138 -6.5779,4.27138 -4.4423,0 -8.6282,-1.79398 -12.0453,-4.44223 l -6.5779,7.34676 c 4.4422,4.0151 11.1056,6.74878 18.9649,6.74878 11.2764,0 20.1609,-5.55279 20.1609,-14.94982 0,-8.11561 -5.0403,-11.87442 -14.0101,-14.43724 -8.1157,-2.39197 -9.3116,-3.4171 -9.3116,-5.80907 0,-2.05026 1.7939,-3.4171 5.4673,-3.4171 3.9297,0 7.6885,1.28141 11.191,3.50252 l 4.9548,-7.60304 c -4.1859,-3.4171 -10.0804,-5.55279 -16.6583,-5.55279 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2311"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1190.8056,277.32596 c -13.5829,0 -22.2111,10.08044 -22.2111,24.51769 0,14.35182 8.5427,23.74885 22.4674,23.74885 6.2362,0 11.1056,-2.05026 15.2915,-5.38194 l -5.8945,-8.37189 c -3.2462,2.05026 -5.4673,3.07539 -8.7136,3.07539 -5.3819,0 -8.9698,-3.07539 -8.9698,-13.15584 0,-10.16587 3.3316,-14.09553 9.1407,-14.09553 3.0754,0 5.7236,1.02513 8.6282,3.24624 l 5.809,-8.03018 c -4.3568,-3.67339 -9.2261,-5.55279 -15.5478,-5.55279 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2313"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1238.6037,277.32596 c -5.2966,0 -9.3971,2.13569 -13.0705,6.23621 v -24.17599 l -13.4975,1.36684 v 63.38721 h 13.4975 v -31.09561 c 2.392,-3.67338 4.8694,-5.80907 7.8594,-5.80907 2.5628,0 4.2714,1.28141 4.2714,6.06535 v 30.83933 h 13.4975 v -33.14587 c 0,-8.62818 -4.6985,-13.6684 -12.5578,-13.6684 z" />
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:85.4275px;line-height:1.25;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.999998"
+       x="1038.6508"
+       y="45.239925"
+       id="text2301"
+       transform="rotate(-5.0796206)"><tspan
+         sodipodi:role="line"
+         id="tspan2299"
+         x="1038.6508"
+         y="45.239925"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998">Falsch</tspan></text>
+  </g>
+  <g
+     style="display:inline"
+     inkscape:label="richtig"
+     id="g2562"
+     inkscape:groupmode="layer">
+    <path
+       id="path2542"
+       d="M 2342.1887,25.26108 -136.43592,255.6766 -126.07709,367.11249 2352.5476,136.69822 Z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-variant-east-asian:normal;font-feature-settings:normal;font-variation-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;shape-margin:0;inline-size:0;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;vector-effect:none;fill:#66ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:200px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate;stop-color:#000000"
+       inkscape:connector-curvature="0" />
+    <g
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:85.4275px;line-height:1.25;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;display:inline;stroke-width:0.999998"
+       id="text2560"
+       transform="rotate(-6.1674718,226.46236,602.01991)"
+       aria-label="Richtig">
+      <path
+         inkscape:connector-curvature="0"
+         id="path2586"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1025.123,321.83813 h 15.8041 l -15.0353,-25.20111 c 7.6885,-3.58795 11.3619,-8.20104 11.3619,-15.97494 0,-12.30156 -8.2865,-18.0252 -24.3468,-18.0252 h -19.39208 v 59.20125 h 14.01008 v -22.63828 h 5.4674 z m -17.5981,-49.37709 h 5.0403 c 6.9196,0 10.2513,2.4774 10.2513,8.20104 0,6.23621 -3.2463,8.88446 -9.3971,8.88446 h -5.8945 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2588"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1052.6467,252.55643 c -4.6985,0 -7.9448,3.33168 -7.9448,7.68848 0,4.3568 3.2463,7.68847 7.9448,7.68847 4.6985,0 8.0302,-3.33167 8.0302,-7.68847 0,-4.3568 -3.3317,-7.68848 -8.0302,-7.68848 z m 6.8342,23.9197 h -13.4976 v 45.362 h 13.4976 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2590"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1089.6581,275.02387 c -13.5829,0 -22.2111,10.08044 -22.2111,24.51769 0,14.35182 8.5427,23.74884 22.4674,23.74884 6.2362,0 11.1056,-2.05026 15.2915,-5.38193 l -5.8945,-8.37189 c -3.2462,2.05026 -5.4673,3.07538 -8.7136,3.07538 -5.3819,0 -8.9699,-3.07538 -8.9699,-13.15583 0,-10.16587 3.3317,-14.09554 9.1408,-14.09554 3.0754,0 5.7236,1.02513 8.6282,3.24625 l 5.809,-8.03019 c -4.3568,-3.67338 -9.2261,-5.55278 -15.5478,-5.55278 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2592"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1137.4562,275.02387 c -5.2966,0 -9.3971,2.13568 -13.0705,6.2362 v -24.17598 l -13.4975,1.36684 v 63.3872 h 13.4975 v -31.0956 c 2.392,-3.67339 4.8694,-5.80907 7.8594,-5.80907 2.5628,0 4.2714,1.28141 4.2714,6.06535 v 30.83932 h 13.4975 v -33.14586 c 0,-8.62818 -4.6985,-13.6684 -12.5578,-13.6684 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2594"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1184.0288,311.07427 c -1.794,1.11056 -3.3316,1.53769 -4.8693,1.53769 -2.8191,0 -4.2714,-1.53769 -4.2714,-5.89449 v -20.84431 h 8.9699 l 1.4522,-9.39703 h -10.4221 v -11.36185 l -13.4976,1.53769 v 9.82416 h -6.407 v 9.39703 h 6.407 v 21.01516 c 0,10.67844 4.8694,16.31665 14.8644,16.40208 4.1005,0 8.8845,-1.19598 12.3016,-3.58795 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2596"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1199.8089,252.55643 c -4.6985,0 -7.9448,3.33168 -7.9448,7.68848 0,4.3568 3.2463,7.68847 7.9448,7.68847 4.6985,0 8.0302,-3.33167 8.0302,-7.68847 0,-4.3568 -3.3317,-7.68848 -8.0302,-7.68848 z m 6.8342,23.9197 h -13.4976 v 45.362 h 13.4976 z" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path2598"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         d="m 1255.7853,269.12937 c -5.4674,3.24624 -11.2765,6.15078 -21.3569,5.8945 -11.8744,0 -19.9046,6.32163 -19.9046,16.57293 0,5.8945 2.3065,9.90959 8.1156,12.98498 -3.2463,2.05026 -5.3819,5.38193 -5.3819,8.7136 0,4.86937 4.015,8.96989 13.9246,8.96989 h 6.578 c 4.5276,0 6.4924,1.79398 6.4924,4.44223 0,2.90454 -1.8794,5.12565 -9.8241,5.12565 -8.2011,0 -9.9096,-1.70855 -9.9096,-5.63821 h -12.1307 c 0,8.96988 4.5276,14.6081 21.6986,14.6081 15.5478,0 23.7488,-5.72364 23.7488,-15.03524 0,-7.60305 -6.7488,-13.15584 -17.3418,-13.15584 h -6.8342 c -4.3568,0 -4.9548,-1.36683 -4.9548,-2.73367 0,-1.02513 0.5126,-2.05026 1.4523,-2.56283 1.6231,0.34171 3.3317,0.51257 5.2111,0.51257 11.789,0 19.0503,-6.40707 19.0503,-15.2061 0,-5.8945 -2.8191,-9.22617 -8.5427,-11.70357 5.7236,0 9.9096,-0.51256 13.0704,-1.79397 z m -21.0152,14.77896 c 4.5276,0 6.8342,2.30654 6.8342,7.34676 0,5.21108 -2.392,7.85933 -6.8342,7.85933 -4.1005,0 -6.8342,-2.73368 -6.8342,-7.68847 0,-4.69852 2.6482,-7.51762 6.8342,-7.51762 z" />
+    </g>
+    <text
+       transform="rotate(-5.0796206)"
+       id="text2584"
+       y="-16.826529"
+       x="1018.0657"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:85.4275px;line-height:1.25;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;display:inline;stroke-width:0.999998"
+       xml:space="preserve"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.4275px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:0.999998"
+         y="-16.826529"
+         x="1018.0657"
+         id="tspan2582"
+         sodipodi:role="line">Richtig</tspan></text>
   </g>
 </svg>

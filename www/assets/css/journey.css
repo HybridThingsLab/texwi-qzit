@@ -257,10 +257,10 @@ body.done.proceed div.splash {
   100% { opacity: 0.90; }
 }
 body.done.y div.splash {
-  background-image: url("/assets/svg/bg_diagonale.svg");
+  background-image: url("/assets/svg/bg_diagonale-y.svg");
 }
 body.done.n div.splash {
-  background-image: url("/assets/svg/bg_diagonale.svg");
+  background-image: url("/assets/svg/bg_diagonale-n.svg");
 }
 
 /* FACTSHEET
