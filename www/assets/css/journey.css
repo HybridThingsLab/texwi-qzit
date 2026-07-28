@@ -243,6 +243,27 @@ button.button.next.text {
   color: transparent; /* HIDE TEXT */
 }
 
+/* INITIAL STATE */
+#quiz-form button[type="submit"] {
+    opacity: .2;
+    cursor: default;
+    transition: opacity .2s ease;
+}
+/* ACTIVE STATE */
+#quiz-form:has(input[name="answer"]:checked) button[type="submit"] {
+    opacity: 1;
+    cursor: pointer;
+    animation: nudge .35s ease;
+}
+@keyframes nudge {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(-3px); }
+    40%  { transform: translateX(3px); }
+    60%  { transform: translateX(-2px); }
+    80%  { transform: translateX(2px); }
+    100% { transform: translateX(0); }
+}
+
 /* SPLASH
 -------------------------------------------------------- */
 div.splash {
@@ -319,6 +340,9 @@ main.theend {
 -------------------------------------------------------- */
 @media ( max-width: 800px ) {
 
+  :root {
+    font-size: 20px;
+  }
   body.journey > main {
     padding-top: 100px;
   }
