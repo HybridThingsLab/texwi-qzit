@@ -269,12 +269,13 @@ body.done div.splash {
   animation: splash 2.5s forwards;
 }
 body.done.proceed div.splash {
-  animation: splashproceed 2.5s forwards;
+  animation: splashproceed 1.5s forwards;
 }
 @keyframes splashproceed {
   0% { opacity: 0.00; }
   20% { opacity: 0.90; }
-  100% { opacity: 0.90; }
+  80% { opacity: 0.90; }
+  100% { opacity: 0.00; }
 }
 body.done.y div.splash {
   background-image: url("/assets/svg/bg_diagonale-y.svg");
