@@ -145,6 +145,25 @@ legend {
 /*transform: scale(0.99);*/
 }
 
+body.done.y {
+  animation: highlight-y 1.5s ease;
+}
+@keyframes highlight-y {
+  0% { background-color: var(--background); }
+  20% { background-color: rgb(55, 218, 98); }
+  80% { background-color: var(--background); }
+  100% { background-color: var(--background); }
+}
+body.done.n {
+  animation: highlight-n 1.5s ease;
+}
+@keyframes highlight-n {
+  0% { background-color: var(--background); }
+  20% { background-color: rgb(236, 56, 107); }
+  80% { background-color: var(--background); }
+  100% { background-color: var(--background); }
+}
+
 body.done .quiz-option:hover span {
   cursor: default;
 }
@@ -287,15 +306,14 @@ body.done div.splash {
   background-repeat: no-repeat;
   background-position: center top;
   background-size: 2250px auto;
-  animation: splash 2.5s forwards;
+  animation: splash 1.5s forwards;
 }
 body.done.proceed div.splash {
   animation: splashproceed 1.5s forwards;
 }
 @keyframes splashproceed {
-  0% { opacity: 0.00; }
+  0% { opacity: 0.90; }
   20% { opacity: 0.90; }
-  80% { opacity: 0.90; }
   100% { opacity: 0.00; }
 }
 body.done.y div.splash {
