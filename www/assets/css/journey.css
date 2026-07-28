@@ -184,6 +184,7 @@ body.done .quiz-option.y span {
   background-image: url("/assets/svg/option_y.svg");
 }
 body.done .quiz-option.n.selected span {
+  text-decoration: line-through;
   background-image: url("/assets/svg/option_n.svg");
 }
 
