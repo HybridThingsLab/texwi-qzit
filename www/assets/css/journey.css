@@ -301,24 +301,17 @@ div.splash {
   z-index: 100;
   pointer-events: none;
 }
-@keyframes splash {
-  0% { opacity: 0.00; }
-  20% { opacity: 0.50; }
-  100% { opacity: 0.00; }
-}
 body.done div.splash {
   display: flex;
   background-repeat: no-repeat;
   background-position: center top;
   background-size: 2250px auto;
-  animation: splash 1.5s forwards;
+  animation: splash 2.5s forwards;
 }
-body.done.proceed div.splash {
-  animation: splashproceed 1.5s forwards;
-}
-@keyframes splashproceed {
-  0% { opacity: 0.50; }
-  20% { opacity: 0.50; }
+@keyframes splash {
+  0% { opacity: 0.00; }
+  40% { opacity: 0.80; }
+  80% { opacity: 0.80; }
   100% { opacity: 0.00; }
 }
 body.done.y div.splash {
