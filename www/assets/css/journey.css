@@ -145,9 +145,6 @@ legend {
 /*transform: scale(0.99);*/
 }
 
-body.done .quiz-option span {
-  opacity: 0.33;
-}
 body.done .quiz-option:hover span {
   cursor: default;
 }
@@ -160,21 +157,15 @@ body.done .quiz-option.y span {
   box-shadow: rgb(170, 188, 212) 4px 4px 5px 0px, rgb(25, 127, 52) 0px -6px 0px 0px inset;
 }
 body.done .quiz-option.n span {
+  opacity: 0.2;
   background-color: rgb(236, 56, 107);
   box-shadow: rgb(170, 188, 212) 4px 4px 5px 0px, rgb(127, 29, 57) 0px -6px 0px 0px inset;
-}
-body.done .quiz-option.selected span {
-  opacity: 1.0;
 }
 body.done .quiz-option.y span {
   background-image: url("/assets/svg/option_y.svg");
 }
-body.done .quiz-option.n span {
+body.done .quiz-option.n.selected span {
   background-image: url("/assets/svg/option_n.svg");
-}
-body.done .quiz-option.selected.n span {
-  background-color: rgb(236, 56, 107);
-  box-shadow: rgb(170, 188, 212) 4px 4px 5px 0px, rgb(127, 29, 57) 0px -6px 0px 0px inset;
 }
 
 fieldset.is-invalid .quiz-option span {
