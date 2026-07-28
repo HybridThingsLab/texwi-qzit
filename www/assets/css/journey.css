@@ -360,7 +360,7 @@ main.theend {
 @media ( max-width: 800px ) {
 
   :root {
-    font-size: 20px;
+    font-size: 18px;
   }
   body.journey > main {
     padding-top: 100px;
