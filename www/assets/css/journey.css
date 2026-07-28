@@ -303,8 +303,7 @@ div.splash {
 }
 @keyframes splash {
   0% { opacity: 0.00; }
-  20% { opacity: 0.90; }
-  80% { opacity: 0.90; }
+  20% { opacity: 0.50; }
   100% { opacity: 0.00; }
 }
 body.done div.splash {
@@ -318,15 +317,15 @@ body.done.proceed div.splash {
   animation: splashproceed 1.5s forwards;
 }
 @keyframes splashproceed {
-  0% { opacity: 0.90; }
-  20% { opacity: 0.90; }
+  0% { opacity: 0.50; }
+  20% { opacity: 0.50; }
   100% { opacity: 0.00; }
 }
 body.done.y div.splash {
-/*background-image: url("/assets/svg/bg_diagonale-y.svg");*/
+  background-image: url("/assets/svg/bg_diagonale-y.svg");
 }
 body.done.n div.splash {
-/*background-image: url("/assets/svg/bg_diagonale-n.svg");*/
+  background-image: url("/assets/svg/bg_diagonale-n.svg");
 }
 
 /* FACTSHEET
