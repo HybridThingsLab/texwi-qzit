@@ -150,7 +150,7 @@ body.done.y {
 }
 @keyframes highlight-y {
   0% { background-color: var(--background); }
-  20% { background-color: rgb(55, 218, 98); }
+  20% { background-color: rgba(55, 218, 98, 0.25); }
   80% { background-color: var(--background); }
   100% { background-color: var(--background); }
 }
@@ -159,7 +159,7 @@ body.done.n {
 }
 @keyframes highlight-n {
   0% { background-color: var(--background); }
-  20% { background-color: rgb(236, 56, 107); }
+  20% { background-color: rgba(236, 56, 107, 0.25); }
   80% { background-color: var(--background); }
   100% { background-color: var(--background); }
 }
@@ -186,6 +186,11 @@ body.done .quiz-option.y span {
 body.done .quiz-option.n.selected span {
   text-decoration: line-through;
   background-image: url("/assets/svg/option_n.svg");
+  animation: highlight-n-selected 2.5s ease;
+}
+@keyframes highlight-n-selected {
+  0% { opacity: 1.0; }
+  100% { opacity: 0.2; }
 }
 
 fieldset.is-invalid .quiz-option span {
