@@ -14,6 +14,12 @@ RewriteEngine On
 # DO NOT REWRITE cms.php
 RewriteRule ^cms\.php$ - [L]
 
+# /cms/r/* -> /cms.php?rid=*
+RewriteRule ^cms/r/([^/]+)/?$ cms.php?rid=$1 [L,QSA]
+
+# /cms/q/* -> /cms.php?qid=*
+RewriteRule ^cms/q/([^/]+)/?$ cms.php?qid=$1 [L,QSA]
+
 # /clean -> /index.php?clean
 RewriteRule ^clean/?$ index.php?clean [L,QSA]
 

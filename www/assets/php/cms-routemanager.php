@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         $rid = $db->lastInsertId();
-        header("Location: cms.php?rid=".$rid);
+        header("Location: /cms/r/".$rid);
         exit;
     }
 
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ");
         $query->execute([$rid]);
 
-        header("Location: cms.php?rid=manager");
+        header("Location: /cms/rid/manager");
         exit;
     }
 
@@ -88,7 +88,7 @@ $routes = $query->fetchAll(PDO::FETCH_ASSOC);
   <td><?= htmlspecialchars($route['routeName']) ?></td>
   <td><?= htmlspecialchars($route['shareCode']) ?></td>
   <td>
-    <a href="cms.php?rid=<?= $route['RID'] ?>">Bearbeiten</a>
+    <a href="/cms/r/<?= $route['RID'] ?>">Bearbeiten</a>
     <form method="post" style="display:inline">
         <input
             type="hidden"

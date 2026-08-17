@@ -17,8 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' &&
 
     $newQid = $db->lastInsertId();
 
-    // redirect directly into editor
-    header("Location: cms.php?qid=$newQid");
+    // REDIRECT DIRECTLY INTO EDITOR
+    header("Location: /cms/q/".$newQid);
     exit;
 }
 
@@ -221,7 +221,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ")->execute();
     /* UPDATE (= GO TO) EDIT PAGE
     ------------------------------------------------------------------- */
-    header("Location: cms.php?qid=$qid");
+    header("Location: /cms/q/".$qid);
     exit;
 }
 /* ========================================================================= */
@@ -466,7 +466,7 @@ $selected = array_column($topics, 'TID');
 </form>
 
 <footer>
-<a href="/cms.php?qid=all">Alle Fragen anzeigen</a>
+<a href="/cms/q/all">Alle Fragen anzeigen</a>
 </footer>
 
 </body>

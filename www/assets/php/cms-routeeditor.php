@@ -274,7 +274,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    }
    /*
    ------------------------------------------------------------------- */
-   header("Location: cms.php?rid=".$rid);
+   header("Location: /cms/r/".$rid);
    exit;
 }
 
@@ -434,7 +434,7 @@ function addNodeToRoute(data) {
     const li = document.createElement('li');
     li.id = 'node-' + data.nid;
     li.innerHTML = `
-        <div><a href="/cms.php?qid=${data.id}">
+        <div><a href="/cms/q/${data.id}">
         ${data.text}
         </a></div>
         <div class="controls buttons move">
@@ -509,7 +509,7 @@ endif;
 <?php
   switch($node['isType']){
       case 'question':
-          echo '<a href="/cms.php?qid='
+          echo '<a href="/cms/q/'
                         . $node['isID'] . '" '
                         . '>';
           echo htmlspecialchars($node['question']);
@@ -564,7 +564,7 @@ endif;
 </form>
 
 <footer>
-<a href="/cms.php?rid=manager">Alle Routen anzeigen</a>
+<a href="/cms/r/manager">Alle Routen anzeigen</a>
 </footer>
 
 </body>
