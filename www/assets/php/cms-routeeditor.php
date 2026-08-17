@@ -435,23 +435,34 @@ function addNodeToRoute(data) {
     li.id = 'node-' + data.nid;
     li.innerHTML = `
         <div><a href="/cms/q/${data.id}">
-        ${data.text}
+        ${escapeHtml(data.text ?? '')}
         </a></div>
-        <div class="controls buttons move">
+        <div class="controls">
             <form method="post">
                 <input type="hidden"
                        name="nid"
                        value="${data.nid}">
-                <button name="action"
-                        value="move_up">↑</button>
-                <button name="action"
-                        value="move_down">↓</button>
-        </div>
-                <button name="action"
+                <div class="controls buttons move">
+                  <button type="submit"
+                          name="action"
+                          value="move_up">↑</button>
+                  <button type="submit"
+                          name="action"
+                          value="move_down">↓</button>
+                </div>
+                <button type="submit"
+                        name="action"
                         value="delete_node">✕</button>
             </form>
+        </div>
     `;
     route.appendChild(li);
+}
+
+function escapeHtml(value) {
+    const div = document.createElement('div');
+    div.textContent = value;
+    return div.innerHTML;
 }
 
 </script>
