@@ -19,7 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!empty($_POST['node'])) {
 
             [$type, $id] = explode(':', $_POST['node']);
-            $id = (int)$id;
+            if ($type === 'question') {
+                $id = (int)$id;
+            }
+
             $query = $db->prepare("
                 SELECT COALESCE(MAX(position),0)+1
                 FROM nodes_route
@@ -42,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
         }
         $newNID = $db->lastInsertId();
+        $displayText = $id;
         if ($type === 'question') {
             $query = $db->prepare("
                 SELECT question
@@ -51,6 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $query->execute([$id]);
             $displayText = $query->fetchColumn();
         }
+
         // AJAX RESPONSE
         if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) &&
             $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest'
@@ -291,6 +296,26 @@ $queryQuestions = $db->prepare("
 $queryQuestions->execute();
 $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
 
+/* GET STANDALONE NODES
+---------------------------------------------------------------------------- */
+$standaloneDir = $_SERVER['DOCUMENT_ROOT'] . '/standalone';
+
+$standalone = [];
+
+if (is_dir($standaloneDir)) {
+    foreach (scandir($standaloneDir) as $file) {
+        if ($file === '.' || $file === '..') {
+            continue;
+        }
+
+        $path = $standaloneDir . '/' . $file;
+
+        if (is_file($path)) {
+            $standalone[] = $file;
+        }
+    }
+}
+
 /* GET ROUTE INFO
 ---------------------------------------------------------------------------- */
 $routeInfo = [
@@ -433,10 +458,21 @@ function addNodeToRoute(data) {
     const route = document.getElementById('route');
     const li = document.createElement('li');
     li.id = 'node-' + data.nid;
+    let content;
+    if (data.type === 'question') {
+        content = `
+            <a href="/cms/q/${encodeURIComponent(data.id)}">
+                ${escapeHtml(data.text ?? '')}
+            </a>
+        `;
+    } else if (data.type === 'standalone') {
+        content = escapeHtml(data.text ?? '');
+    } else {
+        content = escapeHtml(data.type) + ' #' +
+                  escapeHtml(data.id);
+    }
     li.innerHTML = `
-        <div><a href="/cms/q/${data.id}">
-        ${escapeHtml(data.text ?? '')}
-        </a></div>
+        <div>${content}</div>
         <div class="controls">
             <form method="post">
                 <input type="hidden"
@@ -456,6 +492,7 @@ function addNodeToRoute(data) {
             </form>
         </div>
     `;
+
     route.appendChild(li);
 }
 
@@ -515,19 +552,25 @@ endif;
 
 <ol id="route">
 <?php foreach($route as $node): ?>
-<li id="node-<?= $node['NID'] ?>">
+<li
+    id="node-<?= (int)$node['NID'] ?>"
+    class="<?= htmlspecialchars($node['isType'], ENT_QUOTES, 'UTF-8') ?>"
+>
  <div>
 <?php
   switch($node['isType']){
       case 'question':
-          echo '<a href="/cms/q/'
-                        . $node['isID'] . '" '
-                        . '>';
+          echo '<a href="/cms/q/' . (int)$node['isID'] . '">';
           echo htmlspecialchars($node['question']);
           echo '</a>';
-      break;
+          break;
+      case 'standalone':
+          echo htmlspecialchars($node['isID']);
+          break;
       default:
-          echo htmlspecialchars($node['isType']).' #'.$node['isID'];
+          echo htmlspecialchars($node['isType'])
+             . ' #'
+             . htmlspecialchars($node['isID']);
   }
 ?>
  </div>
@@ -564,9 +607,12 @@ endif;
             </option>
         <?php endforeach; ?>
     </optgroup>
-    <optgroup label="Factsheets">
-        <option value="factsheet:1">Factsheet #1</option>
-        <option value="factsheet:2">Factsheet #2</option>
+    <optgroup label="Standalone">
+        <?php foreach ($standalone as $file): ?>
+            <option value="standalone:<?= htmlspecialchars($file) ?>">
+                <?= htmlspecialchars($file) ?>
+            </option>
+        <?php endforeach; ?>
     </optgroup>
 </select>
     <button type="submit" name="action" value="add_node">
