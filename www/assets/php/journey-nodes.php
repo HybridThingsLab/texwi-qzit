@@ -22,20 +22,19 @@ function renderNode(PDO $db, array $route, int $nid): void
     $id   = $node['isID'];
 
     echo '<link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
-    echo '</head>' . "\n";
 
     switch ($type) {
 
         case 'question':
 
+            echo '</head>' . "\n";
             $data = loadQuestion($db, $id);
             renderQuestion($data, $nid);
             break;
 
         case 'standalone':
 
-            //$data = loadStandalone($db, $id);
-            //renderStandalone($data, $nid);
+            renderStandalone($id, $nid);
             break;
 
         default:
@@ -296,6 +295,99 @@ function renderQuestion(array $data, int $nid): void
     <script src="/assets/js/ux.js"></script>
     <?php
 }
+
+/* ========================================================================= */
+/* RENDER STANDALONE
+============================================================================ */
+function renderStandalone(string $file, int $nid): void
+{
+    global $routeUrl;
+
+    $standaloneDir = $_SERVER['DOCUMENT_ROOT'] . '/standalone/';
+    $path = realpath($standaloneDir . $file);
+    $base = realpath($standaloneDir);
+
+    // SECURITY: ONLY ALLOW FILES INSIDE /standalone/
+    if ($path === false || $base === false ||
+        !str_starts_with($path, $base . DIRECTORY_SEPARATOR) ||
+        !is_file($path)
+    ) { echo 'Standalone node not found.';
+        return;
+    }
+    $html = file_get_contents($path);
+    if ($html === false) {
+        echo 'Could not load standalone node.';
+        return;
+    }
+    // PARSE STANDALONE HTML DOCUMENT
+    libxml_use_internal_errors(true);
+    $dom = new DOMDocument();
+    $dom->loadHTML(
+        '<?xml encoding="UTF-8">' . $html,
+        LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+    );
+    libxml_clear_errors();
+
+    /* HEAD
+    ------------------------------------------------------------------- */
+    $head = $dom->getElementsByTagName('head')->item(0);
+
+    if ($head) {
+        foreach ($head->childNodes as $child) {
+
+            // DO NOT DUPLICATE STUFF
+            // ALREADY SUPLLIED BY THE OUTER DOCUMENT
+            if ($child->nodeType !== XML_ELEMENT_NODE) {
+                continue;
+            }
+            $tag = strtolower($child->nodeName);
+            if ($tag === 'meta') {
+                $charset = $child->getAttribute('charset');
+                if ($charset !== '') {
+                    continue;
+                }
+                $name = strtolower($child->getAttribute('name'));
+                if ($name === 'viewport') {
+                    continue;
+                }
+            }
+            // DO NOT ADD ANOTHER TITLE
+            // THE OUTER DOCUMENT ALREADY HAS ONE
+            if ($tag === 'title') {
+                continue;
+            }
+            echo $dom->saveHTML($child) . "\n";
+        }
+    }
+    // CLOSE THE OUTER HEAD AND OPEN THE OUTER BODY
+    echo '</head>' . "\n";
+    echo '<body class="journey standalone">' . "\n";
+
+    /* BODY
+    ------------------------------------------------------------------- */
+    $body = $dom->getElementsByTagName('body')->item(0);
+
+    if ($body) {
+
+        foreach ($body->childNodes as $child) {
+            echo $dom->saveHTML($child);
+        }
+    }
+
+    /* NEXT BUTTON
+    ------------------------------------------------------------------- */
+    $nextUrl = htmlspecialchars(
+        $routeUrl . '/' . ($nid + 2),
+        ENT_QUOTES,
+        'UTF-8'
+    );
+    echo '
+        <a class="button next text" href="' . $nextUrl . '">
+            Nächste Frage →
+        </a>
+    ';
+}
+
 
 /* ========================================================================= */
 /* RENDER THE END
