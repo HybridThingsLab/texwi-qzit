@@ -87,8 +87,8 @@ $routes = $query->fetchAll(PDO::FETCH_ASSOC);
  <tr>
   <td><?= htmlspecialchars($route['routeName']) ?></td>
   <td><?= htmlspecialchars($route['shareCode']) ?></td>
+  <td><a href="/cms/r/<?= $route['RID'] ?>" class="button">Bearbeiten</a></td>
   <td>
-    <a href="/cms/r/<?= $route['RID'] ?>">Bearbeiten</a>
     <form method="post" style="display:inline">
         <input
             type="hidden"
@@ -110,6 +110,7 @@ $routes = $query->fetchAll(PDO::FETCH_ASSOC);
 <form method="post">
  <button
     name="action"
+    class="new route"
     value="new_route">
   Neue Route anlegen
  </button>

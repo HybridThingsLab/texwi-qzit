@@ -157,6 +157,42 @@ div.save {
 /* ===================================================== */
 /* ROUTES BACKEND
 ======================================================== */
+button, select, /* GLOBAL */
+.routes.manager.cms a,
+.routes.manager.cms button {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 20px;
+  border: 1px solid #8f8f9d;
+  border-radius: 4px;
+
+  background: #e9e9ed;
+  color: #000000;
+
+  font: inherit;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+select /* GLOBAL */ {
+  appearance: auto;
+}
+button:hover, select:hover, /* GLOBAL */
+.routes.manager.cms a:hover,
+.routes.manager.cms button:hover {
+  background: #d0d0d7;
+}
+button.new.route {
+  width: 100%;
+}
+
+/* ===================================================== */
+/* ROUTES BACKEND
+======================================================== */
 #routeinfo {
   width: 100%;
   padding: 1em;
