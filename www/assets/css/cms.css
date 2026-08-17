@@ -237,6 +237,12 @@ button.new.route {
   background-color: #1f1f1f;
   border: 1px solid #ccc;
 }
+@media ( max-width: 50rem ) {
+  #route li {
+    margin-left: 2vw;
+    margin-right: 8vw;
+  }
+}
 #route li:hover {
   background-color: #ff00ff;
   cursor: move;
