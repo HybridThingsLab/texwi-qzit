@@ -45,7 +45,8 @@ $query = $db->query("
 $routes = $query->fetchAll(PDO::FETCH_UNIQUE | PDO::FETCH_ASSOC);
 
 if (!isset($routes[$shareCode])) {
-    echo "NO SUCH ROUTE";
+  //echo "NO SUCH ROUTE";
+    renderLanding($shareCode);
     exit;
 }
 $rid = $routes[$shareCode]["RID"];

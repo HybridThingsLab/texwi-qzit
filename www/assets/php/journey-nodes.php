@@ -392,6 +392,32 @@ function renderStandalone(string $file, int $nid): void
     ';
 }
 
+/* ========================================================================= */
+/* RENDER LANDING PAGE
+============================================================================ */
+function renderLanding(string $file): void
+{
+    $landingDir = $_SERVER['DOCUMENT_ROOT'] . '/landing/';
+    $path = realpath($landingDir . $file . '.html');
+    $base = realpath($landingDir);
+
+    // SECURITY: ONLY ALLOW FILES INSIDE /landing/
+    if ($path === false || $base === false ||
+        !str_starts_with($path, $base . DIRECTORY_SEPARATOR) ||
+        !is_file($path)
+    ) { http_response_code(404);
+        echo $file . ' not found';
+        return;
+    }
+    $html = file_get_contents($path);
+    if ($html === false) {
+        echo 'Could not load ' . $path;
+        return;
+    }
+
+    echo $html;
+    return;
+}
 
 /* ========================================================================= */
 /* RENDER THE END
