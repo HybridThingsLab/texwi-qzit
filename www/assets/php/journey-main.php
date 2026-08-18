@@ -44,7 +44,8 @@ $query = $db->query("
 ");
 $routes = $query->fetchAll(PDO::FETCH_UNIQUE | PDO::FETCH_ASSOC);
 
-if (!isset($routes[$shareCode])) {
+if (!isset($routes[$shareCode]) &&
+    !isset($_GET['special'])) {
   //echo "NO SUCH ROUTE";
     renderLanding($shareCode);
     exit;
@@ -85,16 +86,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 /* ========================================================================= */
-/* HANDLE SPECIALS
+/* HANDLE SPECIALS (1)
 ============================================================================ */
-
+/* BACK TO START
+---------------------------------------------------------------------------- */
 if ($view === 'again') {
-
     $_SESSION[$journey] = []; // CLEAR JOURNEY
     header("Location: " . $routeUrl );
     exit;
 }
-
 /* ========================================================================= */
 
 ?>
@@ -106,7 +106,27 @@ if ($view === 'again') {
     <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="/assets/css/base.css" />
     <title><?php echo $routeName ?></title>
-<?php renderNode($db, $route, $nid); ?>
+<?php
+/* ========================================================================= */
+/* HANDLE SPECIALS (2)
+============================================================================ */
+/* LIST ALL ROUTES
+---------------------------------------------------------------------------- */
+if ($_GET['special'] === 'all-routes') {
+    echo '<h1>LIST ALL ROUTES</h1>';
+}
+/* RANDOM QUIZ
+---------------------------------------------------------------------------- */
+else if ($_GET['special'] === 'random-route') {
+    echo '<h1>START A RANDOM QUIZ</h1>';
+}
+/* ========================================================================= */
+/*  DEFAULT: RENDER NODE
+============================================================================ */
+else {
+  renderNode($db, $route, $nid);
+}
+?>
 <footer></footer>
 <script src="/assets/js/targetblank.js"></script>
 </body>

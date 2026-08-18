@@ -14,7 +14,11 @@ RewriteEngine On
 # DO NOT REWRITE THESE DIRECTORIES
 RewriteRule ^(?:assets|standalone|landing|.cache)(?:/|$) - [L]
 
-# Domain root -> /index.php?route=index
+# SPECIALS
+RewriteRule ^another/quiz/?$ index.php?special=random-route [L,QSA]
+RewriteRule ^all/routes/?$ index.php?special=all-routes [L,QSA]
+
+# DOMAIN ROOT -> /index.php?route=index
 RewriteRule ^$ index.php?route=index [L,QSA]
 
 # DO NOT REWRITE cms.php
