@@ -19,7 +19,7 @@
   --uibase: #3898ec;
   --uihover: #1d5277;
 
-  font-family: "Open Sans", sans-serif;
+  font-family: "opensans", sans-serif;
   font-size: 24px;
   line-height: 1.2;
 }
@@ -30,13 +30,15 @@ body {
   background: var(--background);
   color: var(--text);
   overflow-y: scroll;
+
+  background-image: linear-gradient(to bottom, #fff 0, #dbebff calc(100% - 100vh));
 }
 footer {
   height: 100vh;
   width: calc(100% + 2rem);
   margin-left: -1rem;
   margin-top: 10vh;
-  background-color: #cccccc;
+  background-color: var(--uibase);
 }
 /* FIXED COLOR FOR SCROLLBAR (PREVENT FLICKER) */
 html { scrollbar-color: #e0e0e0 #ffffff; } /* Firefox */
@@ -51,13 +53,15 @@ body.journey > main {
   max-width: 650px;
   margin: 0 auto;
   padding-top: 170px;
+
+  font-weight: 700;
 }
 main.quiz,
 main.quiz form,
 main.factsheet {
   display: flex;
   flex-direction: column;
-  min-height: 85vh;
+  min-height: 90vh;
 }
 main.quiz form {
   min-height: calc(85vh - 170px);
@@ -85,7 +89,6 @@ legend {
   background-image: url("/assets/svg/drippy_500x500_01.svg");
 
   font-size: 1.0rem;
-  font-weight: 700;
   line-height: 1.4;
 }
 
@@ -338,12 +341,17 @@ body.factsheet {
   background-size: 2250px auto;
 }
 body.factsheet > main {
-  padding-top: 300px;
+  padding-top: 350px;
 }
 main.factsheet > div {
   padding: 1.5em;
   padding-top: 0;
   padding-bottom: 4vh;
+}
+main.factsheet h1 {
+  font-size: 1.6em;
+  line-height: 1;
+  margin-bottom: .5em;
 }
 main.factsheet p {
   margin-top: .5em;
@@ -400,7 +408,7 @@ main.theend {
     background-position: center top 40px;
   }
   body.factsheet > main {
-    padding-top: 200px;
+    padding-top: 250px;
   }
   .quiz-option span {
     background-position-x: 15px;
