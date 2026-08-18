@@ -319,6 +319,10 @@ function renderStandalone(string $file, int $nid): void
         echo 'Could not load standalone node.';
         return;
     }
+
+    //echo $html; // DEBUG: JUST SHOW UNPARSED HTML
+    //return; // DEBUG: JUST SHOW UNPARSED HTML
+
     // PARSE STANDALONE HTML DOCUMENT
     libxml_use_internal_errors(true);
     $dom = new DOMDocument();
