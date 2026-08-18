@@ -11,6 +11,9 @@ Redirect /-/greenwashing https://www.un.org/en/climatechange/science/climate-iss
 
 RewriteEngine On
 
+# Domain root -> /index.php?route=index
+RewriteRule ^$ index.php?route=index [L,QSA]
+
 # DO NOT REWRITE cms.php
 RewriteRule ^cms\.php$ - [L]
 
