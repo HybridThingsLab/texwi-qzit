@@ -458,6 +458,10 @@ function addNodeToRoute(data) {
     const route = document.getElementById('route');
     const li = document.createElement('li');
     li.id = 'node-' + data.nid;
+    if (data.type === 'question' ||
+        data.type === 'standalone') {
+        li.classList.add(data.type);
+    }
     let content;
     if (data.type === 'question') {
         content = `
