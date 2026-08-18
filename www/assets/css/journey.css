@@ -364,6 +364,14 @@ main.factsheet p:first-of-type {
   left: 50%;
   transform: translate(-50%, -50%);
 }
+.standalone.interlude a.button.next,
+.standalone.interlude button.button.next {
+  display: none;
+}
+.standalone.interlude.done a.button.next,
+.standalone.interlude.done button.button.next {
+  display: flex;
+}
 
 /* THE END
 -------------------------------------------------------- */
