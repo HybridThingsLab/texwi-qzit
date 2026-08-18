@@ -40,7 +40,7 @@ function renderNode(PDO $db, array $route, int $nid): void
         default:
 
             echo '<body>' . "\n";
-            echo 'Unknown node type.';
+            echo 'Unknown node type' . $type . '.';
             break;
     }
 
