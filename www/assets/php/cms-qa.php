@@ -481,9 +481,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!textarea || !editorElement) {
         return;
     }
+    const glossaryLinkAction = {
+        name: 'glossaryLink',
+        icon: '🤓',
+        title: 'Glossary Link',
+        result: () => {
+            const value = window.prompt('Glossar Begriff eingeben');
+            if (!value) {
+                return;
+            }
+            pell.exec('createLink', `/-/${value}`);
+        }
+    };
     const editor = pell.init({
         element: editorElement,
-        actions: [ 'bold', 'italic', 'underline', 'strikethrough', 'link' ],
+        actions: [ 'bold', 'italic', 'underline', 'strikethrough', glossaryLinkAction ],
         onChange: html => {
             textarea.value = html;
         }
