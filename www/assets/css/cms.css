@@ -140,9 +140,46 @@ div.answers.select {
 }
 /* FACTSHEET
 -------------------------------------------------------- */
+#factsheet_editor,
+html.js textarea.factsheet {
+  display: none;
+}
+html.js #factsheet_editor {
+  display: grid;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  overflow: auto;
+  resize: vertical;
+}
 textarea.factsheet {
   min-height: 20em;
 }
+#factsheet_editor {
+  min-height: 20em;
+  position: relative;
+}
+#factsheet_editor > div {
+  display: block;
+  position: absolute;
+  width: 100%;
+
+}
+.pell-actionbar {
+  background-color: #d0d0d7 !important;
+}
+.pell-content {
+  margin-top: 40px;
+  height: calc(100% - 40px) !important;
+  color: #ffffff;
+  background-color: #000000;
+}
+.pell-content * {
+  position: relative;
+  display: inline !important;
+  margin: 0; padding: 0;
+}
+
+
 /* SAVE
 -------------------------------------------------------- */
 div.save {

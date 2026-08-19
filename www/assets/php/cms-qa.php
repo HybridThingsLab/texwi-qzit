@@ -359,6 +359,8 @@ function addExistingAnswer() {
 }
 </script>
 <link rel="stylesheet" href="/assets/css/cms.css" />
+<link rel="stylesheet" type="text/css" href="/assets/vendor/pell.min.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="cms qa">
 
@@ -419,8 +421,9 @@ function addExistingAnswer() {
     <input type="hidden"
            name="factsheet_id"
            value="<?= $factsheet['FID'] ?>">
-    <textarea name="factsheet_text" class="factsheet"><?=
+    <textarea id="factsheet_content" name="factsheet_text" class="factsheet"><?=
       htmlspecialchars($factsheet['factsheet']) ?></textarea>
+    <div id="factsheet_editor" class="factsheet"></div>
 <?php endif; ?>
 <button type="submit" name="create_factsheet">
     Leeres Factsheet anlegen
@@ -469,5 +472,25 @@ $selected = array_column($topics, 'TID');
 <a href="/cms/q/all">Alle Fragen anzeigen</a>
 </footer>
 
+<script src="/assets/vendor/pell.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const textarea = document.getElementById('factsheet_content');
+    const editorElement = document.getElementById('factsheet_editor');
+    // NO FACTSHEET CURRENTLY ASSIGNED TO THIS QUESTION
+    if (!textarea || !editorElement) {
+        return;
+    }
+    const editor = pell.init({
+        element: editorElement,
+        actions: [ 'bold', 'italic', 'underline', 'strikethrough', 'link' ],
+        onChange: html => {
+            textarea.value = html;
+        }
+    });
+    // LOAD EXISTING CONTENT
+    editor.content.innerHTML = textarea.value;
+});
+</script>
 </body>
 </html>
