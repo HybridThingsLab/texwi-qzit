@@ -468,9 +468,7 @@ $selected = array_column($topics, 'TID');
 </div>
 </form>
 
-<footer>
-<a href="/cms/q/all">Alle Fragen anzeigen</a>
-</footer>
+<?php include __DIR__ . '/cms-footer.php'; ?>
 
 <script src="/assets/vendor/pell.min.js"></script>
 <script>

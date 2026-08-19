@@ -31,10 +31,6 @@ footer, div.save {
 body, footer, div.save {
   max-width: 50rem;
 }
-footer {
-  padding: 10px;
-  padding-top: 4vh;
-}
 body,
 input,
 button,
@@ -51,6 +47,20 @@ h2 {
 }
 select {
   width: 100%;
+}
+ul {
+ margin: 2em;
+}
+
+/* ===================================================== */
+/* FOOTER
+======================================================== */
+footer {
+  padding: 10px;
+  padding-top: 4vh;
+}
+footer ul {
+  list-style: none;
 }
 
 /* ===================================================== */
@@ -192,11 +202,11 @@ div.save {
 }
 
 /* ===================================================== */
-/* ROUTES BACKEND
+/* ROUTE MANAGER
 ======================================================== */
 button, select, /* GLOBAL */
-.routes.manager.cms a,
-.routes.manager.cms button {
+.routes.manager.cms table a,
+.routes.manager.cms table button {
   appearance: none;
   box-sizing: border-box;
   display: inline-flex;
@@ -223,12 +233,17 @@ button:hover, select:hover, /* GLOBAL */
 .routes.manager.cms button:hover {
   background: #d0d0d7;
 }
-button.new.route {
+button.new.route,
+.routes.manager.cms table {
   width: 100%;
 }
+.routes.manager.cms tr td:last-child {
+  text-align: right;
+}
+
 
 /* ===================================================== */
-/* ROUTES BACKEND
+/* ROUTE EDITOR
 ======================================================== */
 #routeinfo {
   width: 100%;

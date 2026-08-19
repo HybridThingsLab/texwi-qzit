@@ -13,11 +13,12 @@ $queryQuestions->execute();
 $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
 /* ========================================================================= */
 ?>
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="de">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/assets/css/cms.css" />
 </head>
 <body>
     <ul>
@@ -30,7 +31,7 @@ $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
     <?PHP ENDforeach; ?>
     </ul>
 
-<footer></footer>
+<?php include __DIR__ . '/cms-footer.php'; ?>
 
 </body>
 </html>
