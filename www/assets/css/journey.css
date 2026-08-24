@@ -417,8 +417,8 @@ main.theend {
   }
   body.factsheet,
   body.done div.splash {
-    background-size: 1100px auto;
-    background-position: center top 40px;
+    background-size: 1600px auto;
+    background-position: center top;
   }
   body.factsheet > main {
     padding-top: 250px;
