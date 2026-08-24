@@ -71,6 +71,19 @@ fieldset {
   padding: 0 10px;
   margin: 0 0 2rem;
 }
+#gamification {
+  position: relative;
+  height: 100px;
+  margin-bottom: -110px !important;
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100%;
+  background-image: url("/assets/svg/gamification.svg");
+}
 /* QUESTION
 -------------------------------------------------------- */
 legend {
@@ -417,6 +430,9 @@ main.theend {
   legend {
     background-position: right -40px bottom;
     background-size: auto 180px;
+  }
+  #gamification {
+    margin-bottom: -50px !important;
   }
 }
 /* ===================================================== */

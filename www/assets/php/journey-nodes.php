@@ -216,6 +216,7 @@ function renderQuestion(array $data, int $nid): void
         <?= $storedAnswer !== null ? ' done' . ($storedAnswerRight ? ' y' : ' n') : '' ?>
         <?= !empty(trim((string)$factsheet)) ? ' proceed' : '' ?>">
     <div class="splash"></div>
+    <div id="gamification"></div>
     <main class="quiz">
     <form id="quiz-form" method="post">
         <input
