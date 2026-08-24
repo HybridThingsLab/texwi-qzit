@@ -127,7 +127,7 @@ else {
   renderNode($db, $route, $nid);
 }
 ?>
-<footer></footer>
+<?php include __DIR__ . '/journey-footer.php'; ?>
 <script src="/assets/js/targetblank.js"></script>
 </body>
 </html>
