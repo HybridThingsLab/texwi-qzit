@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ");
         $query->execute([$rid]);
 
-        header("Location: /cms/rid/manager");
+        header("Location: /cms/r/manager");
         exit;
     }
 
