@@ -212,9 +212,16 @@ function renderQuestion(array $data, int $nid): void
     $answers = $result;
 
     ?>
-    <body class="journey questions
-        <?= $storedAnswer !== null ? ' done' . ($storedAnswerRight ? ' y' : ' n') : '' ?>
-        <?= !empty(trim((string)$factsheet)) ? ' proceed' : '' ?>">
+<body class="journey questions<?php
+
+  if ($storedAnswer !== null) {
+      echo ' done' . ($storedAnswerRight ? ' y' : ' n');
+  }
+  if (!empty(trim((string) $factsheet))) {
+      echo ' proceed';
+  }
+?>">
+
     <div class="splash"></div>
     <div id="gamification"></div>
     <main class="quiz">
@@ -231,11 +238,9 @@ function renderQuestion(array $data, int $nid): void
         >
         <fieldset>
             <legend>
-             <span>
-                <?= htmlspecialchars($question['question']) ?>
-             </span>
+             <span><?= htmlspecialchars($question['question']) ?></span>
             </legend>
-            <?php foreach ($answers as $answer): ?>
+<?php foreach ($answers as $answer): ?>
                 <label class="quiz-option<?php
                              if ($storedAnswer != null) {
                                if ($answer['fitness'] >= 100) {
@@ -264,7 +269,7 @@ function renderQuestion(array $data, int $nid): void
                     >
                     <span><?= htmlspecialchars($answer['answer']) ?></span>
                 </label>
-            <?php endforeach; ?>
+<?php endforeach; ?>
         </fieldset>
         <?php if ($storedAnswer === null) {
             $buttonclass = ' text';
@@ -296,7 +301,7 @@ function renderQuestion(array $data, int $nid): void
     </form>
     </main>
     <script src="/assets/js/ux.js"></script>
-    <?php
+<?php
 }
 
 /* ========================================================================= */
