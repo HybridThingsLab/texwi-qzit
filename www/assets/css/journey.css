@@ -115,7 +115,7 @@ legend {
   background-size: auto 200px;
   background-image: url("/assets/svg/drippy_500x500_01.svg");
 
-  font-size: 1.0rem;
+  font-size: 1.1em;
   line-height: 1.4;
 }
 legend > span {
@@ -271,8 +271,8 @@ button.button.next {
   margin: auto;
   margin-bottom: 0;
 
-  width: 140px;
-  height: 80px;
+  width: 240px;
+  height: 120px;
   max-width: none;
   margin-right: auto;
   margin-left: auto;
@@ -280,12 +280,12 @@ button.button.next {
   justify-content: center;
   align-items: center;
   border-radius: 70px;
-  background-color: var(--uibase);
+  background-color: #46a8ff;
   background-image: url("/assets/svg/weiter2.png");
   background-position: 50% 50%;
   background-size: 80px 80px;
   background-repeat: no-repeat;
-  box-shadow: rgb(170, 188, 212) 4px 4px 5px 0px, rgb(29, 82, 119) 0px -6px 0px 0px inset;
+  box-shadow: rgb(29, 82, 119) 0px -6px 0px 0px inset;
   border: none;
 }
 a.button.next > *,
@@ -429,7 +429,7 @@ main.theend {
     font-size: 18px;
   }
   body.journey > main {
-    padding-top: 100px;
+    padding-top: 50px;
   }
   main.quiz form {
     min-height: calc(85vh - 100px);
@@ -452,6 +452,9 @@ main.theend {
   legend {
     background-position: right -40px bottom;
     background-size: auto 180px;
+  }
+  legend > span {
+    min-height: 160px;
   }
   #gamification {
     margin-bottom: -50px !important;
