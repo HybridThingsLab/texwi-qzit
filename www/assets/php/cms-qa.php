@@ -488,7 +488,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!value) {
                 return;
             }
-            pell.exec('createLink', `/-/${value}`);
+            pell.exec('createLink', `/-/${value.toLowerCase()}`);
         }
     };
     const editor = pell.init({
