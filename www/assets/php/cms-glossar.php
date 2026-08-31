@@ -1,6 +1,21 @@
 <?php
 
 /* ========================================================================= */
+/* YOURLS CONFIG
+============================================================================ */
+$yourlsBaseUrl  = 'https://textilwissen.h-t-t-p.de';
+$yourlsApiUrl   = 'https://textilwissen.h-t-t-p.de/yourls-api.php';
+$yourlsKeyFile  = __DIR__ . '/../../../inc/yourls-api-key.php';
+if (!is_readable($yourlsKeyFile)) {
+    die('YOURLS API key file not found.');
+}
+$yourlsSignature = require $yourlsKeyFile;
+if (!is_string($yourlsSignature) || trim($yourlsSignature) === '') {
+    die('YOURLS API key is missing.');
+}
+$yourlsSignature = trim($yourlsSignature);
+
+/* ========================================================================= */
 /* GET FACTSHEETS
 ============================================================================ */
 $queryAllFactsheets = $db->prepare("
@@ -17,6 +32,82 @@ $queryAllFactsheets->execute([$qid]);
 $allFactsheets = $queryAllFactsheets->fetchAll();
 
 /* ========================================================================= */
+/* COLLECT LINKS
+============================================================================ */
+$links = [];
+foreach ($allFactsheets as $f):
+    $dom = new DOMDocument();
+    libxml_use_internal_errors(true);
+    $dom->loadHTML(
+        '<?xml encoding="UTF-8">' . $f['factsheet'],
+        LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+    );
+    libxml_clear_errors();
+    foreach ($dom->getElementsByTagName('a') as $link):
+        $href = trim($link->getAttribute('href'));
+        if (!$href) {
+            continue;
+        }
+        // REMOVE /-/ FROM THE BEGINNING
+        $href = preg_replace('#^/-/#', '', $href);
+        // ONE ENTRY PER REF
+        $links[$href] = $href;
+    endforeach;
+endforeach;
+// SORT ALPHABETICALLY
+natcasesort($links);
+
+/* ========================================================================= */
+/* YOURLS LOOKUP
+============================================================================ */
+function getYourlsUrls($apiUrl, $signature)
+{
+    $postData = [
+        'action'   => 'stats',
+        'filter'   => 'last',
+        'limit'    => 1000,
+        'format'   => 'json',
+        'signature' => $signature
+    ];
+    $ch = curl_init($apiUrl);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => $postData,
+        CURLOPT_TIMEOUT        => 30
+    ]);
+    $response = curl_exec($ch);
+    if ($response === false) {
+        die('YOURLS cURL error: ' . curl_error($ch));
+    }
+    curl_close($ch);
+    $data = json_decode($response, true);
+    if (!is_array($data)) {
+        die('Invalid YOURLS response: ' . htmlspecialchars($response));
+    }
+    return $data;
+}
+
+$yourlsData = getYourlsUrls(
+    $yourlsApiUrl,
+    $yourlsSignature
+);
+
+$shortUrls = [];
+foreach ($yourlsData['links'] ?? [] as $item) {
+    $longUrl = trim($item['url'] ?? '');
+    $shortUrl = trim($item['shorturl'] ?? '');
+    if ($longUrl && $shortUrl) {
+        $shortUrl = preg_replace(
+            '#^' . preg_quote($yourlsBaseUrl, '#') . '/?#',
+            '',
+            $shortUrl
+        );
+        $shortUrls[$shortUrl] = $longUrl;
+    }
+}
+
+/* ========================================================================= */
 ?>
 <!doctype html>
 <html>
@@ -28,47 +119,21 @@ $allFactsheets = $queryAllFactsheets->fetchAll();
 <title>Glossar Check</title>
 </head>
 <body class="cms glossar">
-<ul>
+
 <?php
-$links = [];
-
-foreach ($allFactsheets as $f):
-    $dom = new DOMDocument();
-
-    libxml_use_internal_errors(true);
-    $dom->loadHTML(
-        '<?xml encoding="UTF-8">' . $f['factsheet'],
-        LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
-    );
-    libxml_clear_errors();
-
-    foreach ($dom->getElementsByTagName('a') as $link):
-        $href = trim($link->getAttribute('href'));
-
-        if (!$href) {
-            continue;
-        }
-
-        // REMOVE /-/ FROM THE BEGINNING
-        $href = preg_replace('#^/-/#', '', $href);
-
-        // One entry per href
-        $links[$href] = $href;
-    endforeach;
-endforeach;
-
-// SORT ALPHABETICALLY
-natcasesort($links);
-
 foreach ($links as $href):
+    if (isset($shortUrls[$href])) {
+        echo htmlspecialchars($href);
+        echo ' → ';
+        echo htmlspecialchars($shortUrls[$href]);
+    } else {
+        echo htmlspecialchars($href);
+        echo ' → NO SHORT URL';
+    }
+    echo '<br>';
+endforeach;
 ?>
-    <li>
-        <a href="/-/<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
-            <?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>
-        </a>
-    </li>
-<?php endforeach; ?>
-</ul>
+
 <?php include __DIR__ . '/cms-footer.php'; ?>
 </body>
 </html>
