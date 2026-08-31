@@ -498,6 +498,14 @@ document.addEventListener('DOMContentLoaded', () => {
             textarea.value = html;
         }
     });
+
+    // PASTE AS PLAIN TEXT ONLY
+    editor.content.addEventListener('paste', event => {
+        event.preventDefault();
+        const text = event.clipboardData.getData('text/plain');
+        document.execCommand('insertText', false, text);
+    });
+
     // LOAD EXISTING CONTENT
     editor.content.innerHTML = textarea.value;
 });
