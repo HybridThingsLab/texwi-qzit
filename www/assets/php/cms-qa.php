@@ -488,7 +488,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!value) {
                 return;
             }
-            pell.exec('createLink', `/-/${value.toLowerCase()}`);
+            const glossaryTerm = value.toLowerCase().replace(/\s+/g,'-');
+            pell.exec('createLink', `/-/${glossaryTerm}`);
         }
     };
     const editor = pell.init({
