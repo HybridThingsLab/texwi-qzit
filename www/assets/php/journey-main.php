@@ -95,6 +95,13 @@ if ($view === 'again') {
     header("Location: " . $routeUrl );
     exit;
 }
+/* RANDOM QUIZ
+---------------------------------------------------------------------------- */
+else if ($_GET['special'] === 'random-route') {
+    $randomShareCode = array_rand($routes);
+    $randomRouteUrl = "https://texquizit.h-t-t-p.de/" . $randomShareCode;
+    header("Location: " . $randomRouteUrl );
+}
 /* ========================================================================= */
 
 ?>
@@ -114,11 +121,6 @@ if ($view === 'again') {
 ---------------------------------------------------------------------------- */
 if ($_GET['special'] === 'all-routes') {
     echo '<h1>LIST ALL ROUTES</h1>';
-}
-/* RANDOM QUIZ
----------------------------------------------------------------------------- */
-else if ($_GET['special'] === 'random-route') {
-    echo '<h1>START A RANDOM QUIZ</h1>';
 }
 /* ========================================================================= */
 /*  DEFAULT: RENDER NODE
