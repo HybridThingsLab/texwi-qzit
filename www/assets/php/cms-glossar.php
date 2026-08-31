@@ -108,6 +108,69 @@ foreach ($yourlsData['links'] ?? [] as $item) {
 }
 
 /* ========================================================================= */
+/* CREATE YOURLS ENTRY
+============================================================================ */
+function createYourlsUrl($apiUrl, $signature, $shortUrl, $targetUrl)
+{
+    $postData = [
+        'action'    => 'shorturl',
+        'format'    => 'json',
+        'keyword'   => $shortUrl,
+        'url'       => $targetUrl,
+        'signature' => $signature
+    ];
+
+    $ch = curl_init($apiUrl);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => $postData,
+        CURLOPT_TIMEOUT        => 30
+    ]);
+    $response = curl_exec($ch);
+    if ($response === false) {
+        die('YOURLS cURL error: ' . curl_error($ch));
+    }
+    curl_close($ch);
+    $data = json_decode($response, true);
+    if (!is_array($data)) {
+        die('Invalid YOURLS response.');
+    }
+    return $data;
+}
+/* POST NOW
+---------------------------------------------------------------------------- */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' &&
+    isset($_POST['createYourls'])) {
+
+    $shortUrl  = trim($_POST['shortUrl'] ?? '');
+    $targetUrl = trim($_POST['targetUrl'] ?? '');
+
+    if (!filter_var($targetUrl, FILTER_VALIDATE_URL)) {
+        die('Invalid URL.');
+    }
+    $result = createYourlsUrl(
+        $yourlsApiUrl,
+        $yourlsSignature,
+        $shortUrl,
+        $targetUrl
+    );
+    if (
+        isset($result['status']) &&
+        $result['status'] === 'success'
+    ) {
+        // RELOAD PAGE SO NEWLY CREATED URL APPEARS NORMALLY
+        header('Location: ' . $_SERVER['REQUEST_URI']);
+        exit;
+    }
+    die(
+        'YOURLS error: ' .
+        htmlspecialchars($result['message'] ?? 'Unknown error')
+    );
+}
+
+
+/* ========================================================================= */
 ?>
 <!doctype html>
 <html>
@@ -120,20 +183,45 @@ foreach ($yourlsData['links'] ?? [] as $item) {
 </head>
 <body class="cms glossar">
 
-<?php
-foreach ($links as $href):
-    if (isset($shortUrls[$href])) {
-        echo htmlspecialchars($href);
-        echo ' → ';
-        echo htmlspecialchars($shortUrls[$href]);
-    } else {
-        echo htmlspecialchars($href);
-        echo ' → NO SHORT URL';
-    }
-    echo '<br>';
-endforeach;
-?>
-
+<table class="glossarcheck">
+<?php foreach ($links as $glossarTerm): ?>
+  <tr>
+        <td class="term"><?= htmlspecialchars($glossarTerm, ENT_QUOTES, 'UTF-8') ?></td>
+<?php if (isset($shortUrls[$glossarTerm])): ?>
+        <td class="input is set">
+            <a href="<?= htmlspecialchars($shortUrls[$glossarTerm], ENT_QUOTES, 'UTF-8') ?>">
+             <input value="<?= htmlspecialchars($shortUrls[$glossarTerm], ENT_QUOTES, 'UTF-8') ?>">
+            </a>
+        </td>
+        <td><a href="<?= $yourlsBaseUrl ?>/admin" class="button">Login zum Bearbeiten</a></td>
+<?php else: ?>
+<?php $formID = 'create-yourls-' . md5($glossarTerm); ?>
+        <td class="input not set">
+            <form method="post" id="<?= $formID ?>">
+                <input
+                    type="text"
+                    name="shortUrl"
+                    value="<?= htmlspecialchars($glossarTerm, ENT_QUOTES, 'UTF-8') ?>"
+                    required hidden
+                >
+                <input
+                    type="url"
+                    name="targetUrl"
+                    placeholder="Ziel URL"
+                    required
+                >
+            </form>
+        </td>
+        <td><button type="submit"
+                    name="createYourls"
+                    form="<?= $formID ?>">
+                    Eintrag anlegen
+            </button>
+        </td>
+<?php endif; ?>
+  </tr>
+<?php endforeach; ?>
+</table>
 <?php include __DIR__ . '/cms-footer.php'; ?>
 </body>
 </html>

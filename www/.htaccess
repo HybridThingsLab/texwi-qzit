@@ -19,6 +19,9 @@ RewriteRule ^$ index.php?route=index [L,QSA]
 # DO NOT REWRITE cms.php
 RewriteRule ^cms\.php$ - [L]
 
+# /cms/glossar -> /cms.php?glossar
+RewriteRule ^cms/glossar/?$ cms.php?glossar [L,QSA]
+
 # /cms/r/* -> /cms.php?rid=*
 RewriteRule ^cms/r/([^/]+)/?$ cms.php?rid=$1 [L,QSA]
 

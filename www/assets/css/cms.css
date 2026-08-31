@@ -205,6 +205,7 @@ div.save {
 /* ROUTE MANAGER
 ======================================================== */
 button, select, /* GLOBAL */
+.glossar.cms a.button,
 .routes.manager.cms table a,
 .routes.manager.cms table button {
   appearance: none;
@@ -240,7 +241,6 @@ button.new.route,
 .routes.manager.cms tr td:last-child {
   text-align: right;
 }
-
 
 /* ===================================================== */
 /* ROUTE EDITOR
@@ -324,4 +324,33 @@ button.new.route,
 #addNodeForm button {
   width: 100%;
 }
+
+/* ===================================================== */
+/* GLOSSAR CHECK
+======================================================== */
+.cms.glossar table {
+  width: 100%;
+}
+.cms.glossar td.term {
+  width: 25%;
+}
+.cms.glossar td.input {
+  width: 41%;
+}
+.cms.glossar td.input input{
+  width: 100%;
+}
+.cms.glossar .is.set input {
+  color: #00ff00;
+  border-color: #00ff00;
+  cursor: pointer;
+}
+.cms.glossar .not.set input {
+  border-color: #ff0000;
+}
+.cms.glossar button,
+.cms.glossar .button {
+  width: 100%;
+}
+
 /* ===================================================== */
