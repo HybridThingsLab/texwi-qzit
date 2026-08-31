@@ -180,7 +180,7 @@ legend > span {
 }
 
 body.done.y {
-  animation: highlight-y 1.5s ease;
+  animation: highlight-y 0.5s ease;
 }
 @keyframes highlight-y {
   0% { background-color: var(--background); }
@@ -189,7 +189,7 @@ body.done.y {
   100% { background-color: var(--background); }
 }
 body.done.n {
-  animation: highlight-n 1.5s ease;
+  animation: highlight-n 0.5s ease;
 }
 @keyframes highlight-n {
   0% { background-color: var(--background); }
@@ -207,15 +207,15 @@ body.done .quiz-option:active span {
 body.done .quiz-option.y span {
   opacity: 1.0;
   background-color: rgb(55, 218, 98);
-  box-shadow: rgb(170, 188, 212) 4px 4px 5px 0px, rgb(25, 127, 52) 0px -6px 0px 0px inset;
+  box-shadow: rgb(25, 127, 52) 0px -6px 0px 0px inset;
 }
 body.done.n .quiz-option.y span {
-  animation: highlight-y-selected 2.5s ease;
+  animation: highlight-y-selected 1.5s ease;
 }
 body.done .quiz-option.n span {
   opacity: 0.2;
   background-color: rgb(236, 56, 107);
-  box-shadow: rgb(170, 188, 212) 4px 4px 5px 0px, rgb(127, 29, 57) 0px -6px 0px 0px inset;
+  box-shadow: rgb(127, 29, 57) 0px -6px 0px 0px inset;
 }
 body.done .quiz-option.y span {
   background-image: url("/assets/svg/option_y.svg");
@@ -223,7 +223,7 @@ body.done .quiz-option.y span {
 body.done .quiz-option.n.selected span {
   text-decoration: line-through;
   background-image: url("/assets/svg/option_n.svg");
-  animation: highlight-n-selected 2.5s ease;
+  animation: highlight-n-selected 1.5s ease;
 }
 @keyframes highlight-y-selected {
   0% { opacity: 0.2; }
@@ -349,19 +349,30 @@ body.done div.splash {
   background-repeat: no-repeat;
   background-position: center top;
   background-size: 2250px auto;
-  animation: splash 2.5s forwards;
+  animation: splash 1.5s forwards;
 }
 @keyframes splash {
   0% { opacity: 0.00; }
-  20% { opacity: 0.80; }
-  60% { opacity: 0.80; }
+  5% { opacity: 0.95; }
+  60% { opacity: 0.95; }
   100% { opacity: 0.00; }
 }
 body.done.y div.splash {
-  background-image: url("/assets/svg/bg_diagonale-y.svg");
+/*background-image: url("/assets/svg/bg_diagonale-y.svg");*/
+  background-color: rgb(50, 235, 100);
 }
 body.done.n div.splash {
-  background-image: url("/assets/svg/bg_diagonale-n.svg");
+/*background-image: url("/assets/svg/bg_diagonale-n.svg");*/
+  background-color: rgb(250, 115, 155);
+}
+
+div.splash {
+  z-index: 1000
+}
+legend,
+.quiz-option.selected {
+  position: relative;
+  z-index: 1500;
 }
 
 /* FACTSHEET
