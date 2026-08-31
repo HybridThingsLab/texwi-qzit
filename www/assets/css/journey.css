@@ -103,7 +103,6 @@ fieldset {
 -------------------------------------------------------- */
 legend {
   width: 100%;
-  min-height: 200px;
 
   margin: auto;
   margin-bottom: 1rem;
@@ -118,6 +117,11 @@ legend {
 
   font-size: 1.0rem;
   line-height: 1.4;
+}
+legend > span {
+  display: flex;
+  min-height: 200px;
+  align-items: flex-end;
 }
 
 .quiz-option {

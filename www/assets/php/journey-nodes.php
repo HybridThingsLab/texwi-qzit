@@ -231,7 +231,9 @@ function renderQuestion(array $data, int $nid): void
         >
         <fieldset>
             <legend>
+             <span>
                 <?= htmlspecialchars($question['question']) ?>
+             </span>
             </legend>
             <?php foreach ($answers as $answer): ?>
                 <label class="quiz-option<?php
