@@ -488,7 +488,16 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!value) {
                 return;
             }
-            const glossaryTerm = value.toLowerCase().replace(/\s+/g,'-');
+            const glossaryTerm = value
+                .toLowerCase()
+                .replace(/ä/g, 'ae')
+                .replace(/ö/g, 'oe')
+                .replace(/ü/g, 'ue')
+                .replace(/ß/g, 'ss')
+                .replace(/\s+/g, '-')
+                .replace(/[^a-z0-9-]/g, '')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
             pell.exec('createLink', `/-/${glossaryTerm}`);
         }
     };
