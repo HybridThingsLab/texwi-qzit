@@ -107,13 +107,41 @@ function loadQuestion(PDO $db, int $qid): array
 /* ========================================================================= */
 /* ANSWER HELPERS
 ============================================================================ */
-function storeAnswer(int $nid, int $qid, int $aid): void {
+function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
 
     global $journey;
-    $_SESSION[$journey]['nodes'][$nid] = [
-        'qid' => $qid,
-        'answer' => $aid
-    ];
+
+    $_SESSION[$journey]['nodes'][$nid]['qid'] = $qid;
+    $_SESSION[$journey]['nodes'][$nid]['answer'] = $aid;
+
+    $_SESSION[$journey]['nodes'][$nid]['EndTime'] = microtime(true);
+
+    $startTime = $_SESSION[$journey]['nodes'][$nid]['StartTime'];
+    $endTime = $_SESSION[$journey]['nodes'][$nid]['EndTime'];
+
+    $startDateTime = DateTimeImmutable::createFromFormat(
+        'U.u',
+        sprintf('%.6F', $startTime)
+    );
+    $endDateTime = DateTimeImmutable::createFromFormat(
+        'U.u',
+        sprintf('%.6F', $endTime)
+    );
+
+    $query = $db->prepare("
+        INSERT INTO responses
+            (JourneyID, QuestionID, AnswerID, StartTime, EndTime)
+        VALUES
+            (?, ?, ?, ?, ?)
+    ");
+    $query->execute([
+        $journey,
+        $qid,
+        $aid,
+        $startDateTime->format('Y-m-d H:i:s.u'),
+        $endDateTime->format('Y-m-d H:i:s.u')
+    ]);
+
 }
 function getStoredAnswer(int $nid): ?int {
 
@@ -129,6 +157,12 @@ function renderQuestion(array $data, int $nid): void
     global $view;
     global $route;
     global $routeUrl;
+    global $journey;
+
+    // SET START TIME FOR QUESTION
+    if (!isset($_SESSION[$journey]['nodes'][$nid]['StartTime'])) {
+        $_SESSION[$journey]['nodes'][$nid]['StartTime'] = microtime(true);
+    }
 
     $buttontext = '→';
     $buttonclass = ' arrow';

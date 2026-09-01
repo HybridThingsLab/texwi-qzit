@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit('Invalid answer.');
     }
 
-    storeAnswer($nid, $qid, $aid);
+    storeAnswer($db, $nid, $qid, $aid);
 
     // AJAX ENHANCED REQUEST
     if ($isAjax) {
