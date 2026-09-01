@@ -74,6 +74,11 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
 ============================================================================ */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    $isAjax = str_contains(
+        $_SERVER['HTTP_ACCEPT'] ?? '',
+        'application/json'
+    );
+
     $nid = (int)$nid;
     $qid = filter_input(INPUT_POST, 'qid', FILTER_VALIDATE_INT);
     $aid = filter_input(INPUT_POST, 'answer', FILTER_VALIDATE_INT);
@@ -81,9 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$qid || !$aid) {
         http_response_code(400);
 
-        if (isset($_SERVER['HTTP_ACCEPT']) &&
-            str_contains($_SERVER['HTTP_ACCEPT'], 'application/json')
-        ) {
+        if ($isAjax) {
             header('Content-Type: application/json; charset=utf-8');
             echo json_encode([
                 'success' => false,
@@ -97,20 +100,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     storeAnswer($nid, $qid, $aid);
 
     // AJAX ENHANCED REQUEST
-    if (isset($_SERVER['HTTP_ACCEPT']) &&
-        str_contains($_SERVER['HTTP_ACCEPT'], 'application/json')
-    ) {
+    if ($isAjax) {
+
         $answers = loadQuestion($db, $qid);
 
         $options = [];
         $correct = false;
         foreach ($answers['answers'] as $answer) {
-            if ((int)$answer['AID'] === $aid &&
-                (int)$answer['fitness'] >= 100
-            ) { $correct = true;
-                //break;
+            $isCorrect = (int)$answer['fitness'] >= 100;
+            $options[(int)$answer['AID']] = $isCorrect;
+            if ((int)$answer['AID'] === $aid) {
+                $correct = $isCorrect;
             }
-            $options[(int)$answer['AID']] = (int)$answer['fitness'] >= 100;
         }
         $hasFactsheet = !empty(
             trim((string)$answers['factsheet']['factsheet'])
