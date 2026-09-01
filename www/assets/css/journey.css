@@ -389,6 +389,10 @@ body.factsheet {
 }
 body.factsheet > main {
   padding-top: 350px;
+
+  hyphens: auto;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 main.factsheet > div {
   padding: 1.5em;
