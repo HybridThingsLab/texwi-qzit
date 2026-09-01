@@ -72,14 +72,64 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
 /* ========================================================================= */
 /* POST DATA
 ============================================================================ */
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $nid = (int)$nid;
-    $qid = (int)$_POST['qid'];
-    $aid = (int)$_POST['answer'];
+    $qid = filter_input(INPUT_POST, 'qid', FILTER_VALIDATE_INT);
+    $aid = filter_input(INPUT_POST, 'answer', FILTER_VALIDATE_INT);
+
+    if (!$qid || !$aid) {
+        http_response_code(400);
+
+        if (isset($_SERVER['HTTP_ACCEPT']) &&
+            str_contains($_SERVER['HTTP_ACCEPT'], 'application/json')
+        ) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode([
+                'success' => false,
+                'error' => 'Invalid answer.'
+            ]);
+            exit;
+        }
+        exit('Invalid answer.');
+    }
 
     storeAnswer($nid, $qid, $aid);
+
+    // AJAX ENHANCED REQUEST
+    if (isset($_SERVER['HTTP_ACCEPT']) &&
+        str_contains($_SERVER['HTTP_ACCEPT'], 'application/json')
+    ) {
+        $answers = loadQuestion($db, $qid);
+
+        $options = [];
+        $correct = false;
+        foreach ($answers['answers'] as $answer) {
+            if ((int)$answer['AID'] === $aid &&
+                (int)$answer['fitness'] >= 100
+            ) { $correct = true;
+                //break;
+            }
+            $options[(int)$answer['AID']] = (int)$answer['fitness'] >= 100;
+        }
+        $hasFactsheet = !empty(
+            trim((string)$answers['factsheet']['factsheet'])
+        );
+
+        header('Content-Type: application/json; charset=utf-8');
+
+        echo json_encode([
+            'success' => true,
+            'answer' => $aid,
+            'correct' => $correct,
+            'options' => $options,
+            'factsheet' => $hasFactsheet,
+            'factsheetUrl' => $routeUrl . '/' . ($nid + 1) . '/info',
+            'nextUrl' => $routeUrl . '/' . ($nid + 2)
+        ]);
+
+        exit;
+    }
 
     header("Location: " . $nodeUrl . "/#check");
     exit;
