@@ -122,6 +122,10 @@ legend > span {
   display: flex;
   min-height: 200px;
   align-items: flex-end;
+
+  hyphens: auto;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .quiz-option {
