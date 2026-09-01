@@ -32,6 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error(data.error || 'Could not save answer.');
             }
 
+            if (data.debugResponse) {
+                console.log('Response:', data.debugResponse);
+            }
+
             //console.log(data);
             const options = form.querySelectorAll('.quiz-option');
             options.forEach(label => {

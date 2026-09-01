@@ -98,6 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     storeAnswer($db, $nid, $qid, $aid);
+    $debugResponse = getStoredResponse($nid);
 
     // AJAX ENHANCED REQUEST
     if ($isAjax) {
@@ -126,7 +127,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'options' => $options,
             'factsheet' => $hasFactsheet,
             'factsheetUrl' => $routeUrl . '/' . ($nid + 1) . '/info',
-            'nextUrl' => $routeUrl . '/' . ($nid + 2)
+            'nextUrl' => $routeUrl . '/' . ($nid + 2),
+            'debugResponse' => $debugResponse
         ]);
 
         exit;
