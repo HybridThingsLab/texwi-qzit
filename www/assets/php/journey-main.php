@@ -1,5 +1,6 @@
 <?php
 
+require __DIR__ . '/journey-utils.php';
 require __DIR__ . '/journey-nodes.php';
 
 $shareCode = htmlspecialchars($_GET['route']);
