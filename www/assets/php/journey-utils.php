@@ -16,7 +16,9 @@ function setUser(): string {
     $UserHash = bin2hex(random_bytes(16));
     $_SESSION['UserHash'] = $UserHash;
 
-    $clientIP = $_SERVER['REMOTE_ADDR'] ?? null;
+    $clientIP = isset($_SERVER['REMOTE_ADDR'])
+        ? pseudonymizeIP($_SERVER['REMOTE_ADDR'])
+        : null;
 
     $query = $db->prepare("
         INSERT INTO users
@@ -31,6 +33,41 @@ function setUser(): string {
     ]);
 
     return $UserHash;
+}
+/*
+---------------------------------------------------------------------------- */
+const PSEUDONYM_SECRET = 'some-long-random-secret'; //TBD: PUT IN ENVIRONMENT VARIABLE
+
+function pseudonymizeIP(string $ip): string {
+
+    // NORMALIZE IPv6
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+        $binary = inet_pton($ip);
+        // CONVERT THE 16-BYTE BINARY ADDRESS
+        // BACK TO 8 HEXADECIMAL GROUPS
+        $parts = unpack('n8', $binary);
+        $parts = array_map(
+            fn($part) => sprintf('%04x', $part),
+            $parts
+        );
+        $delimiter = ':';
+    } else {
+        // IPv4
+        $parts = explode('.', $ip);
+        $delimiter = '.';
+    }
+
+    $hashed = [];
+    foreach ($parts as $part) {
+        $hashed[] = substr(
+            hash_hmac('sha256', $part, PSEUDONYM_SECRET),
+            0,
+            4
+        );
+    }
+    $delimiter = str_contains($ip, ':') ? ':' : '.';
+
+    return implode($delimiter, $hashed);
 }
 /*
 ---------------------------------------------------------------------------- */
