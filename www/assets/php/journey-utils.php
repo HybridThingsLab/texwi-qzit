@@ -14,7 +14,7 @@ function setUser(): string {
 }
 /*
 ---------------------------------------------------------------------------- */
-function setJourney(string $routeID, string $seed = ''): string {
+function setJourney(int $routeID, string $seed = ''): string {
 
     global $db;
 
