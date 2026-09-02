@@ -77,6 +77,66 @@ function pseudonymizeIP(string $ip): string {
 }
 /*
 ---------------------------------------------------------------------------- */
+function setUserName(string $userName, string $userKey): bool {
+
+    global $db;
+
+    $userName = trim($userName);
+    $userNameHash = hash('sha256', mb_strtolower($userName));
+
+    // LOOK FOR EXISTING USER
+    $query = $db->prepare("
+        SELECT UserHash, UserKeyHash
+        FROM users
+        WHERE UserNameHash = ?
+        LIMIT 1
+    ");
+    $query->execute([$userNameHash]);
+
+    $user = $query->fetch(PDO::FETCH_ASSOC);
+
+    // EXISTING USER -> VERIFY KEY
+    if ($user) {
+
+        if (!password_verify($userKey, $user['UserKeyHash'])) {
+            return false;
+        }
+
+        session_regenerate_id(true);
+
+        // SET/USE OLD USER HASH
+        $_SESSION['UserHash'] = $user['UserHash'];
+        // REMEMBER USER NAME FOR SESSION
+        $_SESSION['UserName'] = $userName;
+        // REMEMBER USER KEY FOR SESSION
+        $_SESSION['UserKey']  = $userKey;
+
+        return true;
+    }
+
+    // NEW USER -> CREATE ACCOUNT
+    $userHash = setUser();
+
+    $query = $db->prepare("
+        UPDATE users
+        SET UserNameHash = ?,
+            UserKeyHash = ?
+        WHERE UserHash = ?
+    ");
+
+    $query->execute([
+        $userNameHash,
+        password_hash($userKey, PASSWORD_DEFAULT),
+        $userHash
+    ]);
+
+    $_SESSION['UserName'] = $userName;
+    $_SESSION['UserKey']  = $userKey;
+
+    return true;
+}
+/*
+---------------------------------------------------------------------------- */
 function setJourney(int $routeID, string $seed = ''): string {
 
     global $db;
