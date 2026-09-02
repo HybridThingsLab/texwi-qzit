@@ -6,9 +6,8 @@ require __DIR__ . '/journey-nodes.php';
 $shareCode = htmlspecialchars($_GET['route']);
  $routeUrl = "https://texquizit.h-t-t-p.de/" . $shareCode;
 
-  $journey = md5($shareCode); // TBD. PER USER/ETCPP+
-
-// CHECK/SET NODE (NUMBER)
+/* CHECK/SET NODE (NUMBER)
+---------------------------------------------------------------------------- */
 if (!isset($_GET['node'])) {
    $nid = 0;
 } elseif (is_numeric($_GET['node'])) {
@@ -18,17 +17,13 @@ if (!isset($_GET['node'])) {
 }
 $nodeUrl =  $routeUrl . '/' . (int)($nid + 1);
 
-// CHECK/SET VIEW
-if (isset($_GET['view'])) {
-  $view = $_GET['view'];
-} else {
-  $view = '';
-}
+/* CHECK/SET VIEW
+---------------------------------------------------------------------------- */
+if (isset($_GET['view'])) { $view = $_GET['view']; } else { $view = ''; }
 
 /* ========================================================================= */
 /* GET DATA
 ============================================================================ */
-
 /* GET ALL ROUTES
 ---------------------------------------------------------------------------- */
 $query = $db->query("
@@ -53,6 +48,12 @@ if (!isset($routes[$shareCode]) &&
 }
 $rid = $routes[$shareCode]["RID"];
 $routeName = $routes[$shareCode]["routeName"];
+
+/* START JOURNEY BASED ON ROUTE ID
+---------------------------------------------------------------------------- */
+if ( $rid != '' ) {
+  $journey = startJourney($rid);
+}
 
 /* LOAD EXISTING NODES
 ---------------------------------------------------------------------------- */
@@ -145,6 +146,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 /* BACK TO START
 ---------------------------------------------------------------------------- */
 if ($view === 'again') {
+    // RESET ONGOING (~START NEW) JOURNEY
+    unset($_SESSION['journeys'][$rid]);
     $_SESSION[$journey] = []; // CLEAR JOURNEY
     header("Location: " . $routeUrl );
     exit;

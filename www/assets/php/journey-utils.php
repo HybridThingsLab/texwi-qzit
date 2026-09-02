@@ -5,6 +5,50 @@
 ============================================================================ */
 /*
 ---------------------------------------------------------------------------- */
+function setUser(): string {
+
+    if (!isset($_SESSION['uid'])) {
+        $_SESSION['uid'] = bin2hex(random_bytes(16));
+    }
+    return $_SESSION['uid'];
+}
+/*
+---------------------------------------------------------------------------- */
+function startJourney(string $routeID, string $seed = ''): string {
+
+    $uID = setUser();
+
+    // UNFINISHED JOURNEY FOR THIS ROUTE EXISTS
+    if (isset($_SESSION['journeys'][$routeID]) &&
+        $_SESSION['journeys'][$routeID]['status'] === 'active'
+    ) {
+        return $_SESSION['journeys'][$routeID]['journeyID'];
+    }
+
+    // NO EXISTING JOURNEY -> CREATE NEW SEED
+    if ($seed === '') {
+        $seed = bin2hex(random_bytes(16));
+    }
+
+    $journeyID = substr(md5($routeID), 0, 16)
+               . substr(md5($uID), 0, 8)
+               . substr(md5($seed), 0, 8);
+
+    $_SESSION['journeys'][$routeID] = [
+        'journeyID' => $journeyID,
+        'seed'      => $seed,
+        'status'    => 'active'
+    ];
+
+    return $journeyID;
+}
+/*
+---------------------------------------------------------------------------- */
+function endJourney(): void {
+
+}
+/*
+---------------------------------------------------------------------------- */
 function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
 
     global $journey;
