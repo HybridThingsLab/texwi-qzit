@@ -63,11 +63,11 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
     $startDateTime = DateTimeImmutable::createFromFormat(
         'U.u',
         sprintf('%.6F', $startTime)
-    );
+    )->setTimezone(new DateTimeZone('Europe/Berlin'));
     $endDateTime = DateTimeImmutable::createFromFormat(
         'U.u',
         sprintf('%.6F', $endTime)
-    );
+    )->setTimezone(new DateTimeZone('Europe/Berlin'));
 
     $query = $db->prepare("
         INSERT INTO responses
