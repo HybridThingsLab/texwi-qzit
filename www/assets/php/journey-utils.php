@@ -59,13 +59,19 @@ function pseudonymizeIP(string $ip): string {
 
     $hashed = [];
     foreach ($parts as $part) {
-        $hashed[] = substr(
+        $hash = substr(
             hash_hmac('sha256', $part, PSEUDONYM_SECRET),
             0,
             4
         );
+        // MAP HEX CHARS TO NON-HEX CHARS
+        $hash = strtr(
+            $hash,
+            '0123456789abcdef',
+            'ghijklmnopqrstuv'
+        );
+        $hashed[] = $hash;
     }
-    $delimiter = str_contains($ip, ':') ? ':' : '.';
 
     return implode($delimiter, $hashed);
 }
