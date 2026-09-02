@@ -7,10 +7,30 @@
 ---------------------------------------------------------------------------- */
 function setUser(): string {
 
-    if (!isset($_SESSION['UserHash'])) {
-        $_SESSION['UserHash'] = bin2hex(random_bytes(16));
+    global $db;
+
+    if (isset($_SESSION['UserHash'])) {
+        return $_SESSION['UserHash'];
     }
-    return $_SESSION['UserHash'];
+
+    $UserHash = bin2hex(random_bytes(16));
+    $_SESSION['UserHash'] = $UserHash;
+
+    $clientIP = $_SERVER['REMOTE_ADDR'] ?? null;
+
+    $query = $db->prepare("
+        INSERT INTO users
+            (UserHash, IP, Referrer)
+        VALUES
+            (?, ?, ?)
+    ");
+    $query->execute([
+        $UserHash,
+        $clientIP,
+        $_SERVER['HTTP_REFERER'] ?? null
+    ]);
+
+    return $UserHash;
 }
 /*
 ---------------------------------------------------------------------------- */
