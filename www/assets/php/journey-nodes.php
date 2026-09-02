@@ -112,11 +112,11 @@ function renderQuestion(array $data, int $nid): void
     global $view;
     global $route;
     global $routeUrl;
-    global $journey;
+    global $JourneyID;
 
     // SET START TIME FOR QUESTION
-    if (!isset($_SESSION[$journey]['nodes'][$nid]['StartTime'])) {
-        $_SESSION[$journey]['nodes'][$nid]['StartTime'] = microtime(true);
+    if (!isset($_SESSION[$JourneyID]['nodes'][$nid]['StartTime'])) {
+        $_SESSION[$JourneyID]['nodes'][$nid]['StartTime'] = microtime(true);
     }
 
     $buttontext = '→';

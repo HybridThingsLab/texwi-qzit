@@ -52,7 +52,7 @@ $routeName = $routes[$shareCode]["routeName"];
 /* START JOURNEY BASED ON ROUTE ID
 ---------------------------------------------------------------------------- */
 if ( $rid != '' ) {
-  $journey = startJourney($rid);
+  $JourneyID = startJourney($rid);
 }
 
 /* LOAD EXISTING NODES
@@ -148,7 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if ($view === 'again') {
     // RESET ONGOING (~START NEW) JOURNEY
     unset($_SESSION['journeys'][$rid]);
-    $_SESSION[$journey] = []; // CLEAR JOURNEY
+    $_SESSION[$JourneyID] = []; // CLEAR JOURNEY
     header("Location: " . $routeUrl );
     exit;
 }

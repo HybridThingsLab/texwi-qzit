@@ -51,14 +51,14 @@ function endJourney(): void {
 ---------------------------------------------------------------------------- */
 function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
 
-    global $journey;
+    global $JourneyID;
 
-    $_SESSION[$journey]['nodes'][$nid]['qid'] = $qid;
-    $_SESSION[$journey]['nodes'][$nid]['answer'] = $aid;
-    $_SESSION[$journey]['nodes'][$nid]['EndTime'] = microtime(true);
+    $_SESSION[$JourneyID]['nodes'][$nid]['qid'] = $qid;
+    $_SESSION[$JourneyID]['nodes'][$nid]['answer'] = $aid;
+    $_SESSION[$JourneyID]['nodes'][$nid]['EndTime'] = microtime(true);
 
-    $startTime = $_SESSION[$journey]['nodes'][$nid]['StartTime'];
-      $endTime = $_SESSION[$journey]['nodes'][$nid]['EndTime'];
+    $startTime = $_SESSION[$JourneyID]['nodes'][$nid]['StartTime'];
+      $endTime = $_SESSION[$JourneyID]['nodes'][$nid]['EndTime'];
 
     $startDateTime = DateTimeImmutable::createFromFormat(
         'U.u',
@@ -76,7 +76,7 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
             (?, ?, ?, ?, ?)
     ");
     $query->execute([
-        $journey,
+        $JourneyID,
         $qid,
         $aid,
         $startDateTime->format('Y-m-d H:i:s.u'),
@@ -87,14 +87,14 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
 ---------------------------------------------------------------------------- */
 function getStoredAnswer(int $nid): ?int {
 
-    global $journey;
-    return $_SESSION[$journey]['nodes'][$nid]['answer'] ?? null;
+    global $JourneyID;
+    return $_SESSION[$JourneyID]['nodes'][$nid]['answer'] ?? null;
 }
 /*
 ---------------------------------------------------------------------------- */
 function getStoredResponse(int $nid): ?array
 {
-    global $journey, $route, $db;
+    global $JourneyID, $route, $db;
     $node = $route[$nid] ?? null;
     if (!$node || $node['isType'] !== 'question') {
         return null;
@@ -123,7 +123,7 @@ function getStoredResponse(int $nid): ?array
         LIMIT 1
     ");
     $query->execute([
-        $journey,
+        $JourneyID,
         $node['isID']
     ]);
     $response = $query->fetch(PDO::FETCH_ASSOC);
