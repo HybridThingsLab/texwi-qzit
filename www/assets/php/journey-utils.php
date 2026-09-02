@@ -22,7 +22,7 @@ function startJourney(string $routeID, string $seed = ''): string {
     if (isset($_SESSION['journeys'][$routeID]) &&
         $_SESSION['journeys'][$routeID]['status'] === 'active'
     ) {
-        return $_SESSION['journeys'][$routeID]['journeyID'];
+        return $_SESSION['journeys'][$routeID]['JourneyHash'];
     }
 
     // NO EXISTING JOURNEY -> CREATE NEW SEED
@@ -30,17 +30,17 @@ function startJourney(string $routeID, string $seed = ''): string {
         $seed = bin2hex(random_bytes(16));
     }
 
-    $journeyID = substr(md5($routeID), 0, 16)
-               . substr(md5($uID), 0, 8)
-               . substr(md5($seed), 0, 8);
+    $JourneyHash = substr(md5($routeID), 0, 16)
+                 . substr(md5($uID), 0, 8)
+                 . substr(md5($seed), 0, 8);
 
     $_SESSION['journeys'][$routeID] = [
-        'journeyID' => $journeyID,
-        'seed'      => $seed,
-        'status'    => 'active'
+        'JourneyHash' => $JourneyHash,
+        'seed'        => $seed,
+        'status'      => 'active'
     ];
 
-    return $journeyID;
+    return $JourneyHash;
 }
 /*
 ---------------------------------------------------------------------------- */
@@ -51,14 +51,14 @@ function endJourney(): void {
 ---------------------------------------------------------------------------- */
 function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
 
-    global $JourneyID;
+    global $JourneyHash;
 
-    $_SESSION[$JourneyID]['nodes'][$nid]['qid'] = $qid;
-    $_SESSION[$JourneyID]['nodes'][$nid]['answer'] = $aid;
-    $_SESSION[$JourneyID]['nodes'][$nid]['EndTime'] = microtime(true);
+    $_SESSION[$JourneyHash]['nodes'][$nid]['qid'] = $qid;
+    $_SESSION[$JourneyHash]['nodes'][$nid]['answer'] = $aid;
+    $_SESSION[$JourneyHash]['nodes'][$nid]['EndTime'] = microtime(true);
 
-    $startTime = $_SESSION[$JourneyID]['nodes'][$nid]['StartTime'];
-      $endTime = $_SESSION[$JourneyID]['nodes'][$nid]['EndTime'];
+    $startTime = $_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'];
+      $endTime = $_SESSION[$JourneyHash]['nodes'][$nid]['EndTime'];
 
     $startDateTime = DateTimeImmutable::createFromFormat(
         'U.u',
@@ -71,12 +71,12 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
 
     $query = $db->prepare("
         INSERT INTO responses
-            (JourneyID, QuestionID, AnswerID, StartTime, EndTime)
+            (JourneyHash, QuestionID, AnswerID, StartTime, EndTime)
         VALUES
             (?, ?, ?, ?, ?)
     ");
     $query->execute([
-        $JourneyID,
+        $JourneyHash,
         $qid,
         $aid,
         $startDateTime->format('Y-m-d H:i:s.u'),
@@ -87,14 +87,14 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
 ---------------------------------------------------------------------------- */
 function getStoredAnswer(int $nid): ?int {
 
-    global $JourneyID;
-    return $_SESSION[$JourneyID]['nodes'][$nid]['answer'] ?? null;
+    global $JourneyHash;
+    return $_SESSION[$JourneyHash]['nodes'][$nid]['answer'] ?? null;
 }
 /*
 ---------------------------------------------------------------------------- */
 function getStoredResponse(int $nid): ?array
 {
-    global $JourneyID, $route, $db;
+    global $JourneyHash, $route, $db;
     $node = $route[$nid] ?? null;
     if (!$node || $node['isType'] !== 'question') {
         return null;
@@ -102,7 +102,7 @@ function getStoredResponse(int $nid): ?array
     $query = $db->prepare("
         SELECT
             r.RID,
-            r.JourneyID,
+            r.JourneyHash,
             r.QuestionID,
             r.AnswerID,
             r.StartTime,
@@ -117,13 +117,13 @@ function getStoredResponse(int $nid): ?array
         LEFT JOIN q_a_fit qaf
             ON qaf.questionID = r.QuestionID
            AND qaf.answerID = r.AnswerID
-        WHERE r.JourneyID = ?
+        WHERE r.JourneyHash = ?
           AND r.QuestionID = ?
         ORDER BY r.RID DESC
         LIMIT 1
     ");
     $query->execute([
-        $JourneyID,
+        $JourneyHash,
         $node['isID']
     ]);
     $response = $query->fetch(PDO::FETCH_ASSOC);
