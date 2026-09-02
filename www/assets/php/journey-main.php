@@ -154,7 +154,7 @@ if ($view === 'again') {
 }
 /* RANDOM QUIZ
 ---------------------------------------------------------------------------- */
-else if ($_GET['special'] === 'random-route') {
+else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
     $randomShareCode = array_rand($routes);
     $randomRouteUrl = "https://texquizit.h-t-t-p.de/" . $randomShareCode;
     header("Location: " . $randomRouteUrl );
@@ -176,7 +176,7 @@ else if ($_GET['special'] === 'random-route') {
 ============================================================================ */
 /* LIST ALL ROUTES
 ---------------------------------------------------------------------------- */
-if ($_GET['special'] === 'all-routes') {
+if (isset($_GET['special']) && $_GET['special'] === 'all-routes') {
     echo '<h1>LIST ALL ROUTES</h1>';
 }
 /* ========================================================================= */
