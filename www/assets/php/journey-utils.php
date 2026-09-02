@@ -7,39 +7,60 @@
 ---------------------------------------------------------------------------- */
 function setUser(): string {
 
-    if (!isset($_SESSION['uid'])) {
-        $_SESSION['uid'] = bin2hex(random_bytes(16));
+    if (!isset($_SESSION['UserHash'])) {
+        $_SESSION['UserHash'] = bin2hex(random_bytes(16));
     }
-    return $_SESSION['uid'];
+    return $_SESSION['UserHash'];
 }
 /*
 ---------------------------------------------------------------------------- */
-function startJourney(string $routeID, string $seed = ''): string {
+function setJourney(string $routeID, string $seed = ''): string {
 
-    $uID = setUser();
+    global $db;
 
-    // UNFINISHED JOURNEY FOR THIS ROUTE EXISTS
+    $UserHash = setUser();
+
+    /* UNFINISHED JOURNEY FOR THIS ROUTE EXISTS
+    ----------------------------------------------------------------- */
     if (isset($_SESSION['journeys'][$routeID]) &&
         $_SESSION['journeys'][$routeID]['status'] === 'active'
-    ) {
+    ) { // RETURN SAVED HASH
         return $_SESSION['journeys'][$routeID]['JourneyHash'];
     }
 
-    // NO EXISTING JOURNEY -> CREATE NEW SEED
-    if ($seed === '') {
+    /* NO EXISTING JOURNEY
+    ----------------------------------------------------------------- */
+    if ($seed === '') { // NO CUSTOM SEED PROVIDED
         $seed = bin2hex(random_bytes(16));
     }
 
+    // CREATE NEW HASH
     $JourneyHash = substr(md5($routeID), 0, 16)
-                 . substr(md5($uID), 0, 8)
+                 . substr(md5($UserHash), 0, 8)
                  . substr(md5($seed), 0, 8);
 
+    // SAVE IN DATABASE
+    $query = $db->prepare("
+        INSERT INTO journeys
+            (JourneyHash, UserHash, RouteID, Referrer)
+        VALUES
+            (?, ?, ?, ?)
+    ");
+    $query->execute([
+        $JourneyHash,
+        $UserHash,
+        $routeID,
+        $_SERVER['HTTP_REFERER'] ?? ''
+    ]);
+
+    // SAVE IN SESSION DATA
     $_SESSION['journeys'][$routeID] = [
         'JourneyHash' => $JourneyHash,
         'seed'        => $seed,
         'status'      => 'active'
     ];
 
+    // RETURN NEW HASH
     return $JourneyHash;
 }
 /*

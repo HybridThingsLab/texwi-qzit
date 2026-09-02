@@ -49,10 +49,10 @@ if (!isset($routes[$shareCode]) &&
 $rid = $routes[$shareCode]["RID"];
 $routeName = $routes[$shareCode]["routeName"];
 
-/* START JOURNEY BASED ON ROUTE ID
+/* SET JOURNEY HASH BASED ON ROUTE ID
 ---------------------------------------------------------------------------- */
 if ( $rid != '' ) {
-  $JourneyHash = startJourney($rid);
+  $JourneyHash = setJourney($rid);
 }
 
 /* LOAD EXISTING NODES
