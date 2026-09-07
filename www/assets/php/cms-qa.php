@@ -358,6 +358,7 @@ function addExistingAnswer() {
     container.appendChild(div);
 }
 </script>
+<link rel="stylesheet" href="/assets/css/base.css" />
 <link rel="stylesheet" href="/assets/css/cms.css" />
 <link rel="stylesheet" type="text/css" href="/assets/vendor/pell.min.css">
 <script>document.documentElement.classList.add('js');</script>

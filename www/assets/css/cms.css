@@ -1,14 +1,9 @@
 /* ===================================================== */
-/* RESET SOME COMMON BROWSER DEFAULTS
-======================================================== */
-*, *::before, *::after {
-  margin: 0; 
-  padding: 0;
-  box-sizing: border-box;
-}
-/* ===================================================== */
 /* BASIC/GLOBAL STUFF
 ======================================================== */
+:root {
+  font-size: 14px;
+}
 html { background-color: #0e0c56; }
 @media ( min-width: 50rem ) {
   html { padding-left: 5rem;
@@ -29,7 +24,7 @@ footer, div.save {
   margin-left: -10px;
 }
 body, footer, div.save {
-  max-width: 50rem;
+  max-width: 70rem;
 }
 body,
 input,
@@ -49,17 +44,20 @@ select {
   width: 100%;
 }
 ul {
- margin: 2em;
+ margin: 1em;
 }
 
 /* ===================================================== */
 /* FOOTER
 ======================================================== */
 footer {
-  padding: 10px;
+  padding: 15px;
   padding-top: 4vh;
+  margin-top: 0;
 }
 footer ul {
+  margin: 0;
+  font-size: 1rem;
   list-style: none;
 }
 

@@ -1,67 +1,4 @@
 /* ===================================================== */
-/* RESET SOME COMMON BROWSER DEFAULTS
-======================================================== */
-*, *::before, *::after {
-  margin: 0; 
-  padding: 0;
-  box-sizing: border-box;
-}
-/* ===================================================== */
-/* BASIC/GLOBAL STUFF
-======================================================== */
-:root {
-  --border: #cbd5e1;
-  --text: #0f172a;
-  --primary: #2563eb;
-  --primary-light: #dbeafe;
-  --background: #f8fafc;
-  --white: #ffffff;
-  --uibase: #3898ec;
-  --uihover: #1d5277;
-
-  font-family: "opensans", sans-serif;
-  font-size: 24px;
-  line-height: 1.2;
-}
-body {
-  margin: 0;
-  padding: 0 1rem;
-
-  background: var(--background);
-  color: var(--text);
-  overflow-y: scroll;
-
-  background-image: linear-gradient(to bottom, #fff 0, #dbebff calc(100% - 100vh));
-}
-/* FIXED COLOR FOR SCROLLBAR (PREVENT FLICKER) */
-html { scrollbar-color: #e0e0e0 #ffffff; } /* Firefox */
-/* Chrome, Edge, Safari */
-::-webkit-scrollbar-thumb { background: #e0e0e0; }
-::-webkit-scrollbar-track { background: #ffffff; }
-/* ===================================================== */
-/* FOOTER
-======================================================== */
-footer {
-  height: 100vh;
-  width: calc(100% + 2rem);
-  margin-left: -1rem;
-  margin-top: 10vh;
-  padding-top: 5vh;
-  background-color: var(--uibase);
-}
-footer ul {
-  width: 85%;
-  max-width: 620px;
-  margin: 0 auto;
-  margin-bottom: 1em;
-  list-style: none;
-  font-size: .8em;
-}
-footer * { /* TMP */
-  color: #ffffff !important;
-  text-decoration: none;
-}
-/* ===================================================== */
 /* QAFF
 -------------------------------------------------------- */
 body.journey > main {
@@ -444,9 +381,6 @@ main.theend {
 -------------------------------------------------------- */
 @media ( max-width: 800px ) {
 
-  :root {
-    font-size: 18px;
-  }
   body.journey > main {
     padding-top: 2vh;
   }
@@ -477,9 +411,6 @@ main.theend {
   }
   #gamification {
     margin-bottom: -50px !important;
-  }
-  footer ul {
-    font-size: 1.2em;
   }
 }
 /* ===================================================== */
