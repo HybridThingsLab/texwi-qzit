@@ -194,7 +194,7 @@ if (isset($_GET['special']) && $_GET['special'] === 'all-routes') {
 }
 /* SHOW DASHBOARD (INCLUDES SET USER NAME)
 ..-------------------------------------------------------------------------- */
-if (isset($_GET['special']) && $_GET['special'] === 'set-name') {
+if (isset($_GET['special']) && $_GET['special'] === 'dashboard') {
 
   showDashboard();
 }
