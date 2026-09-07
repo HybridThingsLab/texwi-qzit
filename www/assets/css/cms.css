@@ -335,8 +335,8 @@ button.new.route,
 .cms.glossar td.input {
   width: 41%;
 }
-.cms.glossar td.input input{
-  width: 100%;
+.cms.glossar td.input input {
+  width: 90%;
 }
 .cms.glossar .is.set input {
   color: #00ff00;
