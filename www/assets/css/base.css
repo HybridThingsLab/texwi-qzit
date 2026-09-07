@@ -41,7 +41,13 @@ html { scrollbar-color: #e0e0e0 #ffffff; } /* Firefox */
 /* Chrome, Edge, Safari */
 ::-webkit-scrollbar-thumb { background: #e0e0e0; }
 ::-webkit-scrollbar-track { background: #ffffff; }
+main {
+  max-width: 650px;
+  margin: 0 auto;
+  padding-top: 10vh;
 
+  font-weight: 700;
+}
 /* ===================================================== */
 /* FOOTER
 ======================================================== */
@@ -72,6 +78,9 @@ footer * { /* TMP */
 
   :root {
     font-size: 18px;
+  }
+  main {
+    padding-top: 2vh;
   }
   footer ul {
     font-size: 1.2em;
