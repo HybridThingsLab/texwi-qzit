@@ -12,6 +12,7 @@ RewriteRule ^(?:assets|standalone|landing|.cache)(?:/|$) - [L]
 # SPECIALS
 RewriteRule ^another/quiz/?$ index.php?special=random-route [L,QSA]
 RewriteRule ^all/routes/?$ index.php?special=all-routes [L,QSA]
+RewriteRule ^set/name/?$ index.php?special=set-name [L,QSA]
 
 # DOMAIN ROOT -> /index.php?route=index
 RewriteRule ^$ index.php?route=index [L,QSA]
