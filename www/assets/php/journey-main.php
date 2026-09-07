@@ -2,6 +2,7 @@
 
 require __DIR__ . '/journey-utils.php';
 require __DIR__ . '/journey-nodes.php';
+require __DIR__ . '/journey-specials.php';
 
 $shareCode = htmlspecialchars($_GET['route']);
  $routeUrl = "https://texquizit.h-t-t-p.de/" . $shareCode;
@@ -191,28 +192,11 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
 if (isset($_GET['special']) && $_GET['special'] === 'all-routes') {
     echo '<h1>LIST ALL ROUTES</h1>';
 }
-/* SET USER NAME
+/* SHOW DASHBOARD (INCLUDES SET USER NAME)
 ..-------------------------------------------------------------------------- */
 if (isset($_GET['special']) && $_GET['special'] === 'set-name') {
 
-    if (isset($_SESSION['UserName'])) {
-        $UserNameInput = 'value="' . $_SESSION['UserName']  . '"';
-    } else {
-        $UserNameInput = 'placeholder="Dein Name"';
-    }
-    if (isset($_SESSION['UserKey'])) {
-        $UserKeyInput = 'value="' . $_SESSION['UserKey']  . '"';
-    } else {
-        $UserKeyInput = 'placeholder="Dein Passwort"';
-    }
-
-    echo '<form method="post">';
-    echo '    <input type="text" name="UserName" ';
-    echo      $UserNameInput . ' required>';
-    echo '    <input type="text" name="UserKey" ';
-    echo      $UserKeyInput . ' required>';
-    echo '    <button type="submit">Continue</button>';
-    echo '</form>';
+  showDashboard();
 }
 /* ========================================================================= */
 /*  DEFAULT: RENDER NODE
