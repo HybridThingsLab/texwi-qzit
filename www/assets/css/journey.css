@@ -257,6 +257,15 @@ button.button.nonext {
   background-image: none;
   text-decoration: none;
 }
+.done a.button.nonext,
+.done button.button.nonext {
+  animation: fadein 0.5s forwards;
+}
+@keyframes fadein {
+  0% { color: #ffffff00; }
+  80% { color: #ffffffff; }
+  100% { color: #ffffffff; }
+}
 /* INITIAL STATE */
 #quiz-form button[type="submit"] {
     opacity: .2;
