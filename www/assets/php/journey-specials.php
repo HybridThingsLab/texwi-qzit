@@ -111,7 +111,7 @@ function soloQuestion(int $qid): void {
 
   /* PREPARE ANSWER SET
   ------------------------------------------------------------------- */
-  $seed = rand(); // SET SEED
+  $seed = $_SESSION['rndqseed'] ?? rand(); // SET SEED
   mt_srand($seed); $right = []; $wrong = [];
   // SORT RIGHT/WRONG
   foreach ($answers as $answer) {

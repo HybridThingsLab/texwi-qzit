@@ -208,6 +208,8 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
 ---------------------------------------------------------------------------- */
 else if (isset($_GET['special']) && $_GET['special'] === 'random-question') {
 
+    $_SESSION['rndqseed'] = rand();
+
     $queryQuestions = $db->prepare("
         SELECT QID, question
         FROM questions
