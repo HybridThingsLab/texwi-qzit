@@ -265,7 +265,7 @@ button.button.nonext {
 }
 /* ACTIVE STATE */
 #quiz-form:has(input[name="answer"]:checked) button[type="submit"] {
-    opacity: 1;
+    opacity: 0.9;
     cursor: pointer;
     animation: nudge .35s ease;
 }
