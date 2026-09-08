@@ -89,7 +89,7 @@ legend > span {
   color: #ffffff;
   background-color: var(--uibase);
   border-radius: 70px;
-  box-shadow: rgb(170, 188, 212) 4px 4px 5px 0px, rgb(29, 82, 119) 0px -6px 0px 0px inset;
+  box-shadow: rgb(29, 82, 119) 0px -6px 0px 0px inset;
   text-shadow: rgb(0, 0, 0) 0px 0px 4px;
 
   background-repeat: no-repeat;
@@ -187,8 +187,8 @@ fieldset.is-invalid .quiz-error {
 }
 
 /* SHARED BUTTON STYLES */
-.quiz a.button,
-.quiz button.button {
+a.button,
+button.button {
 
   position: sticky;
   bottom: 5vh;
@@ -221,31 +221,35 @@ fieldset.is-invalid .quiz-error {
   background-repeat: no-repeat;
   box-shadow: rgb(29, 82, 119) 0px -6px 0px 0px inset;
   border: none;
+
+  font-family: "opensans";
+  font-weight: 700;
+  font-size: 1.0em;
 }
-.quiz a.button > *,
-.quiz button.button > * {
+a.button > *,
+button.button > * {
   display: none;
 }
 /* HOVER */
-.quiz a.button:hover,
-.quiz button.button:hover {
+a.button:hover,
+button.button:hover {
   background-color: #0056b3;
 }
 /* ACTIVE */
-.quiz a.button:active,
-.quiz button.button:active {
+a.button:active,
+button.button:active {
   /*transform: translateY(1px);*/
 }
 /* FOCUS */
-.quiz a.button:focus-visible,
-.quiz button.button:focus-visible {
+a.button:focus-visible,
+button.button:focus-visible {
 }
-.quiz a.button.text,
-.quiz button.button.text {
+a.button.text,
+button.button.text {
   color: transparent; /* HIDE TEXT */
 }
-.quiz a.button.nonext,
-.quiz button.button.nonext {
+a.button.nonext,
+button.button.nonext {
   color: #ffffff;
   font-size: 1em;
   min-width: 15em;
