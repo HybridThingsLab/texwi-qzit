@@ -207,6 +207,9 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-question') {
     $queryQuestions->execute();
     $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
 
+    $JourneyHash = setJourney(0,0); // THIS JOURNEY IS S0L0 (N0 ROUTE)
+    $_SESSION[$JourneyHash] = []; // CLEAR STORED ANSWERS
+
     $randomQ = array_rand($allQuestions);
     $randomQID = $allQuestions[$randomQ]['QID'];
     $randomQuestionUrl = "https://texquizit.h-t-t-p.de/q/" . $randomQID;
