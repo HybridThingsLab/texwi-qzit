@@ -194,6 +194,24 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
     $randomRouteUrl = "https://texquizit.h-t-t-p.de/" . $randomShareCode;
     header("Location: " . $randomRouteUrl );
 }
+/* RANDOM QUESTION
+---------------------------------------------------------------------------- */
+else if (isset($_GET['special']) && $_GET['special'] === 'random-question') {
+
+    $queryQuestions = $db->prepare("
+        SELECT QID, question
+        FROM questions
+        WHERE question IS NOT NULL
+          AND TRIM(question) <> ''
+    ");
+    $queryQuestions->execute();
+    $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
+
+    $randomQ = array_rand($allQuestions);
+    $randomQID = $allQuestions[$randomQ]['QID'];
+    $randomQuestionUrl = "https://texquizit.h-t-t-p.de/q/" . $randomQID;
+    header("Location: " . $randomQuestionUrl );
+}
 /* ========================================================================= */
 
 ?>

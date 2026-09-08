@@ -18,6 +18,7 @@ RewriteRule ^index\.php$ - [L]
 
 # SPECIALS
 RewriteRule ^another/quiz/?$ index.php?special=random-route [L,QSA]
+RewriteRule ^another/question/?$ index.php?special=random-question [L,QSA]
 RewriteRule ^all/routes/?$ index.php?special=all-routes [L,QSA]
 RewriteRule ^show/dashboard/?$ index.php?special=dashboard [L,QSA]
 RewriteRule ^q/([^/]+)/?$ index.php?special=question&qid=$1 [L,QSA]
