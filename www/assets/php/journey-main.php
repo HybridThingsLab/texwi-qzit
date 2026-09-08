@@ -4,20 +4,36 @@ require __DIR__ . '/journey-utils.php';
 require __DIR__ . '/journey-nodes.php';
 require __DIR__ . '/journey-specials.php';
 
-$shareCode = htmlspecialchars($_GET['route']);
- $routeUrl = "https://texquizit.h-t-t-p.de/" . $shareCode;
+/* SET DEFAULTS/FALLBACKS
+---------------------------------------------------------------------------- */
+$shareCode = ''; $routeUrl = ''; $nodeUrl = '';
 
 /* CHECK/SET NODE (NUMBER)
 ---------------------------------------------------------------------------- */
-if (!isset($_GET['node'])) {
-   $nid = 0;
-} elseif (is_numeric($_GET['node'])) {
-   $nid = (int)(max($_GET['node'] - 1,0));
-} else {
-   $nid = -1;
+if (!isset($_GET['node'])) { // IF NOT PROVIDED
+  $nid = 0; // SET TO ZERO
+} elseif (is_numeric($_GET['node'])) { // IF NUMERIC
+  $nid = (int)(max($_GET['node'] - 1,0)); // TRANSFORM COUNT
+} else { // FALLBACK
+  $nid = -1; // DE-VALIDATE
 }
-$nodeUrl =  $routeUrl . '/' . (int)($nid + 1);
-
+/* CHECK/SET NODE FOR SOLO QUESTION
+---------------------------------------------------------------------------- */
+if (isset($_GET['qid']) &&
+    filter_var($_GET['qid'], FILTER_VALIDATE_INT) !== false &&
+    isset($_GET['special']) && $_GET['special'] === 'question') {
+  $nid = $_GET['qid']; // NID = QUID
+  $shareCode = '';
+  $routeUrl = "https://texquizit.h-t-t-p.de/q";
+  $nodeUrl =  $routeUrl . '/' . (int)($nid);
+}
+/* CHECK/SET ROUTING
+---------------------------------------------------------------------------- */
+if (isset($_GET['route'])) {
+  $shareCode = htmlspecialchars($_GET['route']);
+  $routeUrl = "https://texquizit.h-t-t-p.de/" . $shareCode;
+  $nodeUrl =  $routeUrl . '/' . (int)($nid + 1);
+}
 /* CHECK/SET VIEW
 ---------------------------------------------------------------------------- */
 if (isset($_GET['view'])) { $view = $_GET['view']; } else { $view = ''; }
@@ -44,16 +60,22 @@ $routes = $query->fetchAll(PDO::FETCH_UNIQUE | PDO::FETCH_ASSOC);
 if (!isset($routes[$shareCode]) &&
     !isset($_GET['special'])) {
   //echo "NO SUCH ROUTE";
-    renderLanding($shareCode);
-    exit;
+  renderLanding($shareCode);
+  exit;
 }
-$rid = $routes[$shareCode]["RID"];
-$routeName = $routes[$shareCode]["routeName"];
+if ( $shareCode != '' ) {
+  $rid = $routes[$shareCode]["RID"];
+  $routeName = $routes[$shareCode]["routeName"];
+} else {
+  $rid = 0;
+}
 
 /* SET JOURNEY HASH BASED ON ROUTE ID
 ---------------------------------------------------------------------------- */
 if ( $rid != '' ) {
   $JourneyHash = setJourney($rid);
+} else {
+  $JourneyHash = setJourney(0,0); // NO ROUTE
 }
 
 /* LOAD EXISTING NODES
@@ -113,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     storeAnswer($db, $nid, $qid, $aid);
-    $debugResponse = getStoredResponse($nid);
+    $debugResponse = getStoredResponse($JourneyHash, $nid);
 
     // AJAX ENHANCED REQUEST
     if ($isAjax) {
@@ -182,7 +204,6 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="/assets/css/base.css" />
-    <title><?php echo $routeName ?></title>
 <?php
 /* ========================================================================= */
 /* HANDLE SPECIALS (2)
@@ -190,18 +211,29 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
 /* LIST ALL ROUTES
 ---------------------------------------------------------------------------- */
 if (isset($_GET['special']) && $_GET['special'] === 'all-routes') {
+    echo '</head>' . "\n";
+    echo '<body>';
     echo '<h1>LIST ALL ROUTES</h1>';
 }
 /* SHOW DASHBOARD (INCLUDES SET USER NAME)
 ..-------------------------------------------------------------------------- */
-if (isset($_GET['special']) && $_GET['special'] === 'dashboard') {
-
+else if (isset($_GET['special']) && $_GET['special'] === 'dashboard') {
   showDashboard();
+}
+/* SHOW SOLO QUESTION
+..-------------------------------------------------------------------------- */
+else if (isset($_GET['qid']) &&
+         filter_var($_GET['qid'], FILTER_VALIDATE_INT) !== false &&
+         isset($_GET['special']) && $_GET['special'] === 'question') {
+
+    $qid = (int) $_GET['qid'];
+    soloQuestion($qid);
 }
 /* ========================================================================= */
 /*  DEFAULT: RENDER NODE
 ============================================================================ */
 else {
+
   renderNode($db, $route, $nid);
 }
 ?>

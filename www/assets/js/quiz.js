@@ -57,19 +57,27 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             const nextButton = form.querySelector('.button.next');
-            if (!nextButton) { return; }
 
-            const nextLink = document.createElement('a');
-            nextLink.className = data.factsheet
-                ? 'button next text factsheet'
-                : 'button next text';
-            nextLink.href = data.factsheet
-                ? data.factsheetUrl
-                : data.nextUrl;
-            nextLink.textContent = data.factsheet
-                ? 'Mehr erfahren!'
-                : 'Nächste Frage →';
-            nextButton.replaceWith(nextLink);
+            if (nextButton && !form.closest('main.solo')) {
+              const nextLink = document.createElement('a');
+              nextLink.className = data.factsheet
+                  ? 'button next text factsheet'
+                  : 'button next text';
+              nextLink.href = data.factsheet
+                  ? data.factsheetUrl
+                  : data.nextUrl;
+              nextLink.textContent = data.factsheet
+                  ? 'Mehr erfahren!'
+                  : 'Nächste Frage →';
+              nextButton.replaceWith(nextLink);
+            }
+            if (nextButton && form.closest('main.solo')) {
+              const nextLink = document.createElement('a');
+              nextLink.className = "button nonext";
+              nextLink.href = "/another/question";
+              nextLink.textContent = "Neue Frage!";
+              nextButton.replaceWith(nextLink);
+            }
 
             document.body.classList.add('done');
             document.body.classList.add(data.correct ? 'y' : 'n');

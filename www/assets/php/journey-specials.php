@@ -4,6 +4,8 @@
 ============================================================================ */
 function showDashboard(): void {
 
+  echo '</head>' . "\n";
+  echo '<body>' . "\n";
   echo '<main class="dashboard">';
 
   if (isset($_SESSION['UserName'])) {
@@ -67,5 +69,187 @@ function showDashboard(): void {
   echo '</ul>';
 
   echo '</main>';
+}
+/* ========================================================================= */
+/* SHOW SOLO QUESTION
+============================================================================ */
+function soloQuestion(int $qid): void {
+
+  global $db;
+
+  $nid = $qid; // THIS IS NO NODE -> USE QUESTION ID
+  $JourneyHash = setJourney(0,0); // THIS IS JOURNEY IS S0L0 (N0 ROUTE)
+
+  // SET START TIME FOR QUESTION (IF NOT SET)
+  if (!isset($_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'])) {
+      $_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'] = microtime(true);
+  }
+  // RESET START/END (IF BOTH SET)
+  else if (!isset($_SESSION[$JourneyHash]['nodes'][$nid]['StartTime']) &&
+           !isset($_SESSION[$JourneyHash]['nodes'][$nid]['EndTime'])) {
+           $_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'] = microtime(true);
+           unset($_SESSION[$JourneyHash]['nodes'][$nid]['EndTime']);
+  }
+      // LOAD QUESTION DATA
+      $data = loadQuestion($db, $qid);
+  $factsheet = $data['factsheet']['factsheet'];
+   $question = $data['question'];
+   $answers  = $data['answers'];
+
+  /* CHECK IF STORED ANSWER IS RIGHT
+  ------------------------------------------------------------------- */
+  $storedAnswer = getStoredAnswer($JourneyHash, $nid);
+  $storedAnswerRight = false;
+  if ($storedAnswer !== null) {
+      foreach ($answers as $answer) {
+          if ($answer['AID'] == $storedAnswer) {
+              $storedAnswerRight = $answer['fitness'] >= 100;
+              break;
+          }
+      }
+  }
+
+  /* PREPARE ANSWER SET
+  ------------------------------------------------------------------- */
+  $seed = rand(); // SET SEED
+  mt_srand($seed); $right = []; $wrong = [];
+  // SORT RIGHT/WRONG
+  foreach ($answers as $answer) {
+      if ($answer['fitness'] >= 100) {
+          $right[] = $answer;
+      } else {
+          $wrong[] = $answer;
+      }
+  }
+  // ADD ONE RIGHT ANSWER IF AVAILABLE
+  $result = [];
+  if (!empty($right)) {
+      $result[] = $right[array_rand($right)];
+  }
+  // SHUFFLE DETERMINISTICALLY
+  shuffle($wrong);
+  // FILL UP TO 3 ANSWERS
+  $result = array_merge($result, array_slice($wrong, 0, 3 - count($result)));
+  // SHUFFLE FINAL ORDER
+  shuffle($result);
+  // SET ANSWERS
+  $answers = $result;
+
+?>
+   <link rel="stylesheet" href="/assets/css/journey.css">
+</head>
+<body class="journey questions<?php
+
+  if ($storedAnswer !== null) {
+      echo ' done' . ($storedAnswerRight ? ' y' : ' n');
+  }
+  if (!empty(trim((string) $factsheet))) {
+      echo ' proceed';
+  }
+?>">
+<div class="splash"></div>
+<main class="quiz solo">
+    <form id="quiz-form" method="post">
+        <input
+            type="hidden"
+            name="nid"
+            value="<?= $nid ?>"
+        >
+        <input
+            type="hidden"
+            name="qid"
+            value="<?= $question['QID'] ?>"
+        >
+        <fieldset>
+            <legend>
+             <span><?= htmlspecialchars($question['question']) ?></span>
+            </legend>
+<?php foreach ($answers as $answer): ?>
+                <label class="quiz-option<?php
+                             if ($storedAnswer != null) {
+                               if ($answer['fitness'] >= 100) {
+                                   echo " y";
+                               } else {
+                                   echo " n";
+                               }
+                               if ( $answer['AID'] == $storedAnswer ) {
+                                   echo ' selected';
+                               }
+                              }
+                           ?>">
+                    <input
+                        type="radio"
+                        name="answer"
+                        value="<?= $answer['AID'] ?>"<?php
+                              if ($answer['AID'] == $storedAnswer) {
+                                  echo ' checked ';
+                                  echo 'id="check"';
+                              }
+                              if ($storedAnswer !== null) {
+                                  echo ' disabled';
+                              }
+
+                        ?> required
+                    >
+                    <span><?= htmlspecialchars($answer['answer']) ?></span>
+                </label>
+<?php endforeach; ?>
+        </fieldset>
+        <?php /* if ($storedAnswer === null) {
+            $buttonclass = ' text';
+            $buttontext = 'Nächste Frage →';
+            echo '<button class="button next'
+                 . $buttonclass
+                 . '" type="submit">'
+                 . $buttontext
+                 . '</button>';
+        } else {
+            if (trim($factsheet) != '') {
+                 $buttonclass = ' text factsheet';
+                 $buttontext = 'Mehr erfahren!';
+                 echo '<a class="button next' . $buttonclass
+                                              . '" href="'
+                                              . $routeUrl . '/';
+                 echo (int)($nid + 1) . '/info">'
+                                      . $buttontext . '</a>' . "\n";
+            } else {
+                 $buttonclass = ' text';
+                 $buttontext = 'Nächste Frage →';
+                 echo '<a class="button next' . $buttonclass
+                                              . '" href="'
+                                              . $routeUrl . '/';
+                 echo (int)($nid + 2) . '" class="' . $buttonclass .
+                                      '">' . $buttontext . '</a>';
+            }
+        } */ ?>
+<?php
+        if ($storedAnswer === null) {
+            $buttonclass = ' next nonext';
+            $buttontext = 'Check die Antwort!';
+            echo '<button class="button '
+                 . $buttonclass
+                 . '" type="submit">'
+                 . $buttontext
+                 . '</button>';
+        } else {
+
+                 $buttonclass = ' next nonext';
+                 $buttontext = 'Neue Frage!';
+                 echo '<a class="button ' . $buttonclass
+                                          . '" href="/another/question"'
+                                          . 'class="' . $buttonclass
+                                          . '">' . $buttontext . '</a>';
+
+        }
+
+
+
+?>
+    </form>
+</main>
+<script src="/assets/js/quiz.js"></script>
+<script src="/assets/js/ux.js"></script>
+<?php
+
 }
 /* ========================================================================= */

@@ -1,5 +1,8 @@
 RewriteEngine On
 
+# TELL THE THE BROWSER THERE IS INTENTIONALLY NO FAVICON
+RewriteRule ^favicon\.ico$ - [R=204,L]
+
 # REDIRECT TO GLOSSARY
 RewriteRule ^-/(.*)$ https://textilwissen.h-t-t-p.de/$1 [R=301,L]
 
@@ -7,18 +10,20 @@ RewriteRule ^-/(.*)$ https://textilwissen.h-t-t-p.de/$1 [R=301,L]
 RewriteRule ^cms/?$ /cms/r/manager [R=301,L]
 
 # DO NOT REWRITE THESE DIRECTORIES
-RewriteRule ^(?:assets|standalone|landing|.cache)(?:/|$) - [L]
+RewriteRule ^(?:assets|standalone|landing|\.cache)(?:/|$) - [L]
+
+# DO NOT REWRITE PHP ENTRY POINTS
+RewriteRule ^cms\.php$ - [L]
+RewriteRule ^index\.php$ - [L]
 
 # SPECIALS
 RewriteRule ^another/quiz/?$ index.php?special=random-route [L,QSA]
 RewriteRule ^all/routes/?$ index.php?special=all-routes [L,QSA]
 RewriteRule ^show/dashboard/?$ index.php?special=dashboard [L,QSA]
+RewriteRule ^q/([^/]+)/?$ index.php?special=question&qid=$1 [L,QSA]
 
 # DOMAIN ROOT -> /index.php?route=index
 RewriteRule ^$ index.php?route=index [L,QSA]
-
-# DO NOT REWRITE cms.php
-RewriteRule ^cms\.php$ - [L]
 
 # /cms/glossar -> /cms.php?glossar
 RewriteRule ^cms/glossar/?$ cms.php?glossar [L,QSA]

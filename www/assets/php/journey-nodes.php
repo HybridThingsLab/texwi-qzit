@@ -6,6 +6,7 @@
 function renderNode(PDO $db, array $route, int $nid): void
 {
     global $routeUrl;
+    global $routeName;
 
     $nodeMax = count($route);
     if ($nid > $nodeMax) {
@@ -21,12 +22,13 @@ function renderNode(PDO $db, array $route, int $nid): void
     $type = $node['isType'];
     $id   = $node['isID'];
 
-    echo '<link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
+    echo '    <link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
 
     switch ($type) {
 
         case 'question':
 
+            echo '    <title>' . $routeName . '</title>';
             echo '</head>' . "\n";
             $data = loadQuestion($db, $id);
             renderQuestion($data, $nid);
@@ -123,7 +125,7 @@ function renderQuestion(array $data, int $nid): void
     $buttonclass = ' arrow';
 
     $factsheet = $data['factsheet']['factsheet'];
-    $storedAnswer = getStoredAnswer($nid);
+    $storedAnswer = getStoredAnswer($JourneyHash, $nid);
 
     $question = $data['question'];
     $answers  = $data['answers'];
@@ -151,7 +153,7 @@ function renderQuestion(array $data, int $nid): void
            if ( $storedAnswerRight ) { echo ' y'; }
            else { echo ' n'; }
       echo '">';
-      echo '<main class="factsheet">';
+      echo '<main class="quiz factsheet">';
       echo '<div>' . "\n";
       echo $factsheet;
       echo '</div>' . "\n";
@@ -424,7 +426,7 @@ function renderEnd(array $route): void
 {
   global $routeUrl;
 
-  echo '<link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
+  echo '    <link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
   echo '</head>' . "\n";
   echo '<body class="journey theend">' . "\n";
   echo '<main class="theend">' . "\n";

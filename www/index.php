@@ -24,6 +24,7 @@ require __DIR__ . '/assets/php/db.php';
 ---------------------------------------------------------------------------- */
 if (($_SERVER['REQUEST_METHOD'] === 'POST'
     ) ||
+    isset($_GET['special']) ||
     isset($_GET['route'])) {
 
     require __DIR__ . '/assets/php/journey-main.php';

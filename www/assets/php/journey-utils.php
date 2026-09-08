@@ -190,6 +190,11 @@ function setJourney(int $routeID, string $seed = ''): string {
 ---------------------------------------------------------------------------- */
 function endJourney(): void {
 
+    global $rid;
+
+    // RESET ONGOING (~START NEW) JOURNEY
+    unset($_SESSION['journeys'][$rid]);
+    $_SESSION[$JourneyHash] = []; // CLEAR JOURNEY
 }
 /*
 ---------------------------------------------------------------------------- */
@@ -229,16 +234,17 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
 }
 /*
 ---------------------------------------------------------------------------- */
-function getStoredAnswer(int $nid): ?int {
+function getStoredAnswer(string $JourneyHash, int $nid): ?int {
 
-    global $JourneyHash;
     return $_SESSION[$JourneyHash]['nodes'][$nid]['answer'] ?? null;
 }
 /*
 ---------------------------------------------------------------------------- */
-function getStoredResponse(int $nid): ?array
+function getStoredResponse(string $JourneyHash, int $nid): ?array
 {
-    global $JourneyHash, $route, $db;
+    global $db;
+    global $route;
+
     $node = $route[$nid] ?? null;
     if (!$node || $node['isType'] !== 'question') {
         return null;
