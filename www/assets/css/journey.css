@@ -255,7 +255,7 @@ button.button.text {
 a.button.nonext,
 button.button.nonext {
   color: #ffffff;
-  font-size: 1em;
+  font-size: 1.2em;
   min-width: 15em;
   background-image: none;
   text-decoration: none;
