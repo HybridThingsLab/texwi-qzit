@@ -187,8 +187,8 @@ fieldset.is-invalid .quiz-error {
 }
 
 /* SHARED BUTTON STYLES */
-a.button.next,
-button.button.next {
+.quiz a.button,
+.quiz button.button {
 
   position: sticky;
   bottom: 5vh;
@@ -222,29 +222,36 @@ button.button.next {
   box-shadow: rgb(29, 82, 119) 0px -6px 0px 0px inset;
   border: none;
 }
-a.button.next > *,
-button.button.next > * {
+.quiz a.button > *,
+.quiz button.button > * {
   display: none;
 }
 /* HOVER */
-a.button.next:hover,
-button.button.next:hover {
+.quiz a.button:hover,
+.quiz button.button:hover {
   background-color: #0056b3;
 }
 /* ACTIVE */
-a.button.next:active,
-button.button.next:active {
+.quiz a.button:active,
+.quiz button.button:active {
   /*transform: translateY(1px);*/
 }
 /* FOCUS */
-a.button.next:focus-visible,
-button.button.next:focus-visible {
+.quiz a.button:focus-visible,
+.quiz button.button:focus-visible {
 }
-a.button.next.text,
-button.button.next.text {
+.quiz a.button.text,
+.quiz button.button.text {
   color: transparent; /* HIDE TEXT */
 }
-
+.quiz a.button.nonext,
+.quiz button.button.nonext {
+  color: #ffffff;
+  font-size: 1em;
+  min-width: 15em;
+  background-image: none;
+  text-decoration: none;
+}
 /* INITIAL STATE */
 #quiz-form button[type="submit"] {
     opacity: .2;
