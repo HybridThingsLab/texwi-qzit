@@ -2,14 +2,15 @@
 /* QAFF
 -------------------------------------------------------- */
 main.quiz,
+main.factsheet {
+  display: flex;
+  min-height: 85vh;
+  margin-bottom: 15vh;
+}
 main.quiz form,
 main.factsheet {
   display: flex;
   flex-direction: column;
-  min-height: 90vh;
-}
-main.quiz form {
-  min-height: calc(85vh - 170px);
 }
 fieldset {
   border: none;
