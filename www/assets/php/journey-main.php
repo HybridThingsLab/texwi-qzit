@@ -190,8 +190,18 @@ if ($view === 'again') {
 /* RANDOM QUIZ
 ---------------------------------------------------------------------------- */
 else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
-    $randomShareCode = array_rand($routes);
+
+    $randomR = array_rand($routes);
+    $randomRID = $routes[$randomR]['RID'];
+    $randomShareCode = $randomR;
     $randomRouteUrl = "https://texquizit.h-t-t-p.de/" . $randomShareCode;
+
+    // IS THERE A ACTIVE JOURNEY
+    $JourneyHash = $_SESSION['journeys'][$randomRID]['JourneyHash'] ?? null;
+    if ($JourneyHash !== null) {
+      $_SESSION[$JourneyHash] = []; // CLEAR JOURNEY
+    }
+
     header("Location: " . $randomRouteUrl );
 }
 /* RANDOM QUESTION
