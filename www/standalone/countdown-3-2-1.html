@@ -1,0 +1,42 @@
+<html>
+<head>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const nextButton = document.querySelector('a.button.next');
+    if (nextButton) {
+        nextButton.style.display = 'none';
+    }
+    const countdown = document.createElement('div');
+    countdown.style.cssText = `
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 120px;
+        font-weight: bold;
+        color: #000;
+        background: rgba(255, 255, 255, 0.9);
+        z-index: 9999;
+    `;
+    document.body.appendChild(countdown);
+    let count = 3;
+    countdown.textContent = count;
+    const interval = setInterval(() => {
+        count--;
+
+        if (count > 0) {
+            countdown.textContent = count;
+        } else {
+            clearInterval(interval);
+
+            if (nextButton) {
+                nextButton.click();
+            }
+        }
+    }, 1000);
+});
+</script>
+</head>
+<body></body>
+</html>
