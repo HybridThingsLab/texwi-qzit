@@ -62,7 +62,7 @@ p, ul, ol {
   padding-right: 1rem;
 }
 ul, ol {
-  padding-left: 1em;
+  padding-left: 1rem;
 }
 /* ===================================================== */
 /* FOOTER
@@ -71,17 +71,20 @@ footer {
   height: 100vh;
   width: calc(100% + 2rem);
   margin-left: -1rem;
+  margin-right: -1rem;
   margin-top: 10vh;
+  padding: 1rem;
   padding-top: 5vh;
   background-color: var(--uibase);
 }
 footer ul {
-  width: 85%;
-  max-width: 620px;
+  width: 100%;
+  max-width: 650px;
   margin: 0 auto;
   margin-bottom: 1em;
   list-style: none;
   font-size: .8em;
+  padding: 0;
 }
 footer * { /* TMP */
   color: #ffffff !important;
