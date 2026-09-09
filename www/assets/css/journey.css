@@ -419,6 +419,7 @@ main.theend {
   legend {
     background-position: right 0 bottom;
     background-size: auto 30vw;
+    min-height: 30vw;
   }
   legend > span {
     min-height: 160px;
