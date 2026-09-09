@@ -41,6 +41,7 @@ html { scrollbar-color: #e0e0e0 #ffffff; } /* Firefox */
 ::-webkit-scrollbar-thumb { background: #e0e0e0; }
 ::-webkit-scrollbar-track { background: #ffffff; }
 main {
+  min-height: 60vh;
   max-width: 650px;
   margin: 0 auto;
   padding-top: 10vh;
