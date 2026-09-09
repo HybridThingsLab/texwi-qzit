@@ -262,6 +262,12 @@ else if (isset($_GET['qid']) &&
     $qid = (int) $_GET['qid'];
     soloQuestion($qid);
 }
+else if (isset($_GET['page']) &&
+         isset($_GET['special']) && $_GET['special'] === 'page') {
+
+    $page = preg_replace('/[^A-Za-z0-9-]/', '', $_GET['page'] ?? '');
+    showPage($page);
+}
 /* ========================================================================= */
 /*  DEFAULT: RENDER NODE
 ============================================================================ */

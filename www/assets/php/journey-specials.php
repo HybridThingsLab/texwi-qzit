@@ -253,3 +253,30 @@ function soloQuestion(int $qid): void {
 
 }
 /* ========================================================================= */
+/* SHOW PAGE
+============================================================================ */
+function showPage(string $page): void {
+
+  $pageDir = $_SERVER['DOCUMENT_ROOT'] . '/pages/';
+  $path = realpath($pageDir . $page . ".html");
+  $base = realpath($pageDir);
+
+  // SECURITY: ONLY ALLOW FILES INSIDE /standalone/
+  if ($path === false || $base === false ||
+      !str_starts_with($path, $base . DIRECTORY_SEPARATOR) ||
+      !is_file($path)
+  ) { http_response_code(404);
+      echo $page . ' not found';
+      return;
+  }
+  $html = file_get_contents($path);
+  if ($html === false) {
+      echo 'Could not load ' . $path;
+      return;
+  }
+  echo '<main class="page">' . "\n";
+  echo $html;
+  echo '</main>' . "\n";
+  return;
+}
+/* ========================================================================= */
