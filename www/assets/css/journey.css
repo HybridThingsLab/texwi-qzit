@@ -61,6 +61,8 @@ legend > span {
   min-height: 200px;
   align-items: flex-end;
 
+  padding-top: 5vh;
+
   hyphens: auto;
   overflow-wrap: break-word;
   word-break: normal;
