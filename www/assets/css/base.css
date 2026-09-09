@@ -44,6 +44,8 @@ main {
   max-width: 650px;
   margin: 0 auto;
   padding-top: 10vh;
+  padding-left: 1rem;
+  padding-right: 1rem;
 
   font-weight: 700;
 }
@@ -73,13 +75,13 @@ footer {
   margin-left: -1rem;
   margin-right: -1rem;
   margin-top: 10vh;
-  padding: 1rem;
+  padding: 2rem;
   padding-top: 5vh;
   background-color: var(--uibase);
 }
 footer ul {
   width: 100%;
-  max-width: 650px;
+  max-width: 600px;
   margin: 0 auto;
   margin-bottom: 1em;
   list-style: none;
@@ -102,6 +104,7 @@ footer * { /* TMP */
     padding-top: 2vh;
   }
   footer ul {
+    width: 100%;
     font-size: 1.2em;
   }
 }

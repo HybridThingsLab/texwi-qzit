@@ -215,7 +215,7 @@ function renderQuestion(array $data, int $nid): void
 
     <div class="splash"></div>
     <div id="gamification"></div>
-    <main class="quiz">
+    <main class="quiz questions">
     <form id="quiz-form" method="post">
         <input
             type="hidden"

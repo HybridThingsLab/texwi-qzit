@@ -35,13 +35,9 @@ fieldset {
 }
 /* QUESTION
 -------------------------------------------------------- */
-body.questions footer ul {
-  max-width: 600px;
-}
-@media (max-width: 800px) {
-  body.questions footer ul {
-    width: 90%;
-  }
+main.questions {
+  padding-left: 0;
+  padding-right: 0;
 }
 legend {
   width: 100%;

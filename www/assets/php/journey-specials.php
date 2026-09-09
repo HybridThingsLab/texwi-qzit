@@ -148,7 +148,7 @@ function soloQuestion(int $qid): void {
   }
 ?>">
 <div class="splash"></div>
-<main class="quiz solo">
+<main class="quiz questions solo">
     <form id="quiz-form" method="post">
         <input
             type="hidden"
