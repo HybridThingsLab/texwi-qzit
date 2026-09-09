@@ -1,8 +1,9 @@
 /* ===================================================== */
 /* QAFF
 -------------------------------------------------------- */
-main, main form {
-  width: 100%;
+main.quiz {
+  font-size: 1rem;
+  font-weight: 700;
 }
 main.quiz,
 main.factsheet {
@@ -14,6 +15,10 @@ main.quiz form,
 main.factsheet {
   display: flex;
   flex-direction: column;
+}
+main,
+main form {
+  width: 100%;
 }
 fieldset {
   border: none;
