@@ -70,6 +70,7 @@ ul, ol {
 /* FOOTER
 ======================================================== */
 footer {
+  position: relative;
   height: 100vh;
   width: calc(100% + 2rem);
   margin-left: -1rem;
@@ -87,6 +88,12 @@ footer ul {
   list-style: none;
   font-size: .8em;
   padding: 0;
+}
+footer ul.standards {
+  position: absolute;
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
 }
 footer * { /* TMP */
   color: #ffffff !important;
@@ -106,6 +113,11 @@ footer * { /* TMP */
   footer ul {
     width: 100%;
     font-size: 1.2em;
+  }
+  footer ul.standards {
+    left: 2rem;
+    width: auto;
+    transform: none;
   }
 }
 /* ===================================================== */
