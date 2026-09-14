@@ -347,10 +347,14 @@ legend,
 
 /* JOURNEY STEPS
 -------------------------------------------------------- */
-.journey-steps {
-  display: flex;
+html.js .journey-steps {
   width: 70%;
   margin-left: 1rem;
+}
+.journey-steps {
+  display: flex;
+  width: 100%;
+  margin: auto;
   gap: 8px;
   align-items: center;
 }
@@ -366,8 +370,11 @@ legend,
 
 /* COUNTDOWN
 -------------------------------------------------------- */
-.quiz-timer {
+html.js .quiz-timer {
   display: grid;
+}
+.quiz-timer {
+  display: none;
   place-items: center;
   position: absolute;
   right: 1.5rem;
