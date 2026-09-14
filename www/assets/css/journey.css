@@ -25,19 +25,7 @@ fieldset {
   padding: 0 10px;
   margin: 0 0 2rem;
 }
-#gamification {
-  position: relative;
-  height: 100px;
-  margin-bottom: -110px !important;
-  width: 100%;
-  max-width: 650px;
-  margin: auto;
 
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100%;
-  background-image: url("/assets/svg/gamification.svg");
-}
 /* QUESTION
 -------------------------------------------------------- */
 main.questions {
@@ -342,6 +330,38 @@ legend,
 .quiz-option.selected {
   position: relative;
   z-index: 1500;
+}
+
+/* GAMIFICATION
+-------------------------------------------------------- */
+#gamification {
+  position: relative;
+  height: 100px;
+  margin-bottom: -110px !important;
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* JOURNEY STEPS
+-------------------------------------------------------- */
+.journey-steps {
+  display: flex;
+  width: 70%;
+  margin-left: 1rem;
+  gap: 8px;
+  align-items: center;
+}
+.journey-step {
+  height: 10px;
+  flex: 1;
+  border-radius: 6px;
+  background-color: #ddd;
+}
+.journey-step.completed {
+  background-color: var(--uibase);
 }
 
 /* FACTSHEET

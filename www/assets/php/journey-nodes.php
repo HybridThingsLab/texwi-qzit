@@ -212,9 +212,23 @@ function renderQuestion(array $data, int $nid): void
       echo ' proceed';
   }
 ?>">
-
     <div class="splash"></div>
-    <div id="gamification"></div>
+    <div id="gamification">
+<?php
+
+    $currentStep = $nid + 1;
+    $maxSteps = count($route);
+
+    echo '     ';
+    echo '<div class="journey-steps">';
+     for ($step = 1; $step <= $maxSteps; $step++) {
+          $class = $step <= $currentStep
+                 ? 'journey-step completed'
+                 : 'journey-step';
+          echo '<div class="' . $class . '"></div>';
+     }
+    echo '</div>' . "\n";
+?>    </div>
     <main class="quiz questions">
     <form id="quiz-form" method="post">
         <input
