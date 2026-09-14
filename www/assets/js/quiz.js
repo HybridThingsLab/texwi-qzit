@@ -15,7 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const submitButton = form.querySelector('button[type="submit"]');
         submitButton.disabled = true;
 
-        window.quizTimer.stop(); // STOP THE TIMER
+        if (window.quizTimer) {
+          window.quizTimer.stop(); // STOP THE TIMER
+        }
 
         try {
 
