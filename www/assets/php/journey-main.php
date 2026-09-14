@@ -120,6 +120,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $qid = filter_input(INPUT_POST, 'qid', FILTER_VALIDATE_INT);
     $aid = filter_input(INPUT_POST, 'answer', FILTER_VALIDATE_INT);
 
+    $timeRemain = filter_input(INPUT_POST, 'timeremain', FILTER_VALIDATE_INT);
+    if ($timeRemain === false || $timeRemain === null) {
+        $timeRemain = 0;
+    }
+
     if (!$qid || !$aid) {
         http_response_code(400);
 
@@ -134,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit('Invalid answer.');
     }
 
-    storeAnswer($db, $nid, $qid, $aid);
+    storeAnswer($db, $nid, $qid, $aid, $timeRemain);
     $debugResponse = getStoredResponse($JourneyHash, $nid);
 
     // AJAX ENHANCED REQUEST

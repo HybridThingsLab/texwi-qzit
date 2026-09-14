@@ -15,10 +15,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const submitButton = form.querySelector('button[type="submit"]');
         submitButton.disabled = true;
 
+        window.quizTimer.stop(); // STOP THE TIMER
+
         try {
+
+            const formData = new FormData(form);
+            formData.append('timeremain', quizTimer.remaining);
+
             const response = await fetch(window.location.href, {
                 method: 'POST',
-                body: new FormData(form),
+                body: formData,
                 headers: {
                     'Accept': 'application/json'
                 }

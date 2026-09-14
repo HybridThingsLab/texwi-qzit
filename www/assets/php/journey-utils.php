@@ -198,13 +198,15 @@ function endJourney(): void {
 }
 /*
 ---------------------------------------------------------------------------- */
-function storeAnswer(PDO $db, int $nid, int $qid, int $aid): void {
+function storeAnswer(PDO $db, int $nid, int $qid, int $aid,
+                     int $timeRemain = 0): void {
 
     global $JourneyHash;
 
     $_SESSION[$JourneyHash]['nodes'][$nid]['qid'] = $qid;
     $_SESSION[$JourneyHash]['nodes'][$nid]['answer'] = $aid;
     $_SESSION[$JourneyHash]['nodes'][$nid]['EndTime'] = microtime(true);
+    $_SESSION[$JourneyHash]['nodes'][$nid]['timeRemain'] = $timeRemain;
 
     $startTime = $_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'];
       $endTime = $_SESSION[$JourneyHash]['nodes'][$nid]['EndTime'];

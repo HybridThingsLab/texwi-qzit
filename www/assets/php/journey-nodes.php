@@ -127,8 +127,8 @@ function renderQuestion(array $data, int $nid): void
     $factsheet = $data['factsheet']['factsheet'];
     $storedAnswer = getStoredAnswer($JourneyHash, $nid);
 
-    $question = $data['question'];
-    $answers  = $data['answers'];
+    $question   = $data['question'];
+    $answers    = $data['answers'];
 
     /* CHECK IF STORED ANSWER IS RIGHT
     ------------------------------------------------------------------- */
@@ -141,6 +141,8 @@ function renderQuestion(array $data, int $nid): void
             }
         }
     }
+    $timeRemain = $_SESSION[$JourneyHash]['nodes'][$nid]['timeRemain']
+                  ?? null;
 
     /* DISPLAY FACTSHEET (view=info)
     ------------------------------------------------------------------- */
@@ -228,7 +230,17 @@ function renderQuestion(array $data, int $nid): void
           echo '<div class="' . $class . '"></div>';
      }
     echo '</div>' . "\n";
-?>    </div>
+?>     <div id="quiz-timer"
+            class="quiz-timer"
+            <?= $timeRemain !== null ? 'data-timeremain="'.$timeRemain.'"'
+                                     : '' ?>
+            data-duration="30"
+            aria-label="Verbleibende Zeit">
+       <span class="quiz-timer__value"><?=
+        $timeRemain !== null ? $timeRemain : '30'
+        ?></span>
+     </div>
+    </div>
     <main class="quiz questions">
     <form id="quiz-form" method="post">
         <input
@@ -305,6 +317,7 @@ function renderQuestion(array $data, int $nid): void
         } ?>
     </form>
     </main>
+    <script src="/assets/js/countdown.js"></script>
     <script src="/assets/js/quiz.js"></script>
     <script src="/assets/js/ux.js"></script>
 <?php
