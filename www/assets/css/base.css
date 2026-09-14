@@ -172,6 +172,10 @@ footer * { /* TMP */
     padding-top: 2vh;
     font-size: 1rem;
   }
+  footer {
+    padding-top: 2rem;
+    padding-left: 1rem;
+  }
   footer ul {
     width: 100%;
     font-size: 1.2em;
