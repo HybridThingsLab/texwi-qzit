@@ -196,7 +196,6 @@ button.button {
   position: sticky;
   bottom: 5vh;
   opacity: 0.8;
-  z-index: 2000;
 
   display: inline-flex;
   align-items: center;
@@ -288,6 +287,15 @@ button.button.nonext {
     60%  { transform: translateX(-2px); }
     80%  { transform: translateX(2px); }
     100% { transform: translateX(0); }
+}
+body.done a.button,
+body.done button.button {
+  animation: movetofront 1s forwards;
+}
+@keyframes movetofront {
+    0% { z-index: 1; }
+    99% { z-index: 1; }
+    100% { z-index: 1600;  }
 }
 
 /* SPLASH
