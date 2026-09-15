@@ -107,20 +107,6 @@ function loadQuestion(PDO $db, int $qid): array
     $query->execute([$qid]);
     $answers = $query->fetchAll(PDO::FETCH_ASSOC);
 
-    /* AVAILABLE ANSWERS --------------------------------------------------- */
-    $query = $db->prepare("
-        SELECT a.AID, a.answer
-        FROM answers a
-        WHERE a.AID NOT IN (
-            SELECT answerID
-            FROM q_a_fit
-            WHERE questionID = ?
-        )
-        ORDER BY a.answer
-    ");
-    $query->execute([$qid]);
-    $allAnswers = $query->fetchAll(PDO::FETCH_ASSOC);
-
     /* FACTSHEET ----------------------------------------------------------- */
     $query = $db->prepare("
         SELECT f.FID, f.factsheet
@@ -135,7 +121,6 @@ function loadQuestion(PDO $db, int $qid): array
     return [
         'question'      => $question,
         'answers'       => $answers,
-        'allAnswers'    => $allAnswers,
         'factsheet'     => $factsheet,
     ];
 }
