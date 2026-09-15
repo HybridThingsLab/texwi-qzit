@@ -104,6 +104,12 @@
             return;
         }
     }
+    if (element.dataset.timetogo !== undefined) {
+        const timetogo = Number(element.dataset.timetogo);
+        if (Number.isInteger(timetogo)) {
+            timer.set(timetogo);
+        }
+    }
     // Expose the instance for AJAX or other quiz code.
     window.quizTimer = timer;
     timer.start();

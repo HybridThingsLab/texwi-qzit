@@ -120,6 +120,9 @@ function renderQuestion(array $data, int $nid): void
     if (!isset($_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'])) {
         $_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'] = microtime(true);
     }
+    $starttime = $_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'];
+
+    $timetogo = max(0,ceil(30-(microtime(true)-$starttime)));
 
     $buttontext = '→';
     $buttonclass = ' arrow';
@@ -232,6 +235,8 @@ function renderQuestion(array $data, int $nid): void
     echo '</div>' . "\n";
 ?>     <div id="quiz-timer"
             class="quiz-timer"
+            <?= $timetogo !== null ? 'data-timetogo="'.$timetogo.'"'
+                                     : '' ?>
             <?= $timeRemain !== null ? 'data-timeremain="'.$timeRemain.'"'
                                      : '' ?>
             data-duration="30"
