@@ -144,8 +144,8 @@ function renderQuestion(array $data, int $nid): void
             }
         }
     }
-    $timeRemain = $_SESSION[$JourneyHash]['nodes'][$nid]['timeRemain']
-                  ?? null;
+    $timebonus = $_SESSION[$JourneyHash]['nodes'][$nid]['timebonus']
+                 ?? null;
 
     /* DISPLAY FACTSHEET (view=info)
     ------------------------------------------------------------------- */
@@ -237,12 +237,12 @@ function renderQuestion(array $data, int $nid): void
             class="quiz-timer"
             <?= $timetogo !== null ? 'data-timetogo="'.$timetogo.'"'
                                      : '' ?>
-            <?= $timeRemain !== null ? 'data-timeremain="'.$timeRemain.'"'
-                                     : '' ?>
+            <?= $timebonus !== null ? 'data-timebonus="'.$timebonus.'"'
+                                      : '' ?>
             data-duration="30"
             aria-label="Verbleibende Zeit">
        <span class="quiz-timer__value"><?=
-        $timeRemain !== null ? $timeRemain : '30'
+        $timebonus !== null ? $timebonus : '30'
         ?></span>
      </div>
     </div>

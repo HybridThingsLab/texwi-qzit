@@ -96,10 +96,10 @@
         return;
     }
     const timer = new QuizTimer(element);
-    if (element.dataset.timeremain !== undefined) {
-        const timeRemain = Number(element.dataset.timeremain);
-        if (Number.isInteger(timeRemain)) {
-            timer.set(timeRemain);
+    if (element.dataset.timebonus !== undefined) {
+        const timebonus = Number(element.dataset.timebonus);
+        if (Number.isInteger(timebonus)) {
+            timer.set(timebonus);
             timer.stop();
             return;
         }

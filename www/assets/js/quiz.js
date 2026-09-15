@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
 
             const formData = new FormData(form);
-            formData.append('timeremain', quizTimer.remaining);
+            formData.append('timebonus', quizTimer.remaining);
 
             const response = await fetch(window.location.href, {
                 method: 'POST',
