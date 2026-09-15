@@ -104,7 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($userName !== '' && $userKey !== '') {
         if (setUserName($userName, $userKey)) {
             // SUCCESSFULLY REGISTERED/LOGIN
-            header('Location: /set/name');
+            header('Location: /show/dashboard');
             exit;
         }
         echo 'Invalid username or key.'; // TBD
