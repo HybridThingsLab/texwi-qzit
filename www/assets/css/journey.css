@@ -412,12 +412,21 @@ body.factsheet {
   background-position: center top;
   background-size: 2250px auto;
 }
-body.factsheet > main {
+main.factsheet {
   padding-top: 350px;
 
   hyphens: auto;
   overflow-wrap: break-word;
   word-break: normal;
+
+  font-size: 1.3em;
+  line-height: 1.3;
+  font-weight: 600;
+
+  padding-right: 0;
+}
+main.factsheet .button {
+  translate: -.5rem; /* COMPENSATE ZERO PARENT PADDING */
 }
 main.factsheet > div {
   padding-top: 0;
@@ -471,17 +480,6 @@ main.theend {
   main.quiz form {
     min-height: calc(85vh - 100px);
   }
-  body.factsheet {
-    background-size: 1000px auto;
-    background-position: center top 40px;
-  }
-  body.done div.splash {
-    background-size: 1600px auto;
-    background-position: center top;
-  }
-  body.factsheet > main {
-    padding-top: 220px;
-  }
   .quiz-option span {
     background-position-x: 15px;
     background-size: 20px auto;
@@ -493,6 +491,26 @@ main.theend {
   }
   legend > span {
     min-height: 160px;
+  }
+  body.factsheet {
+    background-size: 1000px auto;
+    background-position: center top 40px;
+  }
+  body.factsheet > main {
+    padding-top: 220px;
+  }
+  main.factsheet {
+    font-size: 1.2em;
+    line-height: 1.2;
+
+    padding-right: .5rem;
+  }
+  main.factsheet .button {
+    translate: -.25rem;
+  }
+  body.done div.splash {
+    background-size: 1600px auto;
+    background-position: center top;
   }
   #gamification {
     margin-bottom: -50px !important;
