@@ -97,6 +97,7 @@ main.dashboard button {
 }
 main.dashboard ul {
   padding-left: 1em;
+  padding-right: 3em;
 }
 main.dashboard ul li {
   position: relative;
