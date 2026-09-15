@@ -297,6 +297,14 @@ body.done button.button {
     99% { z-index: 1; }
     100% { z-index: 1600;  }
 }
+/*
+body.questions .button {
+  background-image: none;
+}
+body.questions.done .button {
+  background-image: url("/assets/svg/weiter2.png");
+}
+*/
 
 /* SPLASH
 -------------------------------------------------------- */
