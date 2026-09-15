@@ -409,7 +409,7 @@ html.js .quiz-timer {
 body.factsheet {
   background-image: url("/assets/svg/bg_factsheet.svg");
   background-repeat: no-repeat;
-  background-position: center top;
+  background-position: center top 20px;
   background-size: 2250px auto;
 }
 main.factsheet {
@@ -455,6 +455,7 @@ main.factsheet p:first-of-type {
   position: fixed;
   left: 50%;
   transform: translate(-50%, -50%);
+  margin: auto;
 }
 .standalone.interlude a.button.next,
 .standalone.interlude button.button.next {
@@ -463,6 +464,9 @@ main.factsheet p:first-of-type {
 .standalone.interlude.done a.button.next,
 .standalone.interlude.done button.button.next {
   display: flex;
+}
+.standalone #gamification {
+  margin-bottom: -50px !important;
 }
 
 /* THE END
@@ -494,10 +498,10 @@ main.theend {
   }
   body.factsheet {
     background-size: 1000px auto;
-    background-position: center top 40px;
+    background-position: center 60px;
   }
   body.factsheet > main {
-    padding-top: 220px;
+    padding-top: 170px;
   }
   main.factsheet {
     font-size: 1.2em;

@@ -7,7 +7,10 @@ function renderNode(PDO $db, array $route, int $nid): void
 {
     global $routeUrl;
     global $routeName;
+    global $JourneyHash;
 
+    /* COUNT/HANDLE  NODES
+    ------------------------------------------------------------------- */
     $nodeMax = count($route);
     if ($nid > $nodeMax) {
         echo 'NO SUCH NODE. GO TO START.';
@@ -18,6 +21,37 @@ function renderNode(PDO $db, array $route, int $nid): void
         return;
     }
 
+    /* COUNT STEPS:
+       COMPLICATED BECAUSE FACTSHEETS ARE NOT SEPARATE NODES :(
+    ------------------------------------------------------------------- */
+    if (!isset($_SESSION[$JourneyHash]['maxSteps'])) {
+        $thisNID = 0;
+        $maxSteps = 0;
+        $_SESSION[$JourneyHash]['currentStep'][$thisNID] = 0;
+        foreach ($route as $node) {
+           $qid = intval($node['isID']);
+           $query = $db->prepare("
+               SELECT f.FID, f.factsheet
+               FROM question_factsheet qf
+               JOIN factsheets f ON f.FID = qf.factsheetID
+               WHERE qf.questionID = ?
+               LIMIT 1
+           ");
+           $query->execute([$qid]);
+           $hasFactsheet = $query->fetch(PDO::FETCH_ASSOC);
+           if ($hasFactsheet !== false) {
+               $maxSteps++;
+               $_SESSION[$JourneyHash]['factsheet'][$thisNID] = "Y";
+           }
+           $maxSteps++;
+           $_SESSION[$JourneyHash]['currentStep'][$thisNID] = $maxSteps;
+           $thisNID++;
+        }
+        $_SESSION[$JourneyHash]['maxSteps'] = $maxSteps;
+    }
+
+    /* HANDLE DIFFERENT NODE TYPES
+    ------------------------------------------------------------------- */
     $node = $route[$nid];
     $type = $node['isType'];
     $id   = $node['isID'];
@@ -121,17 +155,22 @@ function renderQuestion(array $data, int $nid): void
         $_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'] = microtime(true);
     }
     $starttime = $_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'];
-
     $timetogo = max(0,ceil(30-(microtime(true)-$starttime)));
 
     $buttontext = '→';
     $buttonclass = ' arrow';
 
-    $factsheet = $data['factsheet']['factsheet'];
+    $maxSteps = $_SESSION[$JourneyHash]['maxSteps'];
+    if ($_SESSION[$JourneyHash]['factsheet'][$nid] == "Y") {
+        $currentStep = $_SESSION[$JourneyHash]['currentStep'][$nid] - 1;
+    } else {
+        $currentStep = $_SESSION[$JourneyHash]['currentStep'][$nid];
+    }
     $storedAnswer = getStoredAnswer($JourneyHash, $nid);
 
     $question   = $data['question'];
     $answers    = $data['answers'];
+    $factsheet  = $data['factsheet']['factsheet'];
 
     /* CHECK IF STORED ANSWER IS RIGHT
     ------------------------------------------------------------------- */
@@ -151,6 +190,8 @@ function renderQuestion(array $data, int $nid): void
     ------------------------------------------------------------------- */
     if ($view === 'info') {
 
+      $currentStep = $_SESSION[$JourneyHash]['currentStep'][$nid];
+
       $buttontext = 'Nächste Frage →';
       $buttonclass = ' text';
 
@@ -158,6 +199,16 @@ function renderQuestion(array $data, int $nid): void
            if ( $storedAnswerRight ) { echo ' y'; }
            else { echo ' n'; }
       echo '">';
+      echo '<div id="gamification">';
+      echo '<div class="journey-steps">';
+       for ($step = 1; $step <= $maxSteps; $step++) {
+            $class = $step <= $currentStep
+                   ? 'journey-step completed'
+                   : 'journey-step';
+            echo '<div class="' . $class . '"></div>';
+       }
+      echo '</div>' . "\n";
+      echo '</div>' . "\n";
       echo '<main class="quiz factsheet">';
       echo '<div>' . "\n";
       echo $factsheet;
@@ -220,9 +271,6 @@ function renderQuestion(array $data, int $nid): void
     <div class="splash"></div>
     <div id="gamification">
 <?php
-
-    $currentStep = $nid + 1;
-    $maxSteps = count($route);
 
     echo '     ';
     echo '<div class="journey-steps">';
@@ -333,7 +381,9 @@ function renderQuestion(array $data, int $nid): void
 ============================================================================ */
 function renderStandalone(string $file, int $nid): void
 {
+    global $route;
     global $routeUrl;
+    global $JourneyHash;
 
     $standaloneDir = $_SERVER['DOCUMENT_ROOT'] . '/standalone/';
     $path = realpath($standaloneDir . $file);
@@ -398,6 +448,22 @@ function renderStandalone(string $file, int $nid): void
     // CLOSE THE OUTER HEAD AND OPEN THE OUTER BODY
     echo '</head>' . "\n";
     echo '<body class="journey standalone">' . "\n";
+
+    /* GAMIFICATION/STEP-COUNTER
+    ------------------------------------------------------------------- */
+    $maxSteps = $_SESSION[$JourneyHash]['maxSteps'];
+    $currentStep = $_SESSION[$JourneyHash]['currentStep'][$nid];
+
+    echo '<div id="gamification">';
+    echo '<div class="journey-steps">';
+     for ($step = 1; $step <= $maxSteps; $step++) {
+          $class = $step <= $currentStep
+                 ? 'journey-step completed'
+                 : 'journey-step';
+          echo '<div class="' . $class . '"></div>';
+     }
+    echo '</div>' . "\n";
+    echo '</div>' . "\n";
 
     /* BODY
     ------------------------------------------------------------------- */

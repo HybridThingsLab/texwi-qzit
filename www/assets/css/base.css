@@ -41,9 +41,12 @@ body {
 
   background-image: linear-gradient(to bottom, #fff 0, #dbebff calc(100% - 100vh));
 }
-body.landing,
-body.standalone {
+body.landing {
   padding: 0 1rem;
+}
+body.standalone > * {
+  margin-left: 1rem;
+  margin-right: 1rem;
 }
 main,
 body.standalone {
@@ -64,6 +67,7 @@ h1, h2, h3 , h4,
   margin-top: 3rem;
   font-weight: 800;
   padding: .2rem;
+  padding-left: 0;
 }
 h1, .h1 { font-size: 1.8em; }
 h2, .h2 { font-size: 1.6em; }
