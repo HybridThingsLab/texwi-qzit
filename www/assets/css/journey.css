@@ -180,7 +180,8 @@ body.done .quiz-option.n.selected span {
 }
 
 .quiz-option #check {
-  scroll-margin-block: 50vh;
+/*scroll-margin-block: 50vh;*/
+  scroll-margin-top: 100vh;
 }
 
 fieldset.is-invalid .quiz-option span {
