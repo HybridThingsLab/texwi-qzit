@@ -496,6 +496,31 @@ main.theend > p+p {
 /* ===================================================== */
 /* R E S P O N S I V E
 -------------------------------------------------------- */
+@media ( max-height: 700px ) {
+
+  :root {
+    font-size: 18px;
+  }
+  main,
+  #gamification {
+    max-width: 500px;
+  }
+  footer ul {
+    max-width: 450px;
+  }
+  legend > span {
+    min-height: 100px;
+  }
+  legend {
+    background-size: auto 100px;
+    background-position: right 0px bottom;
+  }
+  .quiz-option span {
+    padding-top: .6em;
+    padding-bottom: .8em;
+    min-height: 40px;
+  }
+}
 @media ( max-width: 800px ) {
 
   main.quiz form {
