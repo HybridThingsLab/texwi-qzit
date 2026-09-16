@@ -314,10 +314,18 @@ body.questions.done .button {
 /* FEEDBACK
 -------------------------------------------------------- */
 body.done.n legend {
-  background-image: url("/assets/svg/stoffie_nope_01.svg");
+  animation: stoffie-n 1s;
+}
+@keyframes stoffie-n {
+  0%, 99% { background-image: url("/assets/svg/stoffie_nope_01.svg"); }
+  100% { background-image: url("/assets/svg/stoffie_happy_01.svg"); }
 }
 body.done.y legend {
-  background-image: url("/assets/svg/stoffie_yeah_01.svg");
+  animation: stoffie-y 1s;
+}
+@keyframes stoffie-y {
+  0%, 99% { background-image: url("/assets/svg/stoffie_yeah_01.svg"); }
+  100% { background-image: url("/assets/svg/stoffie_happy_01.svg"); }
 }
 
 /* SPLASH
