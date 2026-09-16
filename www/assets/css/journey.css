@@ -311,6 +311,12 @@ body.questions.done .button {
 }
 */
 
+/* FEEDBACK
+-------------------------------------------------------- */
+body.done.n legend {
+  background-image: url("/assets/svg/stoffie_nope_01.svg");
+}
+
 /* SPLASH
 -------------------------------------------------------- */
 div.splash {
