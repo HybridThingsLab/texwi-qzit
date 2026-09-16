@@ -10,6 +10,9 @@ main.factsheet {
   min-height: 85vh;
   margin-bottom: 15vh;
 }
+main.questions.solo {
+  padding-top: 2vh;
+}
 main.quiz form,
 main.factsheet {
   display: flex;
@@ -523,6 +526,12 @@ main.theend > p+p {
 }
 @media ( max-width: 800px ) {
 
+  main.questions.solo {
+    padding-top: 1vh;
+  }
+  main.questions.solo legend > span {
+    min-height: 100px;
+  }
   main.quiz form {
     min-height: calc(85vh - 100px);
   }
