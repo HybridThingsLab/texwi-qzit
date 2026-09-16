@@ -4,6 +4,11 @@
 main.quiz {
   font-weight: 700;
 }
+main.quiz, .button {
+ -webkit-tap-highlight-color: transparent;
+  user-select: none;
+ -webkit-user-select: none;
+}
 main.quiz,
 main.factsheet {
   display: flex;
