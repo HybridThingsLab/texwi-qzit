@@ -64,12 +64,17 @@ h1, h2, h3 , h4,
 .h1, .h2, .h3 , .h4 {
   color: var(--text);
   margin-top: 3rem;
-  font-weight: 800;
   padding: .2rem;
   padding-left: 0;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
 }
-h1, .h1 { font-size: 1.8em; }
-h2, .h2 { font-size: 1.6em; }
+.h1, .h2, .h3 , .h4 {
+  font-weight: 600;
+}
+h1, .h1 { font-size: 1.6em; }
+h2, .h2 { font-size: 1.5em; }
 h3, .h3 { font-size: 1.4em; }
 h4, .h4 { font-size: 1.2em; }
 p, ul, ol {
@@ -77,15 +82,15 @@ p, ul, ol {
   padding-right: 1rem;
 }
 ul {
-  list-style: none;
-  padding-left: 0;
+  padding: .5rem;
+  padding-left: 1em;
 }
 a {
   color: var(--uibase);
   text-decoration: none;
 }
 main ul {
-  padding: .5rem;
+
   padding-bottom: .8rem;
 }
 /* ===================================================== */
@@ -98,35 +103,15 @@ main.dashboard button {
   height: 3rem;
   padding-left: 1rem;
 }
-main.dashboard ul {
-  padding-left: 1em;
-  padding-right: 3em;
-}
-main.dashboard ul li {
-  position: relative;
-  margin-bottom: .2em;
-}
-main.dashboard ul li::before {
-  content: "";
-  position: absolute;
-  left: -0.7em;
-  top: 0.7em;
-  width: 0.4em;
-  height: 1px;
-  background: var(--text);
-  opacity: 0.5;
-}
 main.dashboard ul.stats {
+  list-style: none;
+  padding-left: 0;
   font-weight: 600;
-  padding-left: .5rem;
-}
-main.dashboard
- ul.stats li::before {
-   all: unset;
 }
 main.dashboard ul.stats li {
-  margin-bottom: .5em;
+  margin-bottom: .8em;
 }
+
 /* ===================================================== */
 /* FOOTER
 ======================================================== */
