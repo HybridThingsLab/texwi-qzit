@@ -59,7 +59,6 @@ main {
   padding-left: 1rem;
   padding-right: 1rem;
 
-  font-size: .8rem;
 }
 h1, h2, h3 , h4,
 .h1, .h2, .h3 , .h4 {
@@ -148,7 +147,6 @@ footer ul {
   margin: 0 auto;
   margin-bottom: 1em;
   list-style: none;
-  font-size: .8em;
   padding: 0;
 }
 footer ul.standards {
@@ -170,20 +168,17 @@ footer * { /* TMP */
 @media ( max-width: 800px ) {
 
   :root {
-    font-size: 18px;
+    font-size: 20px;
   }
   main {
     padding-top: 2vh;
-    font-size: 1rem;
   }
   footer {
     padding-top: 1rem;
     padding-left: 1rem;
-    font-size: .9rem;
   }
   footer ul {
     width: 100%;
-    font-size: 1.2em;
     list-style: none;
     padding-left: 0;
   }
