@@ -543,14 +543,11 @@ main.theend > p+p {
   }
   legend {
     background-position: right 0 bottom;
-    background-size: auto 25vw;
+    background-size: auto 30vw;
     min-height: 30vw;
   }
   legend > span {
     min-height: 120px;
-  }
-  main.questions.solo legend > span {
-    min-height: 26vw;
   }
   body.factsheet {
     background-size: 1000px auto;
