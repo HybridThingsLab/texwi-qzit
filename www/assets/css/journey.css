@@ -534,9 +534,6 @@ main.theend > p+p {
   main.questions.solo {
     padding-top: 1vh;
   }
-  main.questions.solo legend > span {
-    min-height: 100px;
-  }
   main.quiz form {
     min-height: calc(85vh - 100px);
   }
@@ -546,11 +543,14 @@ main.theend > p+p {
   }
   legend {
     background-position: right 0 bottom;
-    background-size: auto 30vw;
+    background-size: auto 25vw;
     min-height: 30vw;
   }
   legend > span {
     min-height: 120px;
+  }
+  main.questions.solo legend > span {
+    min-height: 26vw;
   }
   body.factsheet {
     background-size: 1000px auto;
