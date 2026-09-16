@@ -316,6 +316,9 @@ body.questions.done .button {
 body.done.n legend {
   background-image: url("/assets/svg/stoffie_nope_01.svg");
 }
+body.done.y legend {
+  background-image: url("/assets/svg/stoffie_yeah_01.svg");
+}
 
 /* SPLASH
 -------------------------------------------------------- */
