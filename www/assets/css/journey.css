@@ -19,7 +19,8 @@ main.questions.solo {
   padding-top: 2vh;
 }
 main.quiz form,
-main.factsheet {
+main.factsheet,
+main.scoreboard {
   display: flex;
   flex-direction: column;
 }
@@ -504,6 +505,23 @@ main.factsheet p:first-of-type {
 }
 .standalone #gamification {
   margin-bottom: -50px !important;
+}
+
+/* SCOREBOARD
+-------------------------------------------------------- */
+main.scoreboard {
+  margin-bottom: 0;
+}
+ul.ranking {
+  color: #ffffff;
+  padding: 0;
+  margin-bottom: 8vh;
+}
+ul.ranking li {
+  background-color: var(--uibase);
+  padding: .2em;
+  padding-left: 1em;
+  margin-bottom: .1rem;
 }
 
 /* THE END

@@ -70,6 +70,11 @@ function renderNode(PDO $db, array $route, int $nid): void
 
         case 'standalone':
 
+            if ($id == "_scoreboard.html") {
+                showScoreboard($nid);
+                break;
+            }
+
             renderStandalone($id, $nid);
             break;
 

@@ -280,3 +280,82 @@ function showPage(string $page): void {
   return;
 }
 /* ========================================================================= */
+/* SHOW SCOREBOARD FOR ROUTE/SESSION
+============================================================================ */
+function showScoreboard(int $nid): void {
+
+    global $routeUrl;
+    global $JourneyHash;
+
+    // CLOSE THE OUTER HEAD AND OPEN THE OUTER BODY
+    echo '</head>' . "\n";
+    echo '<body class="journey scoreboard">' . "\n";
+
+    /* GAMIFICATION/STEP-COUNTER
+    ------------------------------------------------------------------- */
+    $maxSteps = $_SESSION[$JourneyHash]['maxSteps'];
+    $currentStep = $_SESSION[$JourneyHash]['currentStep'][$nid];
+
+    echo '<div id="gamification">';
+    echo '<div class="journey-steps">';
+     for ($step = 1; $step <= $maxSteps; $step++) {
+          $class = $step <= $currentStep
+                 ? 'journey-step completed'
+                 : 'journey-step';
+          echo '<div class="' . $class . '"></div>';
+     }
+    echo '</div>' . "\n";
+    echo '</div>' . "\n";
+
+    /* RANKING LIST
+    ------------------------------------------------------------------- */
+    echo '<main class="quiz scoreboard">';
+    echo '<ul class="ranking">';
+    echo '<li>Lula</li>';
+    echo '<li>Maud</li>';
+    echo '<li>Kuno</li>';
+    echo '<li>Dren</li>';
+    echo '<li>Arel</li>';
+    echo '<li>Irem</li>';
+    echo '<li>Kazi</li>';
+    echo '<li>Karl</li>';
+    echo '<li>Sven</li>';
+    echo '<li>Tess</li>';
+    echo '<li>Rami</li>';
+    echo '<li>Arba</li>';
+    echo '<li>Gina</li>';
+    echo '<li>Dido</li>';
+    echo '<li>Aviv</li>';
+    echo '<li>Joel</li>';
+    echo '<li>Jule</li>';
+    echo '<li>Avni</li>';
+    echo '<li>Loke</li>';
+    echo '<li>John</li>';
+    echo '<li>Rami</li>';
+    echo '<li>Arba</li>';
+    echo '<li>Gina</li>';
+    echo '<li>Dido</li>';
+    echo '<li>Aviv</li>';
+    echo '<li>Joel</li>';
+    echo '<li>Jule</li>';
+    echo '<li>Avni</li>';
+    echo '<li>Loke</li>';
+    echo '<li>John</li>';
+    echo '</ul>';
+
+    /* NEXT BUTTON
+    ------------------------------------------------------------------- */
+    $nextUrl = htmlspecialchars(
+        $routeUrl . '/' . ($nid + 2),
+        ENT_QUOTES,
+        'UTF-8'
+    );
+    echo '
+        <a class="button next text" href="' . $nextUrl . '">
+            Nächste Frage →
+        </a>
+    ';
+    echo '</main>';
+
+}
+/* ========================================================================= */
