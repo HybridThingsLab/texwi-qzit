@@ -513,7 +513,7 @@ function renderEnd(array $route): void
   echo '</head>' . "\n";
   echo '<body class="journey theend">' . "\n";
   echo '<main class="theend">' . "\n";
-  echo '<p>THIS IS THE END. THE ONLY END MY FRIEND.</p>' . "\n";
+  echo '<h1>Geschafft! Vielen Dank für dein Interesse :)</h1>' . "\n";
   echo '<p><a href="' . $routeUrl  . '/-/again">Nochmal probieren</a></p>' . "\n";
   echo '<p><a href="/another/quiz">Anderes Quiz</a></p>' . "\n";
   echo '</main>' . "\n";
