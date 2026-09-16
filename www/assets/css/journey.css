@@ -555,6 +555,12 @@ main.theend > p+p {
   legend > span {
     min-height: 120px;
   }
+  main.questions.solo legend > span {
+    min-height: 20vh;
+  }
+  main.questions.solo legend {
+    margin-bottom: 2vh;
+  }
   body.factsheet {
     background-size: 1000px auto;
     background-position: center 60px;
