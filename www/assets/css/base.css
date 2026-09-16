@@ -169,7 +169,7 @@ footer * { /* TMP */
    and ( max-height: 900px ) {
 
   :root {
-    font-size: 20px;
+    font-size: 18px;
   }
 }
 @media ( max-width: 800px ) {
