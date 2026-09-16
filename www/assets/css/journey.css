@@ -545,7 +545,7 @@ main.theend > p+p {
     min-height: 30vw;
   }
   legend > span {
-    min-height: 160px;
+    min-height: 120px;
   }
   body.factsheet {
     background-size: 1000px auto;
