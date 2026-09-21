@@ -512,16 +512,47 @@ main.factsheet p:first-of-type {
 main.scoreboard {
   margin-bottom: 0;
 }
-ul.ranking {
-  color: #ffffff;
-  padding: 0;
-  margin-bottom: 8vh;
+table.ranking {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-weight: 800;
+  margin-bottom: 10vh;
 }
-ul.ranking li {
+table.ranking tr.header td.title {
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  text-align: left;
+}
+table.ranking tr.header img {
+  width: 2.0rem;
+}
+table.ranking tr.you td {
   background-color: var(--uibase);
-  padding: .2em;
-  padding-left: 1em;
-  margin-bottom: .1rem;
+}
+tr td:first-child {
+  border-radius: 70px 0 0 70px;
+  padding-left: .5rem;
+}
+tr td:last-child {
+  border-radius: 0 70px 70px 0;
+  padding-right: 1rem;
+}
+table.ranking td {
+  width: 10%;
+  text-align: center;
+}
+table.ranking td.score {
+  width: 30%;
+}
+table.ranking td.name {
+  width: 40%;
+  text-align: left;
+}
+table.ranking td.avatar img {
+  width: 2.5rem;
+}
+table.ranking #score {
+  scroll-margin-top: 50vh;
 }
 
 /* THE END

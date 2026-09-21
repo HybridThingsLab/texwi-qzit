@@ -287,6 +287,17 @@ function showScoreboard(int $nid): void {
     global $routeUrl;
     global $JourneyHash;
 
+$names = [ // TMP
+    'Liam', 'Noah', 'Owen', 'Evan', 'Luke',
+    'Milo', 'Theo', 'Jack', 'Finn', 'Levi',
+    'Adam', 'Alex', 'Eric', 'Ryan', 'Zach',
+    'Cody', 'Drew', 'Cole', 'Nate', 'Kyle',
+    'Maya', 'Luna', 'Emma', 'Ella', 'Nora',
+    'Lily', 'Lucy', 'Zoe',  'Ruby', 'Iris',
+    'Rose', 'Sara', 'Anna', 'Mia',  'Ayla',
+    'Lena', 'Kira', 'Jade', 'Hope', 'Cleo'
+];
+
     // CLOSE THE OUTER HEAD AND OPEN THE OUTER BODY
     echo '</head>' . "\n";
     echo '<body class="journey scoreboard">' . "\n";
@@ -309,39 +320,30 @@ function showScoreboard(int $nid): void {
 
     /* RANKING LIST
     ------------------------------------------------------------------- */
-    echo '<main class="quiz scoreboard">';
-    echo '<ul class="ranking">';
-    echo '<li>Lula</li>';
-    echo '<li>Maud</li>';
-    echo '<li>Kuno</li>';
-    echo '<li>Dren</li>';
-    echo '<li>Arel</li>';
-    echo '<li>Irem</li>';
-    echo '<li>Kazi</li>';
-    echo '<li>Karl</li>';
-    echo '<li>Sven</li>';
-    echo '<li>Tess</li>';
-    echo '<li>Rami</li>';
-    echo '<li>Arba</li>';
-    echo '<li>Gina</li>';
-    echo '<li>Dido</li>';
-    echo '<li>Aviv</li>';
-    echo '<li>Joel</li>';
-    echo '<li>Jule</li>';
-    echo '<li>Avni</li>';
-    echo '<li>Loke</li>';
-    echo '<li>John</li>';
-    echo '<li>Rami</li>';
-    echo '<li>Arba</li>';
-    echo '<li>Gina</li>';
-    echo '<li>Dido</li>';
-    echo '<li>Aviv</li>';
-    echo '<li>Joel</li>';
-    echo '<li>Jule</li>';
-    echo '<li>Avni</li>';
-    echo '<li>Loke</li>';
-    echo '<li>John</li>';
-    echo '</ul>';
+    echo '<main class="quiz scoreboard">' . "\n";
+    echo '<table class="ranking">' . "\n";
+    echo '<tr class="header">';
+    echo '<td class="title" colspan="3">Scoreboard</td>';
+    echo '<td class="time"><img src="/assets/svg/icon_time-uibase.svg"></td>';
+    echo '<td class="hits"><img src="/assets/svg/icon_hits-uibase.svg"></td>';
+    echo '</tr>' . "\n";
+    for ($step = 1; $step <= 40; $step++) {
+
+       $name = $names[array_rand($names)];
+       echo '<tr';
+       if ( $step == 20 ) {
+         echo ' class="you" id="score" ';
+         $name = 'Du';
+       }
+       echo '>';
+       echo '<td class="n">' . str_pad($step,2,'0',STR_PAD_LEFT) . '</td>';
+       echo '<td class="avatar"><img src="/assets/svg/stoffie_happy_01.svg"></td>';
+       echo '<td class="name">' . $name . '</td>';
+       echo '<td class="score time">' . random_int(10, 200) . '&nbsp;s</td>';
+       echo '<td class="score hits">' . random_int(10, 80) . '&nbsp;%</td>';
+       echo '</tr>' . "\n";
+    }
+    echo '</table>' . "\n";
 
     /* NEXT BUTTON
     ------------------------------------------------------------------- */
@@ -355,7 +357,11 @@ function showScoreboard(int $nid): void {
             Nächste Frage →
         </a>
     ';
-    echo '</main>';
+    echo '</main>'. "\n";
+
+    /* SCROLL OWN SCORE INTO VIEW
+    ------------------------------------------------------------------- */
+    echo '<script>document.getElementById(\'score\')?.scrollIntoView();</script>' . "\n";
 
 }
 /* ========================================================================= */
