@@ -105,9 +105,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $text = trim($new['text'] ?? '');
         if ($text === '') continue;
         // INSERT ANSWER
-        $db->prepare("INSERT INTO answers (answer) VALUES (?)")
-           ->execute([$text]);
-        $newAid = $db->lastInsertId();
+        $query = $db->prepare("
+            SELECT AID
+            FROM answers
+            WHERE answer = ?
+            LIMIT 1
+        ");
+        $query->execute([$text]);
+        $existingAid = $query->fetchColumn();
+        if ($existingAid) {
+            $newAid = $existingAid;
+        } else {
+            $db->prepare("
+                INSERT INTO answers (answer)
+                VALUES (?)
+            ")->execute([$text]);
+            $newAid = $db->lastInsertId();
+        }
         // CONNECT TO QUESTION
         $db->prepare("
             INSERT INTO q_a_fit (questionID, answerID, fitness)
