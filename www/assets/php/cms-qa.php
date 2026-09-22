@@ -504,7 +504,7 @@ function addExistingAnswer() {
 
 <div class="answers button">
 <select name="existing_answer_id">
-    <option value="">-- Bestehende Antworten --</option>
+    <option value="" disabled selected>-- Bestehende Antworten --</option>
     <?php foreach ($allAnswers as $a): ?>
         <option value="<?= $a['AID'] ?>">
             <?= htmlspecialchars($a['answer']) ?>
@@ -533,7 +533,7 @@ function addExistingAnswer() {
 
 <div class="factsheet button">
 <select name="existing_factsheet_id" class="factsheet">
-    <option value="">-- Bestehendes Factsheet auswählen --</option>
+    <option value="" disabled selected>-- Bestehendes Factsheet auswählen --</option>
     <?php foreach ($allFactsheets as $f): ?>
         <option value="<?= $f['FID'] ?>">
             <?= htmlspecialchars(substr(strip_tags($f['factsheet']), 0, 40)) ?> ...
