@@ -27,6 +27,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' &&
 ============================================================================ */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    $questionText = trim($_POST['question'] ?? '');
+
+    /* DELETE EMPTY UNUSED QUESTION
+    ------------------------------------------------------------------- */
+    if ($questionText === '') {
+
+        $query = $db->prepare("
+            SELECT COUNT(*)
+            FROM nodes_route
+            WHERE isType = 'question'
+              AND isID = ?
+        ");
+        $query->execute([$qid]);
+
+        $isUsed = (int)$query->fetchColumn() > 0;
+
+        if (!$isUsed) {
+
+            $db->prepare("
+                DELETE FROM questions
+                WHERE QID = ?
+            ")->execute([$qid]);
+
+            header("Location: /cms/q/all");
+            exit;
+        }
+        // QUESTION IS ALREADY IN USE SO DO NOT ALLOW IT TO BECOME EMPTY
+        header("Location: /cms/q/" . $qid . "?error=question-is-used");
+        exit;
+    }
+
     /* UPDATE QUESTION
     ------------------------------------------------------------------- */
     $query = $db->prepare("
@@ -34,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         SET question = ?
         WHERE QID = ?
     ");
-    $query->execute([$_POST['question'], $qid]);
+    $query->execute([$questionText, $qid]);
 
     /* UPDATE ANSWERS
     ------------------------------------------------------------------- */
@@ -362,6 +393,11 @@ function addExistingAnswer() {
 <link rel="stylesheet" href="/assets/css/cms.css" />
 <link rel="stylesheet" type="text/css" href="/assets/vendor/pell.min.css">
 <script>document.documentElement.classList.add('js');</script>
+<?php if (($_GET['error'] ?? '') === 'question-is-used'): ?>
+<script>
+    alert('Diese Frage wird bereits verwendet und darf nicht leer sein.');
+</script>
+<?php endif; ?>
 </head>
 <body class="cms qa">
 
