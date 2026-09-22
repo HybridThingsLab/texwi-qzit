@@ -391,16 +391,14 @@ legend,
 /* JOURNEY STEPS
 -------------------------------------------------------- */
 html.js .journey-steps {
-  width: 70%;
+  padding-right: 10%;
 }
 .journey-steps {
   display: flex;
   width: 100%;
-  max-width: 650px;
+  max-width: calc(650px - 2rem);
   margin: auto;
   margin-top: 40px;
-  padding-left: 1rem;
-  padding-right: 10%;
   gap: 8px;
   align-items: center;
 }
@@ -520,11 +518,11 @@ body.scoreboard #gamification {
   height: 160px;
 }
 main.scoreboard {
-  padding-top: 5vh;
+  padding-top: 8vh;
   margin-bottom: 0;
 }
 table.ranking {
-  width: 100%;
+  width: calc(100% + 2rem);
   position: relative;
   border-collapse: separate;
   border-spacing: 0 8px;
@@ -677,13 +675,14 @@ main.theend > p+p {
   #gamification {
     margin-bottom: -50px !important;
   }
-  html.js .journey-steps {
-    width: 90%;
-    padding-left: 2vw;
-    padding-right: 20%;
-  }
   html.js .quiz-timer {
     top: 20px;
+  }
+  .journey-steps {
+    width: 90%;
+  }
+  html.js .journey-steps {
+    padding-right: 20%;
   }
   .journey-steps {
     margin-top: 40px;
@@ -691,11 +690,21 @@ main.theend > p+p {
   body.scoreboard #gamification {
     height: 140px;
   }
+  body.scoreboard .journey-steps {
+   padding-left: 0;
+  }
   table.ranking {
+    width: calc(100% + 1rem);
     margin-left: -.5rem;
   }
   table.ranking thead {
-    top: 60px;
+    top: 70px;
+  }
+  table.ranking tr.header td.title {
+    padding-left: .5rem;
+  }
+  table.ranking td:first-child {
+    padding-left: .5rem;
   }
 }
 /* ===================================================== */
