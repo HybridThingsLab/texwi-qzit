@@ -44,7 +44,7 @@ legend {
   width: 100%;
 
   margin: auto;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
   padding: 1.5em;
   padding-top: 0;
   padding-right: 30%;
@@ -265,6 +265,8 @@ button.button.nonext {
   min-width: 15em;
   background-image: none;
   text-decoration: none;
+  text-align: center;
+  padding-top: 40px;
 }
 .done a.button.nonext,
 .done button.button.nonext {
