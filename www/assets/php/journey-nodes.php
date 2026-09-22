@@ -151,7 +151,8 @@ function renderQuestion(array $data, int $nid): void
     $buttonclass = ' arrow';
 
     $maxSteps = $_SESSION[$JourneyHash]['maxSteps'];
-    if ($_SESSION[$JourneyHash]['factsheet'][$nid] == "Y") {
+    if (isset($_SESSION[$JourneyHash]['factsheet'][$nid]) &&
+        $_SESSION[$JourneyHash]['factsheet'][$nid] == "Y") {
         $currentStep = $_SESSION[$JourneyHash]['currentStep'][$nid] - 1;
     } else {
         $currentStep = $_SESSION[$JourneyHash]['currentStep'][$nid];
@@ -160,7 +161,7 @@ function renderQuestion(array $data, int $nid): void
 
     $question   = $data['question'];
     $answers    = $data['answers'];
-    $factsheet  = $data['factsheet']['factsheet'];
+    $factsheet  = $data['factsheet']['factsheet'] ?? null;
 
     /* CHECK IF STORED ANSWER IS RIGHT
     ------------------------------------------------------------------- */
