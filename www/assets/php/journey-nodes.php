@@ -47,7 +47,7 @@ function renderNode(PDO $db, array $route, int $nid): void
            $_SESSION[$JourneyHash]['currentStep'][$thisNID] = $maxSteps;
            $thisNID++;
         }
-        $_SESSION[$JourneyHash]['maxSteps'] = $maxSteps;
+        $_SESSION[$JourneyHash]['maxSteps'] = $maxSteps + 1;
     }
 
     /* HANDLE DIFFERENT NODE TYPES
