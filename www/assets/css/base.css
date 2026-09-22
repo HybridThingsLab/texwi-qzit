@@ -39,7 +39,9 @@ body {
   color: var(--text);
   overflow-y: scroll;
 
-  background-image: linear-gradient(to bottom, #fff 0, #dbebff calc(100% - 100vh));
+  background-image: linear-gradient(to bottom,
+                                    #fff 100px,
+                                    #dbebff calc(100% - 100vh));
 }
 body.landing {
   padding: 0 1rem;
@@ -125,6 +127,7 @@ footer {
   padding: 2rem;
   padding-top: 5vh;
   background-color: var(--uibase);
+  z-index: 50;
 }
 footer ul {
   width: 100%;

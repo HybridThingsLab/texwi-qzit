@@ -380,17 +380,26 @@ legend,
   height: 100px;
   margin-bottom: -110px !important;
   width: 100%;
-  max-width: 650px;
   margin: auto;
   display: flex;
   align-items: center;
+  left: 50%;
+  transform: translate(-50%,0);
+  z-index: 10;
+}
+body.scoreboard #gamification {
+  position: fixed;
+  background-color: #fff;
 }
 
 /* JOURNEY STEPS
 -------------------------------------------------------- */
 html.js .journey-steps {
   width: 70%;
-  margin-left: 1rem;
+  max-width: 650px;
+  margin: auto;
+  padding-left: 1rem;
+  padding-right: 10%;
 }
 .journey-steps {
   display: flex;
@@ -642,6 +651,11 @@ main.theend > p+p {
   }
   #gamification {
     margin-bottom: -50px !important;
+  }
+  html.js .journey-steps {
+    width: 90%;
+    padding-left: 2vw;
+    padding-right: 20%;
   }
 }
 /* ===================================================== */
