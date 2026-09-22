@@ -415,13 +415,13 @@ html.js .journey-steps {
   max-width: calc(650px - 2rem);
   margin: auto;
   margin-top: 40px;
-  gap: 8px;
+  gap: 0;
   align-items: center;
 }
 .journey-step {
   height: 10px;
   flex: 1;
-  border-radius: 6px;
+  border-radius: 0;
   background-color: #ddd;
 }
 .journey-step.completed {
