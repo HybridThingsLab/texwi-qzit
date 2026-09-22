@@ -524,7 +524,7 @@ main.scoreboard {
   margin-bottom: 0;
 }
 table.ranking {
-  width: calc(100% + 2rem);
+  width: 100%;
   position: relative;
   border-collapse: separate;
   border-spacing: 0 8px;
@@ -546,6 +546,7 @@ table.ranking tr.header td.title {
   font-size: 1.4rem;
   text-transform: uppercase;
   text-align: left;
+  padding-left: 1rem;
 }
 table.ranking tr.header img {
   width: 2rem;
@@ -553,15 +554,10 @@ table.ranking tr.header img {
 table.ranking td {
   text-align: center;
 }
-table.ranking td:first-child,
-table.ranking td:last-child {
-  width: 2.5%;
-  background-color: transparent !important;
-}
-table.ranking td:nth-child(2) {
+table.ranking td:first-child {
   padding-left: .5rem;
 }
-table.ranking td:nth-child(6) {
+table.ranking td:last-child {
   padding-right: .5rem;
 }
 table.ranking td.n {
@@ -583,10 +579,10 @@ table.ranking td.avatar img {
 table.ranking tr.you td {
   background-color: var(--uibase);
 }
-table.ranking tr.you td:nth-child(2) {
+table.ranking tr.you td:first-child {
   border-radius: 70px 0 0 70px;
 }
-table.ranking tr.you td:nth-child(6) {
+table.ranking tr.you td:last-child {
   border-radius: 0 70px 70px 0;
 }
 table.ranking #score {
@@ -695,15 +691,11 @@ main.theend > p+p {
   body.scoreboard #gamification {
     height: 140px;
   }
+  table.ranking {
+    margin-left: -.5rem;
+  }
   table.ranking thead {
     top: 60px;
-  }
-  table.ranking td:first-child,
-  table.ranking td:last-child {
-    width: 5%;
-  }
-  table.ranking td.name {
-    width: 30%;
   }
 }
 /* ===================================================== */
