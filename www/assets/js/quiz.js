@@ -110,3 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 /* ------------------------------------------------ */
+/* SUBMIT FORM WITHOUT SUBMIT BUTTON
+--------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+
+  document.querySelectorAll('#quiz-form input[name="answer"]').forEach(input => {
+      input.addEventListener('change', function () {
+          this.form.submit();
+      });
+  });
+
+});
+/* ------------------------------------------------ */
