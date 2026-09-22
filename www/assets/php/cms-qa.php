@@ -86,17 +86,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     /* EDIT EXISTING ANSWERS */
     foreach ($_POST['answers'] ?? [] as $aid => $data) {
 
-        $text = trim($data['text']);
+        $aid  = (int)$aid;
+        $text = trim($data['text'] ?? '');
+        $fitness = (int)($data['fitness'] ?? 0);
+        // REMOVE ANSWER FROM THIS QUESTION
         if ($text === '') {
-        // DELETE ANSWER AND CONNECTION
-            $db->prepare("DELETE FROM q_a_fit WHERE questionID = ? AND answerID = ?")
-               ->execute([$qid, $aid]);
-            continue;
+        $db->prepare("
+            DELETE FROM q_a_fit
+            WHERE questionID = ?
+              AND answerID = ?
+        ")->execute([$qid, $aid]);
+        continue;
         }
-        $db->prepare("UPDATE answers SET answer = ? WHERE AID = ?")
-           ->execute([$text, $aid]);
-        $db->prepare("UPDATE q_a_fit SET fitness = ? WHERE questionID = ? AND answerID = ?")
-           ->execute([(int)$data['fitness'], $qid, $aid]);
+        // DOES ANOTHER ANSWER WITH THIS TEXT ALREADY EXIST?
+        $query = $db->prepare("
+            SELECT AID
+            FROM answers
+            WHERE answer = ?
+              AND AID <> ?
+            LIMIT 1
+        ");
+        $query->execute([$text, $aid]);
+        $existingAid = $query->fetchColumn();
+
+        if ($existingAid) {
+            // REMOVE OLD CONNECTION
+            $db->prepare("
+                DELETE FROM q_a_fit
+                WHERE questionID = ?
+                  AND answerID = ?
+            ")->execute([$qid, $aid]);
+            // CONNECT QUESTION TO EXISTING ANSWER
+            $db->prepare("
+                INSERT INTO q_a_fit
+                    (questionID, answerID, fitness)
+                VALUES (?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                    fitness = VALUES(fitness)
+            ")->execute([
+                $qid,
+                $existingAid,
+                $fitness
+            ]);
+        } else {
+            // NO DUPLICATE: SIMPLY RENAME THE ANSWER
+            $db->prepare("
+                UPDATE answers
+                SET answer = ?
+                WHERE AID = ?
+            ")->execute([$text, $aid]);
+            // UPDATE FITNESS
+            $db->prepare("
+                UPDATE q_a_fit
+                SET fitness = ?
+                WHERE questionID = ?
+                  AND answerID = ?
+            ")->execute([
+                $fitness,
+                $qid,
+                $aid
+            ]);
+        }
     }
 
     /* NEW ANSWERS */
