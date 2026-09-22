@@ -12,8 +12,8 @@ main.quiz, .button {
 main.quiz,
 main.factsheet {
   display: flex;
-  min-height: 85vh;
-  margin-bottom: 15vh;
+  min-height: 80vh;
+  margin-bottom: 20vh;
 }
 main.questions.solo {
   padding-top: 2vh;
@@ -214,7 +214,7 @@ button.button {
  -webkit-appearance: none;
 
   margin: auto;
-  margin-bottom: 0;
+  margin-bottom: 5vh;
 
   width: 240px;
   height: 120px;
@@ -665,10 +665,10 @@ main.theend > p+p {
     min-height: 120px;
   }
   main.questions.solo legend > span {
-    min-height: 20vh;
+    min-height: 18vh;
   }
   main.questions.solo legend {
-    margin-bottom: 2vh;
+    margin-bottom: 4vh;
   }
   body.factsheet {
     background-size: 1000px auto;
