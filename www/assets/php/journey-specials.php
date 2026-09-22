@@ -322,11 +322,16 @@ $names = [ // TMP
     ------------------------------------------------------------------- */
     echo '<main class="quiz scoreboard">' . "\n";
     echo '<table class="ranking">' . "\n";
+    echo '<thead>';
     echo '<tr class="header">';
+    echo '<td></td>';
     echo '<td class="title" colspan="3">Scoreboard</td>';
-    echo '<td class="time"><img src="/assets/svg/icon_time-uibase.svg"></td>';
-    echo '<td class="hits"><img src="/assets/svg/icon_hits-uibase.svg"></td>';
+    echo '<td class="score time"><img src="/assets/svg/icon_time-uibase.svg"></td>';
+    echo '<td class="score hits"><img src="/assets/svg/icon_hits-uibase.svg"></td>';
+    echo '<td></td>';
     echo '</tr>' . "\n";
+    echo '</thead>';
+    echo '<tbody>';
     for ($step = 1; $step <= 40; $step++) {
 
        $name = $names[array_rand($names)];
@@ -336,13 +341,16 @@ $names = [ // TMP
          $name = 'Du';
        }
        echo '>';
+       echo '<td></td>';
        echo '<td class="n">' . str_pad($step,2,'0',STR_PAD_LEFT) . '</td>';
        echo '<td class="avatar"><img src="/assets/svg/stoffie_happy_01.svg"></td>';
        echo '<td class="name">' . $name . '</td>';
        echo '<td class="score time">' . random_int(10, 200) . '&nbsp;s</td>';
        echo '<td class="score hits">' . random_int(10, 80) . '&nbsp;%</td>';
+       echo '<td></td>';
        echo '</tr>' . "\n";
     }
+    echo '</tbody>';
     echo '</table>' . "\n";
 
     /* NEXT BUTTON
