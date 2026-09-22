@@ -605,7 +605,7 @@ endif;
 
 <form method="post" id="addNodeForm">
 <select name="node">
-<option value="">-- Node wählen --</option>
+<option value="" disabled selected>-- Node wählen --</option>
     <optgroup label="Fragen">
         <?php foreach ($allQuestions as $question): ?>
             <option value="question:<?= (int)$question['QID'] ?>">
