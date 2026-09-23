@@ -471,14 +471,8 @@ html.js .quiz-timer {
 
 /* FACTSHEET
 -------------------------------------------------------- */
-body.factsheet {
-  background-image: url("/assets/svg/bg_factsheet.svg");
-  background-repeat: no-repeat;
-  background-position: center top 20px;
-  background-size: 2250px auto;
-}
 main.factsheet {
-  padding-top: 350px;
+/*padding-top: 350px;*/
   padding-right: 0;
 
   hyphens: auto;
@@ -677,13 +671,6 @@ main.theend > p+p {
   }
   main.questions.solo fieldset {
     margin-bottom: 1rem;
-  }
-  body.factsheet {
-    background-size: 1000px auto;
-    background-position: center 60px;
-  }
-  body.factsheet > main {
-    padding-top: 170px;
   }
   main.factsheet {
     padding-right: .5rem;
