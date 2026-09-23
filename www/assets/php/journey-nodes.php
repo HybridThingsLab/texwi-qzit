@@ -298,7 +298,7 @@ function renderQuestion(array $data, int $nid): void
             value="<?= $question['QID'] ?>"
         >
         <fieldset>
-            <legend class="rnd-<?= date('s') ?>">
+            <legend class="rnd-<?= (int) date('s') ?>">
              <span><?= htmlspecialchars($question['question']) ?></span>
             </legend>
 <?php foreach ($answers as $answer): ?>
