@@ -378,11 +378,9 @@ body.done div.splash {
   100% { opacity: 0.00; }
 }
 body.done.y div.splash {
-/*background-image: url("/assets/svg/bg_diagonale-y.svg");*/
   background-color: rgb(50, 235, 100);
 }
 body.done.n div.splash {
-/*background-image: url("/assets/svg/bg_diagonale-n.svg");*/
   background-color: rgb(250, 115, 155);
 }
 
