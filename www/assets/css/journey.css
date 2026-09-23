@@ -33,7 +33,7 @@ main form {
 fieldset {
   border: none;
   padding: 0 10px;
-  margin: 0 0 2rem;
+  margin: 0 0 2vh;
 }
 
 /* QUESTION
@@ -46,7 +46,7 @@ legend {
   width: 100%;
 
   margin: auto;
-  margin-bottom: 2rem;
+  margin-bottom: 2vh;
   padding: 1.5em;
   padding-top: 0;
   padding-right: 30%;
@@ -668,13 +668,16 @@ main.theend > p+p {
     min-height: 30vw;
   }
   legend > span {
-    min-height: 200px;
-  }
-  main.questions.solo legend > span {
-    min-height: 25vh;
+    min-height: 18vh;
   }
   main.questions.solo legend {
-    margin-bottom: 4vh;
+    margin-bottom: 2vh;
+  }
+  main.questions.solo legend > span {
+    min-height: 18vh;
+  }
+  main.questions.solo fieldset {
+    margin-bottom: 1rem;
   }
   body.factsheet {
     background-size: 1000px auto;
