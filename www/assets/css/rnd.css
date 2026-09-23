@@ -1,60 +1,304 @@
-legend.rnd-0 { background-color: #897316; }
-legend.rnd-1 { background-color: #b02632; }
-legend.rnd-2 { background-color: #26ab0d; }
-legend.rnd-3 { background-color: #6d7fce; }
-legend.rnd-4 { background-color: #48a24b; }
-legend.rnd-5 { background-color: #1dcca2; }
-legend.rnd-6 { background-color: #9ae0ea; }
-legend.rnd-7 { background-color: #84bc3d; }
-legend.rnd-8 { background-color: #c30f74; }
-legend.rnd-9 { background-color: #7c5aba; }
-legend.rnd-10 { background-color: #31d30e; }
-legend.rnd-11 { background-color: #166d77; }
-legend.rnd-12 { background-color: #2737b4; }
-legend.rnd-13 { background-color: #aa6ed9; }
-legend.rnd-14 { background-color: #367764; }
-legend.rnd-15 { background-color: #8c9eb6; }
-legend.rnd-16 { background-color: #5b6b41; }
-legend.rnd-17 { background-color: #4d095e; }
-legend.rnd-18 { background-color: #cf4278; }
-legend.rnd-19 { background-color: #3bb50f; }
-legend.rnd-20 { background-color: #dbbf82; }
-legend.rnd-21 { background-color: #fe9d26; }
-legend.rnd-22 { background-color: #2fc57d; }
-legend.rnd-23 { background-color: #2a53da; }
-legend.rnd-24 { background-color: #7c6749; }
-legend.rnd-25 { background-color: #2a52a5; }
-legend.rnd-26 { background-color: #b07711; }
-legend.rnd-27 { background-color: #66a7c1; }
-legend.rnd-28 { background-color: #51a6d9; }
-legend.rnd-29 { background-color: #22cab6; }
-legend.rnd-30 { background-color: #d5b4c7; }
-legend.rnd-31 { background-color: #4f89a0; }
-legend.rnd-32 { background-color: #bb743f; }
-legend.rnd-33 { background-color: #4fbafd; }
-legend.rnd-34 { background-color: #fd1bc1; }
-legend.rnd-35 { background-color: #649ee9; }
-legend.rnd-36 { background-color: #fa84f6; }
-legend.rnd-37 { background-color: #87aa60; }
-legend.rnd-38 { background-color: #bda81b; }
-legend.rnd-39 { background-color: #59885e; }
-legend.rnd-40 { background-color: #90e2a5; }
-legend.rnd-41 { background-color: #21fa2e; }
-legend.rnd-42 { background-color: #50a2fa; }
-legend.rnd-43 { background-color: #f0287f; }
-legend.rnd-44 { background-color: #e76066; }
-legend.rnd-45 { background-color: #93e50d; }
-legend.rnd-46 { background-color: #d3a57c; }
-legend.rnd-47 { background-color: #4a5c26; }
-legend.rnd-48 { background-color: #08c61f; }
-legend.rnd-49 { background-color: #a75f5a; }
-legend.rnd-50 { background-color: #6eb5ce; }
-legend.rnd-51 { background-color: #1aa559; }
-legend.rnd-52 { background-color: #7efd8e; }
-legend.rnd-53 { background-color: #c92841; }
-legend.rnd-54 { background-color: #2d9995; }
-legend.rnd-55 { background-color: #8d7e35; }
-legend.rnd-56 { background-color: #a074c5; }
-legend.rnd-57 { background-color: #ec8b36; }
-legend.rnd-58 { background-color: #f0810a; }
-legend.rnd-59 { background-color: #6ae248; }
+.questions legend.rnd-0 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-1 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-2 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-3 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-4 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-5 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-6 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-7 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-8 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-9 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-10 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-11 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-12 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-13 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-14 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-15 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-16 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-17 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-18 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-19 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-20 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-21 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-22 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-23 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-24 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-25 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-26 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-27 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-28 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-29 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-30 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-31 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-32 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-33 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-34 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-35 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-36 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-37 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-38 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-39 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-40 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-41 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-42 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-43 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-44 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-45 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-46 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-47 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-48 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-49 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-50 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-51 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-52 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-53 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-54 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-55 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-56 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-57 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+.questions legend.rnd-58 { background-image: url("/assets/svg/stoffie_ask_01.svg"); }
+.questions legend.rnd-59 { background-image: url("/assets/svg/stoffie_ask_02.svg"); }
+
+.done.y legend.rnd-0 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-1 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-2 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-3 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-4 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-5 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+.done.y legend.rnd-6 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-7 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-8 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-9 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-10 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-11 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+.done.y legend.rnd-12 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-13 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-14 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-15 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-16 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-17 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+.done.y legend.rnd-18 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-19 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-20 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-21 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-22 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-23 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+.done.y legend.rnd-24 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-25 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-26 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-27 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-28 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-29 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+.done.y legend.rnd-30 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-31 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-32 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-33 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-34 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-35 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+.done.y legend.rnd-36 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-37 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-38 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-39 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-40 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-41 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+.done.y legend.rnd-42 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-43 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-44 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-45 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-46 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-47 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+.done.y legend.rnd-48 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-49 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-50 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-51 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-52 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-53 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+.done.y legend.rnd-54 { --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg"); }
+.done.y legend.rnd-55 { --stoffie-start: url("/assets/svg/stoffie_yeah_02.svg"); }
+.done.y legend.rnd-56 { --stoffie-start: url("/assets/svg/stoffie_yeah_03.svg"); }
+.done.y legend.rnd-57 { --stoffie-start: url("/assets/svg/stoffie_yeah_04.svg"); }
+.done.y legend.rnd-58 { --stoffie-start: url("/assets/svg/stoffie_yeah_05.svg"); }
+.done.y legend.rnd-59 { --stoffie-start: url("/assets/svg/stoffie_yeah_06.svg"); }
+
+.done.y legend.rnd-0 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-1 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-2 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-3 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-4 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-5 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-6 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-7 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-8 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-9 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-10 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-11 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-12 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-13 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-14 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-15 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-16 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-17 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-18 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-19 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-20 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-21 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-22 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-23 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-24 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-25 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-26 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-27 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-28 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-29 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-30 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-31 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-32 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-33 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-34 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-35 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-36 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-37 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-38 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-39 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-40 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-41 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-42 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-43 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-44 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-45 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-46 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-47 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-48 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-49 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-50 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-51 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-52 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-53 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-54 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-55 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-56 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-57 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+.done.y legend.rnd-58 { --stoffie-end: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.y legend.rnd-59 { --stoffie-end: url("/assets/svg/stoffie_happy_02.svg"); }
+
+.done.n legend.rnd-0 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-1 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-2 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-3 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-4 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-5 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-6 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-7 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-8 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-9 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-10 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-11 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-12 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-13 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-14 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-15 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-16 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-17 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-18 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-19 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-20 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-21 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-22 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-23 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-24 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-25 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-26 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-27 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-28 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-29 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-30 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-31 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-32 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-33 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-34 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-35 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-36 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-37 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-38 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-39 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-40 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-41 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-42 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-43 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-44 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-45 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-46 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-47 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-48 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-49 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-50 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-51 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-52 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-53 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-54 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+.done.n legend.rnd-55 { --stoffie-start: url("/assets/svg/stoffie_nope_01.svg"); }
+.done.n legend.rnd-56 { --stoffie-start: url("/assets/svg/stoffie_nope_02.svg"); }
+.done.n legend.rnd-57 { --stoffie-start: url("/assets/svg/stoffie_nope_03.svg"); }
+.done.n legend.rnd-58 { --stoffie-start: url("/assets/svg/stoffie_nope_04.svg"); }
+.done.n legend.rnd-59 { --stoffie-start: url("/assets/svg/stoffie_nope_05.svg"); }
+
+.done.n legend.rnd-0 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-1 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-2 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-3 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-4 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-5 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-6 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-7 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-8 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-9 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-10 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-11 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-12 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-13 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-14 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-15 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-16 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-17 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-18 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-19 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-20 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-21 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-22 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-23 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-24 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-25 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-26 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-27 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-28 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-29 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-30 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-31 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-32 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-33 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-34 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-35 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-36 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-37 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-38 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-39 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-40 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-41 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-42 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-43 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-44 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-45 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-46 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-47 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-48 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-49 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-50 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-51 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-52 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-53 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-54 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-55 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-56 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-57 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
+.done.n legend.rnd-58 { --stoffie-end: url("/assets/svg/stoffie_ask_01.svg"); }
+.done.n legend.rnd-59 { --stoffie-end: url("/assets/svg/stoffie_ask_02.svg"); }
