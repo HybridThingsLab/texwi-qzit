@@ -20,6 +20,11 @@
   --white: #ffffff;
   --uibase: #3898ec;
   --uihover: #1d5277;
+  --background-gradient: linear-gradient(
+    to bottom,
+    #fff 100px,
+    #dbebff calc(100% - 100vh)
+  );
 
   font-family: "opensans", sans-serif;
   font-size: 24px;
@@ -34,16 +39,9 @@ html { scrollbar-color: #e0e0e0 #ffffff; } /* Firefox */
 body {
   margin: 0;
   padding: 0;
-
-  background: var(--background);
-  color: var(--text);
   overflow-y: scroll;
-
-  background-image: linear-gradient(
-    to bottom,
-    #fff 100px,
-    #dbebff calc(100% - 100vh)
-  );
+  color: var(--text);
+  background: var(--background-gradient);
   background-repeat: no-repeat;
 }
 body.landing,
