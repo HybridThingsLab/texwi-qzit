@@ -333,20 +333,24 @@ html.js body.questions.done .button {
 
 /* FEEDBACK
 -------------------------------------------------------- */
-body.done.n legend {
-  animation: stoffie-n 1s;
+body.done legend {
+  animation: stoffie 1s;
 }
-@keyframes stoffie-n {
-  0%, 99% { background-image: url("/assets/svg/stoffie_nope_01.svg"); }
-  100% { background-image: url("/assets/svg/stoffie_happy_01.svg"); }
+.done.n legend {
+  --stoffie-start: url("/assets/svg/stoffie_nope_01.svg");
+  --stoffie-end: url("/assets/svg/stoffie_nope_01.svg");
+  background-image: var(--stoffie-end);
 }
-body.done.y legend {
-  animation: stoffie-y 1s;
+.done.y legend {
+  --stoffie-start: url("/assets/svg/stoffie_yeah_01.svg");
+  --stoffie-end: url("/assets/svg/stoffie_check_01.svg");
+  background-image: var(--stoffie-end);
 }
-@keyframes stoffie-y {
-  0%, 99% { background-image: url("/assets/svg/stoffie_yeah_01.svg"); }
-  100% { background-image: url("/assets/svg/stoffie_happy_01.svg"); }
+@keyframes stoffie {
+  0%, 99% { background-image: var(--stoffie-start); }
+  100% { background-image: var(--stoffie-end); }
 }
+
 
 /* SPLASH
 -------------------------------------------------------- */
@@ -664,10 +668,10 @@ main.theend > p+p {
     min-height: 30vw;
   }
   legend > span {
-    min-height: 120px;
+    min-height: 200px;
   }
   main.questions.solo legend > span {
-    min-height: 18vh;
+    min-height: 25vh;
   }
   main.questions.solo legend {
     margin-bottom: 4vh;
