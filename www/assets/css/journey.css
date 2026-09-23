@@ -472,7 +472,8 @@ html.js .quiz-timer {
 /* FACTSHEET
 -------------------------------------------------------- */
 body.factsheet {
-  background: url("/assets/svg/factsheet_01.svg"),
+  --factsheet-bgimg: url("/assets/svg/factsheet_03.svg");
+  background: var(--factsheet-bgimg),
               var(--background-gradient);
   background-repeat: no-repeat;
   background-position: center top;

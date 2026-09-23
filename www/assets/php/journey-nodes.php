@@ -187,8 +187,9 @@ function renderQuestion(array $data, int $nid): void
       $buttonclass = ' text';
 
       echo '<body class="journey factsheet';
-           if ( $storedAnswerRight ) { echo ' y'; }
-           else { echo ' n'; }
+           if ( $storedAnswerRight ) { echo ' y '; }
+           else { echo ' n '; }
+      echo 'rnd-' . (int) date('s');
       echo '">';
       echo '<div id="gamification">';
       echo '<div class="journey-steps">';
