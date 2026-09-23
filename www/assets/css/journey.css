@@ -555,12 +555,11 @@ table.ranking {
 table.ranking thead {
   position: sticky;
   top: 80px;
-  height: 3vh;
   z-index: 9;
   background-color: #ffffff;
 }
 table.ranking thead td {
-  padding-bottom: 2vh;
+  padding-bottom: 1vh;
 }
 table.ranking tr.header td.title {
   font-size: 1.4rem;
