@@ -161,7 +161,7 @@ function soloQuestion(int $qid): void {
             value="<?= $question['QID'] ?>"
         >
         <fieldset>
-            <legend>
+            <legend class="rnd-<?= (int) date('s') ?>">
              <span><?= htmlspecialchars($question['question']) ?></span>
             </legend>
 <?php foreach ($answers as $answer): ?>
