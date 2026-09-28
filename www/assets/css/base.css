@@ -77,7 +77,7 @@ main {
 h1, h2, h3 , h4,
 .h1, .h2, .h3 , .h4 {
   color: var(--text);
-  margin-top: 3rem;
+  margin-top: 1rem;
   padding: .2rem;
   padding-left: 0;
   font-weight: 800;
@@ -103,13 +103,28 @@ a {
   color: var(--uibase);
   text-decoration: none;
 }
+img { width: 100%; }
 main ul {
-
   padding-bottom: .8rem;
 }
 /* ===================================================== */
 /* PAGES
 ======================================================== */
+main.page {
+  padding-top: 2vh;
+}
+div.colorbox {
+  background-color: var(--primary-light);
+  margin-top: 1rem;
+  margin-right: 2rem;
+  padding: 1rem;
+  padding-right: .5rem;
+  border-radius: 1rem;
+}
+div.colorbox > * {
+  margin-top: .1rem;
+}
+
 /* /show/dashboard */
 main.dashboard input,
 main.dashboard button {
