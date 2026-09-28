@@ -25,7 +25,7 @@ RewriteRule ^show/dashboard/?$ index.php?special=dashboard [L,QSA]
 RewriteRule ^show/([^/]+)/?$ index.php?special=page&page=$1 [L,QSA]
 
 # DOMAIN ROOT -> /index.php?route=index
-RewriteRule ^$ index.php?route=index [L,QSA]
+RewriteRule ^$ index.php?special=page&page=index [L,QSA]
 
 # /cms/glossar -> /cms.php?glossar
 RewriteRule ^cms/glossar/?$ cms.php?glossar [L,QSA]
