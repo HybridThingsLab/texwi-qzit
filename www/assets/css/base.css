@@ -124,7 +124,18 @@ div.colorbox {
 div.colorbox > * {
   margin-top: .1rem;
 }
-
+div.logos {
+  width: 80%;
+  padding-right: 1rem;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+div.logos img {
+  max-width: 35%;
+  height: auto;
+}
 /* /show/dashboard */
 main.dashboard input,
 main.dashboard button {
