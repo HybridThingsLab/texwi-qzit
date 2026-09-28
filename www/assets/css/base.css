@@ -22,8 +22,8 @@
   --uihover: #1d5277;
   --background-gradient: linear-gradient(
     to bottom,
-    #fff 100px,
-    #dbebff calc(100% - 100vh)
+    var(--white) 0,
+    var(--primary-light) calc(100% - 100vh)
   );
 
   font-family: "opensans", sans-serif;
