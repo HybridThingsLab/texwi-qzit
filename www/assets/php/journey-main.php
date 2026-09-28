@@ -270,6 +270,8 @@ else if (isset($_GET['qid']) &&
 else if (isset($_GET['page']) &&
          isset($_GET['special']) && $_GET['special'] === 'page') {
 
+    echo '</head>' . "\n";
+    echo '<body class="page">' . "\n";
     $page = preg_replace('/[^A-Za-z0-9-]/', '', $_GET['page'] ?? '');
     showPage($page);
 }
