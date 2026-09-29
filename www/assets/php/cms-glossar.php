@@ -21,14 +21,9 @@ $yourlsSignature = trim($yourlsSignature);
 $queryAllFactsheets = $db->prepare("
     SELECT f.FID, f.factsheet
     FROM factsheets f
-    WHERE f.FID NOT IN (
-        SELECT factsheetID
-        FROM question_factsheet
-        WHERE questionID = ?
-    )
     ORDER BY f.FID
 ");
-$queryAllFactsheets->execute([$qid]);
+$queryAllFactsheets->execute();
 $allFactsheets = $queryAllFactsheets->fetchAll();
 
 /* ========================================================================= */
