@@ -19,7 +19,7 @@ function showDashboard(): void {
       $UserKeyInput = 'placeholder="KEYCODE"';
   }
 
-  echo '<form method="post">';
+  echo '<form method="post" class="userpin">';
   echo '    <input type="text" name="UserName" ';
   echo      $UserNameInput . ' required>';
   echo '    <input type="text" name="UserKey" ';
@@ -27,10 +27,12 @@ function showDashboard(): void {
   echo '    <button type="submit">Continue</button>';
   echo '</form>';
 
-  echo '<h2>Wie schaut es aus im Moment?</h2>';
+  echo '<p class="colorbox stats done">';
+  echo '<span class="num">60</span>';
+  echo '<span class="description">Fragen beantwortet</span>';
+  echo '</p>';
 
   echo '<ul class="stats">';
-  echo '<li>63 Fragen beantwortet.</li>';
   echo '<li>Davon 40 richtig (d.h. 23 falsch)</li>';
   echo '<li>Das ist eine Trefferquote von ca. 63,5&nbsp;%.</li>';
   echo '<li>Du hast dir im Durchschnitt 5.6&nbsp;Sekunden Zeit pro Frage genommen.</li>';

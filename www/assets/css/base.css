@@ -151,6 +151,35 @@ main.dashboard ul.stats {
 main.dashboard ul.stats li {
   margin-bottom: .8em;
 }
+form.userpin {
+  display: none;
+}
+p.colorbox.stats {
+  background-color: var(--primary);
+  padding: 1rem;
+  padding-left: 140px;
+  padding-right: 3rem;
+  border-radius: 200px;
+  background-repeat: no-repeat;
+  background-position-x: 0;
+  background-position-y: 50%;
+  background-size: auto 150px;
+}
+p.colorbox.stats.done {
+  background-image: url("/assets/svg/icon_hits-uibase.svg");
+}
+p.colorbox.stats span {
+  display: block;
+  width: 100%;
+  color: #ffffff;
+  font-weight: 600;
+  margin-top: -.5em;
+}
+p.colorbox.stats span.num {
+  font-weight: 800;
+  font-size: 4rem;
+  margin-top: 0;
+}
 
 /* ===================================================== */
 /* FOOTER
