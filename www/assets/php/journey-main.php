@@ -156,9 +156,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $correct = $isCorrect;
             }
         }
-        $hasFactsheet = !empty(
-            trim((string)$answers['factsheet']['factsheet'])
-        );
+        $factsheet = $answers['factsheet'] ?? null;
+        $hasFactsheet = is_array($factsheet)
+                      && !empty(trim((string)($factsheet['factsheet'] ?? '')));
 
         header('Content-Type: application/json; charset=utf-8');
 
