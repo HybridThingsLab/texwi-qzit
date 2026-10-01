@@ -14,6 +14,7 @@ RewriteRule ^(?:assets|standalone|landing|\.cache)(?:/|$) - [L]
 
 # DO NOT REWRITE PHP ENTRY POINTS
 RewriteRule ^cms\.php$ - [L]
+RewriteRule ^stats\.php$ - [L]
 RewriteRule ^index\.php$ - [L]
 
 # SPECIALS
@@ -26,6 +27,9 @@ RewriteRule ^show/([^/]+)/?$ index.php?special=page&page=$1 [L,QSA]
 
 # DOMAIN ROOT -> /index.php?route=index
 RewriteRule ^$ index.php?special=page&page=index [L,QSA]
+
+# /stats -> /stats.php
+RewriteRule ^stats/?$ stats.php [L,QSA]
 
 # /cms/glossar -> /cms.php?glossar
 RewriteRule ^cms/glossar/?$ cms.php?glossar [L,QSA]
