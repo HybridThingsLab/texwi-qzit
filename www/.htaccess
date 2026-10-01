@@ -31,6 +31,12 @@ RewriteRule ^$ index.php?special=page&page=index [L,QSA]
 # /stats -> /stats.php
 RewriteRule ^stats/?$ stats.php [L,QSA]
 
+# /stats/u/[md5userhash] -> /stats.php?uhash=*
+RewriteRule ^stats/u/([a-f0-9]{32})/?$ stats.php?uhash=$1 [L,QSA]
+
+# /stats/j/[md5userhash] -> /stats.php?jhash=*
+RewriteRule ^stats/j/([a-f0-9]{32})/?$ stats.php?jhash=$1 [L,QSA]
+
 # /cms/glossar -> /cms.php?glossar
 RewriteRule ^cms/glossar/?$ cms.php?glossar [L,QSA]
 
