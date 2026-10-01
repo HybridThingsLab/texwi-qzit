@@ -15,6 +15,31 @@ require __DIR__ . '/assets/php/stat-utils.php';
 /* DECIDE + DO WHAT TO DO
 ============================================================================ */
 
+/* PRINT A LIST OF ALL USERS
+---------------------------------------------------------------------------- */
+if (isset($_GET['users'])) {
+
+    echo '<h1>PRINT A LIST OF ALL USERS</h1>';
+    $users = listAllUsers();
+    echo '<ul>';
+    foreach ($users as $user) {
+       echo '<li>';
+       echo '<span>UserHash: '
+                   . '<a href="/stats/u/'
+                   . $user['UserHash']
+                   . '">'
+                   . $user['UserHash']
+                   . '</a>' .
+            '</span> | ';
+       echo '<span>CreatedAt: '  . $user['CreatedAt'] . '</span> | ';
+       echo '<span>Referrer: '   . $user['Referrer'] . '</span>';
+       echo '</li>';
+    }
+    echo '</ul>';
+
+    exit;
+}
+
 /* PRINT A LIST OF JOURNEYS PER USER HASH
 ---------------------------------------------------------------------------- */
 if (isset($_GET['uhash']) &&

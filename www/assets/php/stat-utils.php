@@ -3,6 +3,25 @@
 /* ========================================================================= */
 /* STATISTIC UTILITIES
 ============================================================================ */
+
+/* RETURN A LIST OF ALL USERS
+---------------------------------------------------------------------------- */
+function listAllUsers(): array {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT
+            UID,
+            UserHash,
+            Referrer,
+            CreatedAt
+        FROM users
+        ORDER BY CreatedAt ASC
+    ");
+    $query->execute();
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
 /* RETURN A LIST OF JOURNEYS FOR A USER HASH
 ---------------------------------------------------------------------------- */
 function journeysPerUser(string $uHash): array {
