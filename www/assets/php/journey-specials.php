@@ -27,6 +27,35 @@ function showDashboard(): void {
   echo '    <button type="submit">Continue</button>';
   echo '</form>';
 
+
+  $userHash = setUser();
+
+  $response = getQuickestResponseForUser($userHash);
+  if ($response) {
+      echo 'Journey: ' . $response['JourneyHash'] . '<br>';
+      echo 'Question: ' . $response['QuestionID'] . '<br>';
+      echo 'Answer: ' . $response['AnswerID'] . '<br>';
+      echo 'Response time: ' . $response['responseTime'] . ' seconds<br>';
+      echo 'Fitness: ' . $response['fitness'] . '<br>';
+  }
+
+  echo '<br><br>';
+
+  $stats = getUserStats($userHash);
+  echo 'Questions answered: ' . $stats['questionsAnswered'] . '<br>';
+  echo 'Unique questions: ' . $stats['uniqueQuestions'] . '<br>';
+  echo 'Unique correct: ' . $stats['uniqueCorrect'] . '<br>';
+  echo 'Unique false: ' . $stats['uniqueFalse'] . '<br>';
+  echo 'Quickest: ' . $stats['quickestResponse'] . ' seconds<br>';
+  echo 'Average: ' . $stats['averageResponse'] . ' seconds<br>';
+
+  print_r($stats['uniqueCorrectQuestions']);
+  echo '<br>' . "\n";
+  print_r($stats['uniqueFalseQuestions']);
+
+  echo '<br><br>';
+
+
   echo '<p class="colorbox stats done">';
   echo '<span class="num">60</span>';
   echo '<span class="description">Fragen beantwortet</span>';
