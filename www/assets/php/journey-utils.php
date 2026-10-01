@@ -5,6 +5,22 @@
 ============================================================================ */
 /*
 ---------------------------------------------------------------------------- */
+function getQuestion(int $qid): ?string {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT question
+        FROM questions
+        WHERE QID = ?
+        LIMIT 1
+    ");
+    $query->execute([$qid]);
+    $question = $query->fetchColumn();
+    return $question !== false ? $question : null;
+}
+/*
+---------------------------------------------------------------------------- */
 function setUser(): string {
 
     global $db;
