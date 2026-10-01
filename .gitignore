@@ -1,2 +1,11 @@
+# TMP/ATTRIBUTE FILES
+# -------------------
+__MACOSX
+.DS_Store
+._*
+.*.swp
+
+# CONFIGURATION FILES
+# -------------------
 /inc/database.php
 /inc/yourls-api-key.php
