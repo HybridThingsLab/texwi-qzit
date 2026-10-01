@@ -30,12 +30,10 @@ function showDashboard(): void {
 
   $userHash = setUser();
   $responses = getUserResponses($userHash);
+
   $questionsAnswered = count($responses);
 
   $questionIDs = [];
-  $correctQuestions = [];
-  $falseQuestions = [];
-
   $quickestResponse = null;
   $slowestResponse = null;
   $totalResponseTime = 0;
@@ -48,113 +46,132 @@ function showDashboard(): void {
          : null;
      $responseTime = (float)$response['responseTime'];
 
-     // UNIQ QUESTIONS
-     $questionIDs[$questionID] = true;
-
-     // CORRECT/FALSE QUESTIONS
-     if ($fitness === 100.0) {
-          $correctQuestions[$questionID] = [
-             'QuestionID' => $questionID,
-             'fitness' => $fitness
-         ];
-     }
-     if ($fitness === 0.0) {
-         $falseQuestions[$questionID] = [
-             'QuestionID' => $questionID,
-             'fitness' => $fitness
-         ];
-     }
+     // LATEST QUESTIONS
+     $latestQuestions[$questionID] = [
+         'QuestionID' => $questionID,
+         'AnswerID' => (int)$response['AnswerID'],
+         'fitness' => $response['fitness'] !== null
+             ? (float)$response['fitness']
+             : null,
+         'responseTime' => (float)$response['responseTime'],
+         'RID' => (int)$response['RID']
+     ];
 
      // RESPONSE TIMES
      $totalResponseTime += $responseTime;
      if ($quickestResponse === null || $responseTime < $quickestResponse) {
          $quickestResponse = $responseTime;
+         $quickestResponseID = $questionID;
+         $quickestResponseFitness = $fitness;
      }
      if ($slowestResponse === null || $responseTime > $slowestResponse) {
          $slowestResponse = $responseTime;
+         $slowestResponseID = $questionID;
+         $slowestResponseFitness = $fitness;
      }
   }
 
+  $falseQuestions = [];
+  $correctQuestions = [];
+  foreach ($latestQuestions as $question) {
+     if ($question['fitness'] === 100.0) {
+         $correctQuestions[] = $question;
+     }
+     if ($question['fitness'] === 0.0) {
+         $falseQuestions[] = $question;
+     }
+  }
+
+  $uniqueQuestions = count($latestQuestions);
+  $uniqueCorrect = count($correctQuestions);
+  $correctPercentage = $uniqueQuestions > 0
+      ? round(($uniqueCorrect / $uniqueQuestions) * 100, 1)
+      : 0;
+
   $stats = [
       'questionsAnswered' => $questionsAnswered,
-      'uniqueQuestions' => count($questionIDs),
-      'uniqueCorrect' => count($correctQuestions),
-      'uniqueFalse' => count($falseQuestions),
       'quickestResponse' => $quickestResponse,
+      'quickestResponseID' => $quickestResponseID,
+      'quickestResponseFitness' => $quickestResponseFitness,
       'slowestResponse' => $slowestResponse,
+      'slowestResponseID' => $slowestResponseID,
       'averageResponse' => $questionsAnswered > 0
           ? round($totalResponseTime / $questionsAnswered, 2)
           : null,
-      'uniqueCorrectQuestions' => array_values($correctQuestions),
-      'uniqueFalseQuestions' => array_values($falseQuestions)
+      'uniqueQuestions' => $uniqueQuestions,
+      'uniqueCorrect' => $uniqueCorrect,
+      'uniqueFalse' => count($falseQuestions),
+      'uniqueCorrectQuestions' => $correctQuestions,
+      'uniqueFalseQuestions' => $falseQuestions,
+      'correctPercentage' => $correctPercentage
   ];
 
-  echo 'Questions answered: ' . $stats['questionsAnswered'] . '<br>';
-  echo 'Unique questions: ' . $stats['uniqueQuestions'] . '<br>';
-  echo 'Unique correct: ' . $stats['uniqueCorrect'] . '<br>';
-  echo 'Unique false: ' . $stats['uniqueFalse'] . '<br>';
-
-  echo 'Quickest response: ' . $stats['quickestResponse'] . ' seconds<br>';
-  echo 'Slowest response: ' . $stats['slowestResponse'] . ' seconds<br>';
-  echo 'Average response: ' . $stats['averageResponse'] . ' seconds<br>';
-
-  echo '<h3>Correct questions</h3>';
-  foreach ($stats['uniqueCorrectQuestions'] as $question) {
-      echo 'Question ID: ' . $question['QuestionID'];
-      echo ' — Fitness: ' . $question['fitness'];
-      echo '<br>';
-  }
-
-  echo '<h3>False questions</h3>';
-  foreach ($stats['uniqueFalseQuestions'] as $question) {
-      echo 'Question ID: ' . $question['QuestionID'];
-      echo ' — Fitness: ' . $question['fitness'];
-      echo '<br>';
-  }
-
+  echo '<p class="colorbox stats done">';
+  echo '<span class="num">' . $stats['uniqueQuestions']  . '</span>';
+  echo '<span class="description">verschiedene Fragen beantwortet</span>';
+  echo '</p>';
 
   echo '<p class="colorbox stats done">';
-  echo '<span class="num">60</span>';
-  echo '<span class="description">Fragen beantwortet</span>';
+  echo '<span class="num">' . $stats['correctPercentage']  . '&nbsp;% </span>';
+  echo '<span class="description">davon waren richtig (';
+  echo $stats['uniqueCorrect'];
+  echo ' Fragen)</span>';
+  echo '</p>';
+
+  echo '<p class="colorbox stats done">';
+  echo '<span class="num">' . $stats['averageResponse']  . '</span>';
+  echo '<span>Sekunden durchschnittlich pro Frage</span>';
   echo '</p>';
 
   echo '<ul class="stats">';
-  echo '<li>Davon 40 richtig (d.h. 23 falsch)</li>';
-  echo '<li>Das ist eine Trefferquote von ca. 63,5&nbsp;%.</li>';
-  echo '<li>Du hast dir im Durchschnitt 5.6&nbsp;Sekunden Zeit pro Frage genommen.</li>';
-  echo '<li>Deine schnellste Antwort kam nach 3.6&nbsp;Sekunden (&quot;<a href="/q/1">Woher kommt Baumwolle?</a>&quot;). Die Antwort war leider falsch.</li>';
-  echo '<li>Am längsten gebraucht hast du für die Antwort auf die Frage &quot;<a href="/q/8">Warum kann ein Wollpullover trotz höherem Kaufpreis nachhaltiger sein?</a>&quot; und zwar 32.7&nbsp;Sekunden. Die Antwort war richtig.</li>';
+   echo '<li>Deine schnellste Antwort kam nach ';
+   echo $stats['quickestResponse'];
+   echo '&nbsp;Sekunden (<a href="/q/';
+   echo $stats['quickestResponseID'];
+   echo '">&quot;';
+   echo getQuestion($stats['quickestResponseID']);
+   echo '&quot;</a>). ';
+   echo 'Die Antwort war ';
+   if ( $stats['quickestResponseFitness'] >= 100.0 ) {
+     echo 'richtig';
+   } else {
+     echo 'leider falsch';
+   }
+   echo '.</li>';
+
+   echo '<li>Am längsten gebraucht hast du für die Antwort auf die Frage ';
+   echo '<a href="/q/';
+   echo $stats['slowestResponseID'];
+   echo '">&quot;';
+   echo getQuestion($stats['slowestResponseID']);
+   echo '&quot;</a> ';
+   echo ' und zwar '; 
+   echo $stats['slowestResponse'];
+   echo '&nbsp;Sekunden.';
+   echo 'Die Antwort war ';
+   if ( $stats['slowestResponseFitness'] >= 100.0 ) {
+     echo 'richtig';
+   } else {
+     echo 'leider falsch';
+   }
+   echo '.</li>';
   echo '</ul>';
 
-  echo '<p class="h2"><a href="/another/question">Zufällige Frage beantworten!</a></p>';
-
-  echo '<h2>Nicht richtig beantworte Fragen. Nochmal versuchen!</h2>';
-  echo '<ul class="questions">';?>
-<li><a href="/q/2">Warum ist Baumwolle nicht automatisch nachhaltig?</a></li>
-<li><a href="/q/3">Woraus besteht Baumwolle?</a></li>
-<li><a href="/q/4">Wie viel Wasser wird durchschnittlich benötigt, um genug Baumwolle für ein einziges T-Shirt zu produzieren?</a></li>
-<li><a href="/q/5">Welche dieser Tiergruppen liefern Wollfasern für die Textilherstellung?</a></li>
-<li><a href="/q/6">Warum nimmt Wolle Gerüche oft langsamer an als viele Kunstfasern?</a></li>
-<li><a href="/q/7">Welche besondere Eigenschaft besitzt die Oberfläche von Wollfasern?</a></li>
-<li><a href="/q/8">Warum kann ein Wollpullover trotz höherem Kaufpreis nachhaltiger sein?</a></li>
-<li><a href="/q/9">Woraus werden die meisten Kunstfasern hergestellt?</a></li>
-<li><a href="/q/10">Welche Aussage zu Kunstfasern stimmt?</a></li>
-<li><a href="/q/11">Warum werden Kunstfasern häufig in Sportbekleidung eingesetzt?</a></li>
-<li><a href="/q/12">Warum werden Kunstfasern häufig mit Naturfasern gemischt?</a></li>
-<li><a href="/q/13">Polyacryl wird häufig als Ersatz für welche Naturfaser verwendet?</a></li>
-<li><a href="/q/14">Welcher Nachhaltigkeitsaspekt wird bei Kleidungsstücken aus Polyacryl häufig kritisch diskutiert?</a></li>
-<li><a href="/q/15">Aus welchem Rohstoff wird Polyacryl hergestellt?</a></li>
-<li><a href="/q/16">Warum muss ein Pullover aus Polyacryl häufig öfter gewaschen werden als ein Wollpullover?</a></li>
-<li><a href="/q/17">Welche Naturfaser wird durch Viskose häufig ersetzt oder ergänzt?</a></li>
-<li><a href="/q/18">Warum ist Viskose nicht automatisch so nachhaltig, wie ihr natürlicher Ursprung vermuten lässt?</a></li>
-<li><a href="/q/19">Welche Aussage über Viskose ist richtig?</a></li>
-<li><a href="/q/20">Warum wird Viskose als halbsynthetische Faser bezeichnet?</a></li>
-<li><a href="/q/21">Was ist alles Teil der Lieferkette eines T-Shirts?</a></li>
-<li><a href="/q/22">Wozu sind Lieferanten verpflichtet?</a></li>
-<li><a href="/q/23">Warum ist Transparenz in der textilen Lieferkette so schwierig?</a></li>
-<li><a href="/q/24">Wie viele Unternehmen sind typerschweise an der Produktion eines T-Shirts beteiligt?</a></li>
-  <?php
-  echo '</ul>';
+  if ( count($stats['uniqueFalseQuestions']) > 0 ) {
+    echo '<div class="colorbox">';
+    echo '<p>Nicht richtig beantworte Fragen. Nochmal versuchen!</p>';
+    echo '<ul class="questions">';
+    foreach ($stats['uniqueFalseQuestions'] as $question) {
+        $qid = $question['QuestionID'];
+        echo '<li>';
+        echo '<a href="/q/' . $qid . '">';
+        echo getQuestion($qid);
+        echo '</a>';
+        echo '</li>';
+    }
+    echo '</ul>';
+    echo '</div>';
+  }
 
   echo '</main>';
 }
