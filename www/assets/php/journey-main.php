@@ -264,6 +264,14 @@ else if (isset($_GET['qid']) &&
          filter_var($_GET['qid'], FILTER_VALIDATE_INT) !== false &&
          isset($_GET['special']) && $_GET['special'] === 'question') {
 
+    $referrer = $_SERVER['HTTP_REFERER'] ?? '';
+    $referrerPath = rtrim(parse_url($referrer, PHP_URL_PATH) ?? '', '/');
+    $currentPath = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '', '/');
+    if ($referrerPath !== $currentPath) {
+       $JourneyHash = setJourney(0,0); // THIS JOURNEY IS S0L0 (N0 ROUTE)
+       $_SESSION[$JourneyHash] = []; // CLEAR STORED ANSWERS
+    }
+
     $qid = (int) $_GET['qid'];
     soloQuestion($qid);
 }
