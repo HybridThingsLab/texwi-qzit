@@ -180,6 +180,10 @@ p.colorbox.stats span.num {
   font-size: 4rem;
   margin-top: 0;
 }
+p.colorbox.stats + ul {
+  padding-left: 1.5rem;
+  padding-right: 0.5rem;
+}
 
 /* ===================================================== */
 /* FOOTER
