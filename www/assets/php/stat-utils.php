@@ -37,6 +37,7 @@ function journeysPerUser(string $uHash): array {
             Referrer
         FROM journeys
         WHERE UserHash = ?
+          AND RouteID <> 0
         ORDER BY JID DESC
     ");
     $query->execute([$uHash]);
