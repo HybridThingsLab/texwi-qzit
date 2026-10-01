@@ -26,8 +26,14 @@ if (isset($_GET['uhash']) &&
     echo '<ul>';
     foreach ($journeys as $journey) {
        echo '<li>';
-       echo '<span>JourneyHash: ' . $journey['JourneyHash'] . '</span> | ';
-       echo '<span>RouteID: ' . $journey['RouteID'] . '</span> | ';
+       echo '<span>JourneyHash: '
+                   . '<a href="/stats/j/'
+                   . $journey['JourneyHash']
+                   . '">'
+                   . $journey['JourneyHash']
+                   . '</a>' .
+            '</span> | ';
+       echo '<span>RouteID: '  . $journey['RouteID'] . '</span> | ';
        echo '<span>Referrer: ' . $journey['Referrer'] . '</span>';
        echo '</li>';
     }
