@@ -284,7 +284,7 @@ function getStoredResponse(string $JourneyHash, int $nid): ?array
 }
 /*
 ---------------------------------------------------------------------------- */
-function getQuickestResponseForUser(string $UserHash): ?array {
+function getUserResponses(string $UserHash): array {
     global $db;
 
     $query = $db->prepare("
@@ -308,98 +308,13 @@ function getQuickestResponseForUser(string $UserHash): ?array {
             ON qaf.questionID = r.QuestionID
            AND qaf.answerID = r.AnswerID
         WHERE j.UserHash = ?
-          AND r.EndTime IS NOT NULL
-        ORDER BY responseTime ASC
-        LIMIT 1
+        ORDER BY r.RID ASC
     ");
+
     $query->execute([$UserHash]);
-    return $query->fetch(PDO::FETCH_ASSOC) ?: null;
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
 }
-/*
----------------------------------------------------------------------------- */
-function getUserStats(string $UserHash): array
-{
-    global $db;
-
-    $query = $db->prepare("
-        SELECT
-            COUNT(*) AS questionsAnswered,
-            COUNT(DISTINCT r.QuestionID) AS uniqueQuestions,
-
-            COUNT(DISTINCT CASE
-                WHEN qaf.fitness = 100 THEN r.QuestionID
-            END) AS uniqueCorrect,
-
-            COUNT(DISTINCT CASE
-                WHEN qaf.fitness = 0 THEN r.QuestionID
-            END) AS uniqueFalse,
-
-            MIN(
-                TIMESTAMPDIFF(
-                    MICROSECOND,
-                    r.StartTime,
-                    r.EndTime
-                ) / 1000000
-            ) AS quickestResponse,
-
-            ROUND(
-                AVG(
-                    TIMESTAMPDIFF(
-                        MICROSECOND,
-                        r.StartTime,
-                        r.EndTime
-                    ) / 1000000
-                ),
-                2
-            ) AS averageResponse
-
-        FROM journeys j
-        INNER JOIN responses r
-            ON r.JourneyHash = j.JourneyHash
-        LEFT JOIN q_a_fit qaf
-            ON qaf.questionID = r.QuestionID
-           AND qaf.answerID = r.AnswerID
-        WHERE j.UserHash = ?
-          AND r.EndTime IS NOT NULL
-    ");
-    $query->execute([$UserHash]);
-
-    $stats = $query->fetch(PDO::FETCH_ASSOC) ?: [];
-    // GET UNIQUE QUESTIONS WITH THEIR RESULT
-    $query = $db->prepare("
-        SELECT
-            r.QuestionID,
-            MAX(CASE WHEN qaf.fitness = 100 THEN 1 ELSE 0 END) AS wasCorrect,
-            MAX(CASE WHEN qaf.fitness = 0 THEN 1 ELSE 0 END) AS wasFalse
-        FROM journeys j
-        INNER JOIN responses r
-            ON r.JourneyHash = j.JourneyHash
-        LEFT JOIN q_a_fit qaf
-            ON qaf.questionID = r.QuestionID
-           AND qaf.answerID = r.AnswerID
-        WHERE j.UserHash = ?
-        GROUP BY r.QuestionID
-        ORDER BY r.QuestionID
-    ");
-    $query->execute([$UserHash]);
-
-    $uniqueCorrect = [];
-    $uniqueFalse = [];
-    while ($row = $query->fetch(PDO::FETCH_ASSOC)) {
-        if ((int)$row['wasCorrect'] === 1) {
-            $uniqueCorrect[] = (int)$row['QuestionID'];
-        }
-
-        if ((int)$row['wasFalse'] === 1) {
-            $uniqueFalse[] = (int)$row['QuestionID'];
-        }
-    }
-    $stats['uniqueCorrectQuestions'] = $uniqueCorrect;
-    $stats['uniqueFalseQuestions'] = $uniqueFalse;
-
-    return $stats;
-}
-
 /*
 ---------------------------------------------------------------------------- */
 /* ========================================================================= */

@@ -29,31 +29,88 @@ function showDashboard(): void {
 
 
   $userHash = setUser();
+  $responses = getUserResponses($userHash);
+  $questionsAnswered = count($responses);
 
-  $response = getQuickestResponseForUser($userHash);
-  if ($response) {
-      echo 'Journey: ' . $response['JourneyHash'] . '<br>';
-      echo 'Question: ' . $response['QuestionID'] . '<br>';
-      echo 'Answer: ' . $response['AnswerID'] . '<br>';
-      echo 'Response time: ' . $response['responseTime'] . ' seconds<br>';
-      echo 'Fitness: ' . $response['fitness'] . '<br>';
+  $questionIDs = [];
+  $correctQuestions = [];
+  $falseQuestions = [];
+
+  $quickestResponse = null;
+  $slowestResponse = null;
+  $totalResponseTime = 0;
+
+  foreach ($responses as $response) {
+
+     $questionID = (int)$response['QuestionID'];
+     $fitness = $response['fitness'] !== null
+         ? (float)$response['fitness']
+         : null;
+     $responseTime = (float)$response['responseTime'];
+
+     // UNIQ QUESTIONS
+     $questionIDs[$questionID] = true;
+
+     // CORRECT/FALSE QUESTIONS
+     if ($fitness === 100.0) {
+          $correctQuestions[$questionID] = [
+             'QuestionID' => $questionID,
+             'fitness' => $fitness
+         ];
+     }
+     if ($fitness === 0.0) {
+         $falseQuestions[$questionID] = [
+             'QuestionID' => $questionID,
+             'fitness' => $fitness
+         ];
+     }
+
+     // RESPONSE TIMES
+     $totalResponseTime += $responseTime;
+     if ($quickestResponse === null || $responseTime < $quickestResponse) {
+         $quickestResponse = $responseTime;
+     }
+     if ($slowestResponse === null || $responseTime > $slowestResponse) {
+         $slowestResponse = $responseTime;
+     }
   }
 
-  echo '<br><br>';
+  $stats = [
+      'questionsAnswered' => $questionsAnswered,
+      'uniqueQuestions' => count($questionIDs),
+      'uniqueCorrect' => count($correctQuestions),
+      'uniqueFalse' => count($falseQuestions),
+      'quickestResponse' => $quickestResponse,
+      'slowestResponse' => $slowestResponse,
+      'averageResponse' => $questionsAnswered > 0
+          ? round($totalResponseTime / $questionsAnswered, 2)
+          : null,
+      'uniqueCorrectQuestions' => array_values($correctQuestions),
+      'uniqueFalseQuestions' => array_values($falseQuestions)
+  ];
 
-  $stats = getUserStats($userHash);
   echo 'Questions answered: ' . $stats['questionsAnswered'] . '<br>';
   echo 'Unique questions: ' . $stats['uniqueQuestions'] . '<br>';
   echo 'Unique correct: ' . $stats['uniqueCorrect'] . '<br>';
   echo 'Unique false: ' . $stats['uniqueFalse'] . '<br>';
-  echo 'Quickest: ' . $stats['quickestResponse'] . ' seconds<br>';
-  echo 'Average: ' . $stats['averageResponse'] . ' seconds<br>';
 
-  print_r($stats['uniqueCorrectQuestions']);
-  echo '<br>' . "\n";
-  print_r($stats['uniqueFalseQuestions']);
+  echo 'Quickest response: ' . $stats['quickestResponse'] . ' seconds<br>';
+  echo 'Slowest response: ' . $stats['slowestResponse'] . ' seconds<br>';
+  echo 'Average response: ' . $stats['averageResponse'] . ' seconds<br>';
 
-  echo '<br><br>';
+  echo '<h3>Correct questions</h3>';
+  foreach ($stats['uniqueCorrectQuestions'] as $question) {
+      echo 'Question ID: ' . $question['QuestionID'];
+      echo ' — Fitness: ' . $question['fitness'];
+      echo '<br>';
+  }
+
+  echo '<h3>False questions</h3>';
+  foreach ($stats['uniqueFalseQuestions'] as $question) {
+      echo 'Question ID: ' . $question['QuestionID'];
+      echo ' — Fitness: ' . $question['fitness'];
+      echo '<br>';
+  }
 
 
   echo '<p class="colorbox stats done">';
