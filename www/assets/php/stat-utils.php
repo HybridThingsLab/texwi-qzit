@@ -5,7 +5,24 @@
 ============================================================================ */
 /* RETURN A LIST OF JOURNEYS FOR A USER HASH
 ---------------------------------------------------------------------------- */
-// function journeysPerUser()
+function journeysPerUser(string $uHash): array {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT
+            JID,
+            JourneyHash,
+            UserHash,
+            RouteID,
+            Referrer
+        FROM journeys
+        WHERE UserHash = ?
+        ORDER BY JID DESC
+    ");
+    $query->execute([$uHash]);
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
 
 /* RETURN A LIST OF RESPONSES FOR A JOURNEY HASH
 ---------------------------------------------------------------------------- */

@@ -20,7 +20,18 @@ require __DIR__ . '/assets/php/stat-utils.php';
 if (isset($_GET['uhash']) &&
     preg_match('/^[a-f0-9]{32}$/i',$_GET['uhash']) ) {
 
-    echo 'PRINT A LIST OF JOURNEYS PER USER HASH';
+    $uHash = $_GET['uhash'];
+    echo '<h1>PRINT A LIST OF JOURNEYS PER USER HASH</h1>';
+    $journeys = journeysPerUser($uHash);
+    echo '<ul>';
+    foreach ($journeys as $journey) {
+       echo '<li>';
+       echo '<span>JourneyHash: ' . $journey['JourneyHash'] . '</span> | ';
+       echo '<span>RouteID: ' . $journey['RouteID'] . '</span> | ';
+       echo '<span>Referrer: ' . $journey['Referrer'] . '</span>';
+       echo '</li>';
+    }
+    echo '</ul>';
     exit;
 }
 
