@@ -26,7 +26,33 @@ function journeysPerUser(string $uHash): array {
 
 /* RETURN A LIST OF RESPONSES FOR A JOURNEY HASH
 ---------------------------------------------------------------------------- */
-// function responsesPerJourney()
+function responsesPerJourney(string $jHash): array {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT
+            r.RID,
+            r.QuestionID,
+            r.AnswerID,
+            r.StartTime,
+            r.EndTime,
+            TIMESTAMPDIFF(
+                MICROSECOND,
+                r.StartTime,
+                r.EndTime
+            ) / 1000000 AS responseTime,
+            qaf.fitness
+        FROM responses r
+        LEFT JOIN q_a_fit qaf
+            ON qaf.questionID = r.QuestionID
+           AND qaf.answerID = r.AnswerID
+        WHERE r.JourneyHash = ?
+        ORDER BY RID ASC
+    ");
+    $query->execute([$jHash]);
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
 
 /* CHECK RESPONSE: RETURN TRUE/FALSE AND TIME FOR A RESPONSE ID
 ---------------------------------------------------------------------------- */

@@ -40,9 +40,20 @@ if (isset($_GET['uhash']) &&
 if (isset($_GET['jhash']) &&
     preg_match('/^[a-f0-9]{32}$/i',$_GET['jhash']) ) {
 
-    echo 'PRINT A LIST OF RESPONSES PER JOURNEY';
+    $jHash = $_GET['jhash'];
+    echo '<h1>PRINT A LIST OF RESPONSES PER JOURNEY</h1>';
+    $responses = responsesPerJourney($jHash);
+    echo '<ul>';
+    foreach ($responses as $response) {
+       echo '<li>';
+       echo '<span>RID: ' . $response['RID'] . '</span> | ';
+       echo '<span>fitness: ' . $response['fitness'] . '</span> | ';
+       echo '<span>StartTime: ' . $response['StartTime'] . '</span> | ';
+       echo '<span>responseTime: ' . $response['responseTime'] . '</span>';
+       echo '</li>';
+    }
+    echo '</ul>';
     exit;
 }
-
 
 /* ------------------------------------------------------------------------- */
