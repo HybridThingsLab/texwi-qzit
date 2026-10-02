@@ -511,6 +511,8 @@ function renderLanding(string $file): void
         return;
     }
 
+    setUser(); // INIT USER ALREADY ON LANDING PAGES
+
     echo $html;
     return;
 }
