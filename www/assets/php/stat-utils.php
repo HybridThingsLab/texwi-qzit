@@ -74,6 +74,42 @@ function responsesPerJourney(string $jHash): array {
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
+/* RETURN A LIST OF RESPONSES FOR SOLO QUESTIONS
+---------------------------------------------------------------------------- */
+function responsesForSoloQuestions(string $uHash): array {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT
+            r.RID,
+            r.JourneyHash,
+            r.QuestionID,
+            r.AnswerID,
+            r.StartTime,
+            r.EndTime,
+            TIMESTAMPDIFF(
+                MICROSECOND,
+                r.StartTime,
+                r.EndTime
+            ) / 1000000 AS responseTime,
+            qaf.fitness
+        FROM responses r
+        INNER JOIN journeys j
+            ON j.JourneyHash = r.JourneyHash
+        LEFT JOIN q_a_fit qaf
+            ON qaf.questionID = r.QuestionID
+           AND qaf.answerID = r.AnswerID
+        WHERE j.UserHash = ?
+          AND j.RouteID = 0
+        ORDER BY r.RID ASC
+    ");
+
+    $query->execute([$uHash]);
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
 /* CHECK RESPONSE: RETURN TRUE/FALSE AND TIME FOR A RESPONSE ID
 ---------------------------------------------------------------------------- */
 // function checkResponse()

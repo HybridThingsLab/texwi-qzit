@@ -43,7 +43,8 @@ if (isset($_GET['users'])) {
 /* PRINT A LIST OF JOURNEYS PER USER HASH
 ---------------------------------------------------------------------------- */
 if (isset($_GET['uhash']) &&
-    preg_match('/^[a-f0-9]{32}$/i',$_GET['uhash']) ) {
+    preg_match('/^[a-f0-9]{32}$/i',$_GET['uhash']) &&
+    !isset($_GET['solo'])) {
 
     $uHash = $_GET['uhash'];
     echo '<h1>PRINT A LIST OF JOURNEYS PER USER HASH</h1>';
@@ -63,6 +64,12 @@ if (isset($_GET['uhash']) &&
        echo '</li>';
     }
     echo '</ul>';
+
+    if (!empty(responsesForSoloQuestions($uHash))) {
+      echo '<ul>';
+      echo '<li><a href="/stats/u/' . $uHash . '/solo">solo questions</a></li>';
+      echo '</ul>';
+    }
     exit;
 }
 
@@ -74,6 +81,28 @@ if (isset($_GET['jhash']) &&
     $jHash = $_GET['jhash'];
     echo '<h1>PRINT A LIST OF RESPONSES PER JOURNEY</h1>';
     $responses = responsesPerJourney($jHash);
+    echo '<ul>';
+    foreach ($responses as $response) {
+       echo '<li>';
+       echo '<span>RID: ' . $response['RID'] . '</span> | ';
+       echo '<span>fitness: ' . $response['fitness'] . '</span> | ';
+       echo '<span>StartTime: ' . $response['StartTime'] . '</span> | ';
+       echo '<span>responseTime: ' . $response['responseTime'] . '</span>';
+       echo '</li>';
+    }
+    echo '</ul>';
+    exit;
+}
+
+/* PRINT A LIST OF RESPONSES FOR SOLO QUESTIONS
+---------------------------------------------------------------------------- */
+if (isset($_GET['uhash']) &&
+    preg_match('/^[a-f0-9]{32}$/i',$_GET['uhash']) &&
+    isset($_GET['solo'])) {
+
+    $uHash = $_GET['uhash'];
+    echo '<h1>PRINT A LIST OF RESPONSES FOR SOLO QUESTIONS</h1>';
+    $responses = responsesForSoloQuestions($uHash);
     echo '<ul>';
     foreach ($responses as $response) {
        echo '<li>';

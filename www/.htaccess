@@ -40,6 +40,9 @@ RewriteRule ^stats/u/([a-f0-9]{32})/?$ stats.php?uhash=$1 [L,QSA]
 # /stats/j/[md5userhash] -> /stats.php?jhash=*
 RewriteRule ^stats/j/([a-f0-9]{32})/?$ stats.php?jhash=$1 [L,QSA]
 
+# /stats/u/[md5userhash]/solo -> /stats.php?uhash=*&solo
+RewriteRule ^stats/u/([a-f0-9]{32})/solo/?$ stats.php?uhash=$1&solo [L,QSA]
+
 # /cms/glossar -> /cms.php?glossar
 RewriteRule ^cms/glossar/?$ cms.php?glossar [L,QSA]
 
