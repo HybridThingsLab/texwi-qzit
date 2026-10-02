@@ -66,9 +66,9 @@ if (!isset($routes[$shareCode]) &&
 if ( $shareCode != '' ) {
   $rid = $routes[$shareCode]["RID"];
   $routeName = $routes[$shareCode]["routeName"];
-} /* else {
-  $rid = 0;
-} */
+} else {
+  $rid = null;
+}
 
 /* SET JOURNEY HASH BASED ON ROUTE ID
 ---------------------------------------------------------------------------- */
