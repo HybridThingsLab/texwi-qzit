@@ -37,7 +37,7 @@ function setUser(): string {
         : null;
 
     $query = $db->prepare("
-        INSERT INTO users
+        INSERT INTO _users
             (UserHash, IP, Referrer)
         VALUES
             (?, ?, ?)
@@ -103,7 +103,7 @@ function setUserName(string $userName, string $userKey): bool {
     // LOOK FOR EXISTING USER
     $query = $db->prepare("
         SELECT UserHash, UserKeyHash
-        FROM users
+        FROM _users
         WHERE UserNameHash = ?
         LIMIT 1
     ");
@@ -134,7 +134,7 @@ function setUserName(string $userName, string $userKey): bool {
     $userHash = setUser();
 
     $query = $db->prepare("
-        UPDATE users
+        UPDATE _users
         SET UserNameHash = ?,
             UserKeyHash = ?
         WHERE UserHash = ?
@@ -184,7 +184,7 @@ function setJourney(int $routeID, string $seed = ''): string {
 
     // SAVE IN DATABASE
     $query = $db->prepare("
-        INSERT INTO journeys
+        INSERT INTO _journeys
             (JourneyHash, UserHash, RouteID, StartTime, Referrer)
         VALUES
             (?, ?, ?, ?, ?)
@@ -245,7 +245,7 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid,
     )->setTimezone(new DateTimeZone('Europe/Berlin'));
 
     $query = $db->prepare("
-        INSERT INTO responses
+        INSERT INTO _responses
             (JourneyHash, QuestionID, AnswerID, StartTime, EndTime)
         VALUES
             (?, ?, ?, ?, ?)
@@ -289,7 +289,7 @@ function getStoredResponse(string $JourneyHash, int $nid): ?array
                 r.EndTime
             ) / 1000000 AS responseTime,
             qaf.fitness
-        FROM responses r
+        FROM _responses r
         LEFT JOIN q_a_fit qaf
             ON qaf.questionID = r.QuestionID
            AND qaf.answerID = r.AnswerID
@@ -325,8 +325,8 @@ function getUserResponses(string $UserHash): array {
                 r.EndTime
             ) / 1000000 AS responseTime,
             qaf.fitness
-        FROM journeys j
-        INNER JOIN responses r
+        FROM _journeys j
+        INNER JOIN _responses r
             ON r.JourneyHash = j.JourneyHash
         LEFT JOIN q_a_fit qaf
             ON qaf.questionID = r.QuestionID

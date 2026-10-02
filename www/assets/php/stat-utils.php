@@ -16,7 +16,7 @@ function listAllUsers(): array {
             UserHash,
             Referrer,
             CreatedAt
-        FROM users
+        FROM _users
         ORDER BY CreatedAt ASC
     ");
     $query->execute();
@@ -35,7 +35,7 @@ function journeysPerUser(string $uHash): array {
             UserHash,
             RouteID,
             Referrer
-        FROM journeys
+        FROM _journeys
         WHERE UserHash = ?
           AND RouteID <> 0
         ORDER BY JID DESC
@@ -63,7 +63,7 @@ function responsesPerJourney(string $jHash): array {
                 r.EndTime
             ) / 1000000 AS responseTime,
             qaf.fitness
-        FROM responses r
+        FROM _responses r
         LEFT JOIN q_a_fit qaf
             ON qaf.questionID = r.QuestionID
            AND qaf.answerID = r.AnswerID
@@ -94,8 +94,8 @@ function responsesForSoloQuestions(string $uHash): array {
                 r.EndTime
             ) / 1000000 AS responseTime,
             qaf.fitness
-        FROM responses r
-        INNER JOIN journeys j
+        FROM _responses r
+        INNER JOIN _journeys j
             ON j.JourneyHash = r.JourneyHash
         LEFT JOIN q_a_fit qaf
             ON qaf.questionID = r.QuestionID
