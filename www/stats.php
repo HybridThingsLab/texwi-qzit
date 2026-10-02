@@ -15,7 +15,7 @@ require __DIR__ . '/assets/php/stat-utils.php';
 /* DECIDE + DO WHAT TO DO
 ============================================================================ */
 
-/* PRINT A LIST OF ALL USERS
+/* PRINT A LIST OF ALL USERS (ONLY IF WE HAVE DATA)
 ---------------------------------------------------------------------------- */
 if (isset($_GET['users'])) {
 
@@ -23,17 +23,22 @@ if (isset($_GET['users'])) {
     $users = listAllUsers();
     echo '<ul>';
     foreach ($users as $user) {
-       echo '<li>';
-       echo '<span>UserHash: '
-                   . '<a href="/stats/u/'
-                   . $user['UserHash']
-                   . '">'
-                   . $user['UserHash']
-                   . '</a>' .
-            '</span> | ';
-       echo '<span>CreatedAt: '  . $user['CreatedAt'] . '</span> | ';
-       echo '<span>Referrer: '   . $user['Referrer'] . '</span>';
-       echo '</li>';
+
+       $uHash = $user['UserHash'];
+       if ( !empty(journeysPerUser($uHash)) ||
+            !empty(responsesForSoloQuestions($uHash)) ) {
+         echo '<li>';
+         echo '<span>UserHash: '
+                     . '<a href="/stats/u/'
+                     . $uHash
+                     . '">'
+                     . $uHash
+                     . '</a>' .
+              '</span> | ';
+         echo '<span>CreatedAt: '  . $user['CreatedAt'] . '</span> | ';
+         echo '<span>Referrer: '   . $user['Referrer'] . '</span>';
+         echo '</li>';
+       }
     }
     echo '</ul>';
 
