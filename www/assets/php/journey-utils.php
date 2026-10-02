@@ -178,17 +178,22 @@ function setJourney(int $routeID, string $seed = ''): string {
                  . substr(md5($UserHash), 0, 8)
                  . substr(md5($seed), 0, 8);
 
+    // START TIME
+    $startDateTime = new DateTimeImmutable('now',
+                          new DateTimeZone('Europe/Berlin'));
+
     // SAVE IN DATABASE
     $query = $db->prepare("
         INSERT INTO journeys
-            (JourneyHash, UserHash, RouteID, Referrer)
+            (JourneyHash, UserHash, RouteID, StartTime, Referrer)
         VALUES
-            (?, ?, ?, ?)
+            (?, ?, ?, ?, ?)
     ");
     $query->execute([
         $JourneyHash,
         $UserHash,
         $routeID,
+        $startDateTime->format('Y-m-d H:i:s.u'),
         $_SERVER['HTTP_REFERER'] ?? ''
     ]);
 
