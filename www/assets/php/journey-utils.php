@@ -223,6 +223,9 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid,
                      int $timebonus = 0): void {
 
     global $JourneyHash;
+    if (empty($JourneyHash)) {
+      $JourneyHash = setJourney(0,0);
+    }
 
     $_SESSION[$JourneyHash]['nodes'][$nid]['qid'] = $qid;
     $_SESSION[$JourneyHash]['nodes'][$nid]['answer'] = $aid;

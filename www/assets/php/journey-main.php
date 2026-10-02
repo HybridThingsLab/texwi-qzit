@@ -66,17 +66,17 @@ if (!isset($routes[$shareCode]) &&
 if ( $shareCode != '' ) {
   $rid = $routes[$shareCode]["RID"];
   $routeName = $routes[$shareCode]["routeName"];
-} else {
+} /* else {
   $rid = 0;
-}
+} */
 
 /* SET JOURNEY HASH BASED ON ROUTE ID
 ---------------------------------------------------------------------------- */
 if ( $rid != '' ) {
   $JourneyHash = setJourney($rid);
-} else {
+} /* else {
   $JourneyHash = setJourney(0,0); // NO ROUTE
-}
+} */
 
 /* LOAD EXISTING NODES
 ---------------------------------------------------------------------------- */
