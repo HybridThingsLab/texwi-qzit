@@ -115,14 +115,18 @@ main.page {
 }
 div.colorbox {
   background-color: var(--primary-light);
+  width: 90%;
+  margin: auto;
+  transform: translateX(-1rem);
   margin-top: 1rem;
-  margin-right: 2rem;
   padding: 1rem;
-  padding-right: .5rem;
   border-radius: 1rem;
 }
 div.colorbox > * {
   margin-top: .1rem;
+}
+div.colorbox.center {
+  transform: translateX(0);
 }
 div.logos {
   width: 80%;

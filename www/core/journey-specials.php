@@ -158,7 +158,7 @@ function showDashboard(): void {
   echo '</ul>';
 
   if ( count($stats['uniqueFalseQuestions']) > 0 ) {
-    echo '<div class="colorbox">';
+    echo '<div class="colorbox center">';
     echo '<p>Nicht richtig beantworte Fragen. Nochmal versuchen!</p>';
     echo '<ul class="questions">';
     foreach ($stats['uniqueFalseQuestions'] as $question) {
