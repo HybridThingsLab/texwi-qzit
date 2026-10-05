@@ -120,7 +120,27 @@ function responsesForSoloQuestions(string $uHash): array {
 
 /* RETURN A LIST OF JOURNEYS FOR A ROUTE ID
 ---------------------------------------------------------------------------- */
-// function journeysPerRoute()
+function journeysPerRoute(int $routeID): array {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT
+            JID,
+            JourneyHash,
+            UserHash,
+            RouteID,
+            StartTime,
+            Referrer
+        FROM _journeys
+        WHERE RouteID = ?
+        ORDER BY StartTime DESC
+    ");
+
+    $query->execute([$routeID]);
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
 
 /* CREATE A SESSION (GROUP OF JOURNEYS) BY TIME FRAME
 ---------------------------------------------------------------------------- */
