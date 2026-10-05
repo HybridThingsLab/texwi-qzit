@@ -38,6 +38,9 @@ function getSoloQuestion(): int {
                 WHEN COUNT(r.RID) = 0 THEN 1
                 -- Most recent answer was incorrect
                 WHEN latest.fitness = 0 THEN 2
+                -- Latest answer was correct
+                WHEN latest.fitness = 100
+                     AND latest.EndTime > NOW() - INTERVAL 5 MINUTE THEN 5
                 -- Most recent answer was correct,
                 -- but previous answers were less than 50% correct
                 WHEN AVG(qaf.fitness) <= 50 THEN 3
