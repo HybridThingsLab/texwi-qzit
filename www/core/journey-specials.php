@@ -6,7 +6,23 @@ function showDashboard(): void {
 
   echo '</head>' . "\n";
   echo '<body>' . "\n";
-  echo '<main class="dashboard">';
+  echo '<main class="dashboard';
+
+
+  $userHash = setUser();
+  $responses = getUserResponses($userHash);
+  $questionsAnswered = count($responses);
+
+  if ( $questionsAnswered < 1 ) {
+
+    echo ' empty">';
+    echo '<h1>Noch keine Ergebnisse?!</h1>';
+    echo '<a class="button nonext next" href="/another/question">Frage beantworten?!</a>';
+    echo '</main>';
+    return;
+  }
+
+  echo '">';
 
   if (isset($_SESSION['UserName'])) {
       $UserNameInput = 'value="' . $_SESSION['UserName']  . '"';
@@ -26,12 +42,6 @@ function showDashboard(): void {
   echo      $UserKeyInput . ' required>';
   echo '    <button type="submit">Continue</button>';
   echo '</form>';
-
-
-  $userHash = setUser();
-  $responses = getUserResponses($userHash);
-
-  $questionsAnswered = count($responses);
 
   $questionIDs = [];
   $quickestResponse = null;

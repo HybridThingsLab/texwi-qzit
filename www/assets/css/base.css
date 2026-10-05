@@ -177,7 +177,6 @@ button.button.nonext {
   background-image: none;
   text-decoration: none;
   text-align: center;
-  padding-top: 40px;
 }
 /* ===================================================== */
 /* PAGES
@@ -213,6 +212,13 @@ div.logos img {
   height: auto;
 }
 /* /show/dashboard */
+main.dashboard.empty {
+  text-align: center;
+}
+main.dashboard .button {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
 main.dashboard input,
 main.dashboard button {
   width: 100%;

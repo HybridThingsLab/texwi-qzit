@@ -250,7 +250,7 @@ html.js body.questions .button {
   opacity: 0;
 }
 html.js body.questions.done .button {
-  display: inline;
+  display: grid;
   opacity: 0;
   animation: fadein-opacity 1.5s forwards;
 }
