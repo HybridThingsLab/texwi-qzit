@@ -149,7 +149,7 @@ function showDashboard(): void {
    echo $stats['slowestResponse'];
    echo '&nbsp;Sekunden.';
    echo 'Die Antwort war ';
-   if ( $stats['slowestResponseFitness'] >= 100.0 ) {
+   if (($stats['slowestResponseFitness'] ?? 0) >= 100.0) {
      echo 'richtig';
    } else {
      echo 'leider falsch';
