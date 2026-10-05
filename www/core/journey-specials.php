@@ -44,6 +44,7 @@ function showDashboard(): void {
   echo '</form>';
 
   $questionIDs = [];
+  $responseTimes = [];
   $quickestResponse = null;
   $slowestResponse = null;
   $totalResponseTime = 0;
@@ -55,6 +56,7 @@ function showDashboard(): void {
          ? (float)$response['fitness']
          : null;
      $responseTime = (float)$response['responseTime'];
+     $responseTimes[] = $responseTime;
 
      // LATEST QUESTIONS
      $latestQuestions[$questionID] = [
@@ -98,6 +100,21 @@ function showDashboard(): void {
       ? round(($uniqueCorrect / $uniqueQuestions) * 100, 1)
       : 0;
 
+  $medianResponse = null;
+  if (count($responseTimes) > 0) {
+      sort($responseTimes);
+      $count = count($responseTimes);
+      $middle = intdiv($count, 2);
+      if ($count % 2 === 0) {
+          $medianResponse = round(
+              ($responseTimes[$middle - 1] + $responseTimes[$middle]) / 2,
+              2
+          );
+      } else {
+          $medianResponse = round($responseTimes[$middle], 2);
+      }
+  }
+
   $stats = [
       'questionsAnswered' => $questionsAnswered,
       'quickestResponse' => $quickestResponse,
@@ -108,6 +125,7 @@ function showDashboard(): void {
       'averageResponse' => $questionsAnswered > 0
           ? round($totalResponseTime / $questionsAnswered, 2)
           : null,
+      'medianResponse' => $medianResponse,
       'uniqueQuestions' => $uniqueQuestions,
       'uniqueCorrect' => $uniqueCorrect,
       'uniqueFalse' => count($falseQuestions),
@@ -129,7 +147,7 @@ function showDashboard(): void {
   echo '</p>';
 
   echo '<p class="colorbox stats done">';
-  echo '<span class="num">' . $stats['averageResponse']  . '</span>';
+  echo '<span class="num">' . $stats['medianResponse']  . '</span>';
   echo '<span>Sekunden durchschnittlich pro Frage</span>';
   echo '</p>';
 
