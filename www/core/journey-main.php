@@ -3,6 +3,7 @@
 require __DIR__ . '/journey-utils.php';
 require __DIR__ . '/journey-nodes.php';
 require __DIR__ . '/journey-specials.php';
+require __DIR__ . '/stat-utils.php';
 
 /* SET DEFAULTS/FALLBACKS
 ---------------------------------------------------------------------------- */

@@ -420,16 +420,29 @@ function showScoreboard(int $nid): void {
     global $routeUrl;
     global $JourneyHash;
 
-$names = [ // TMP
-    'Liam', 'Noah', 'Owen', 'Evan', 'Luke',
-    'Milo', 'Theo', 'Jack', 'Finn', 'Levi',
-    'Adam', 'Alex', 'Eric', 'Ryan', 'Zach',
-    'Cody', 'Drew', 'Cole', 'Nate', 'Kyle',
-    'Maya', 'Luna', 'Emma', 'Ella', 'Nora',
-    'Lily', 'Lucy', 'Zoe',  'Ruby', 'Iris',
-    'Rose', 'Sara', 'Anna', 'Mia',  'Ayla',
-    'Lena', 'Kira', 'Jade', 'Hope', 'Cleo'
-];
+    $routeID = getRouteID($JourneyHash);
+    $journeysPerRoute = journeysPerRoute($routeID);
+
+    $scores = [];
+    foreach ($journeysPerRoute as $journey) {
+
+        $jHash = $journey['JourneyHash'];
+        $result = journeyScore($jHash, $nid);
+
+        if ($result !== null && $result['score'] > 0) {
+
+            $scores[$jHash]['score'] = $result['score'];
+            $scores[$jHash]['averageHits'] = $result['averageHits'];
+            $scores[$jHash]['averageTime'] = $result['averageTime'];
+
+            $scores[$jHash]['JID'] = $journey['JID'];
+            $scores[$jHash]['UserHash'] = $journey['UserHash'];
+            $scores[$jHash]['StartTime'] = $journey['StartTime'];
+        }
+    }
+    usort($scores, function ($a, $b) {
+        return $b['score'] <=> $a['score'];
+    });
 
     // CLOSE THE OUTER HEAD AND OPEN THE OUTER BODY
     echo '</head>' . "\n";
@@ -463,11 +476,18 @@ $names = [ // TMP
     echo '</tr>' . "\n";
     echo '</thead>';
     echo '<tbody>';
-    for ($step = 1; $step <= 40; $step++) {
 
-       $name = $names[array_rand($names)];
+    $step = 1;
+    foreach ($scores as $entry) {
+
+       $name = substr(htmlspecialchars($entry['UserHash']),0,12);
+       $score = $entry['score'];
+       $jHash = $entry['JourneyHash'];
+       $averageHits = $entry['averageHits'];
+       $averageTime = $entry['averageTime'];
+
        echo '<tr';
-       if ( $step == 20 ) {
+       if ($jHash == $JourneyHash) {
          echo ' class="you" id="score" ';
          $name = 'Du';
        }
@@ -475,9 +495,13 @@ $names = [ // TMP
        echo '<td class="n">' . str_pad($step,2,'0',STR_PAD_LEFT) . '</td>';
        echo '<td class="avatar"><img src="/assets/svg/stoffie_happy_01.svg"></td>';
        echo '<td class="name">' . $name . '</td>';
-       echo '<td class="score time">' . random_int(10, 200) . '&nbsp;s</td>';
-       echo '<td class="score hits">' . random_int(10, 80) . '&nbsp;%</td>';
+     //echo '<td class="score time">' . random_int(10, 200) . '&nbsp;s</td>';
+       echo '<td class="score time">' . $averageTime . '&nbsp;s</td>';
+     //echo '<td class="score hits">' . random_int(10, 80) . '&nbsp;%</td>';
+       echo '<td class="score hits">' . $averageHits . '&nbsp;%</td>';
        echo '</tr>' . "\n";
+
+       $step++;
     }
     echo '</tbody>';
     echo '</table>' . "\n";
