@@ -114,9 +114,91 @@ function responsesForSoloQuestions(string $uHash): array {
 ---------------------------------------------------------------------------- */
 // function checkResponse()
 
+/* RETURN ROUTE ID FOR A JOURNEY HASH
+---------------------------------------------------------------------------- */
+function getRouteID(string $journeyHash): ?int {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT RouteID
+        FROM _journeys
+        WHERE JourneyHash = ?
+        LIMIT 1
+    ");
+    $query->execute([$journeyHash]);
+    $routeID = $query->fetchColumn();
+    return $routeID !== false
+        ? (int)$routeID
+        : null;
+}
+
 /* CALCULATE JOURNEY SCORE
 ---------------------------------------------------------------------------- */
-// function journeyScore()
+function journeyScore(string $journeyHash, int $nid): ?array {
+
+    global $db;
+
+    $nid = (int)$nid;
+    $query = $db->prepare("
+        SELECT
+            r.RID,
+            r.QuestionID,
+            r.AnswerID,
+            r.StartTime,
+            r.EndTime,
+            TIMESTAMPDIFF(
+                MICROSECOND,
+                r.StartTime,
+                r.EndTime
+            ) / 1000000 AS responseTime,
+            qaf.fitness
+        FROM _responses r
+        LEFT JOIN q_a_fit qaf
+            ON qaf.questionID = r.QuestionID
+           AND qaf.answerID = r.AnswerID
+        WHERE r.JourneyHash = ?
+        ORDER BY r.RID ASC
+        LIMIT $nid
+    ");
+    $query->execute([
+        $journeyHash
+    ]);
+
+    $responses = $query->fetchAll(PDO::FETCH_ASSOC);
+
+    $count = 0;
+    $totalScore = 0;
+    $totalFitness = 0;
+    $totalResponseTime = 0;
+
+    foreach ($responses as $response) {
+
+       if ($response['fitness'] === null) {
+           continue;
+       }
+       $fitness = (float)$response['fitness'];
+       $responseTime = (float)$response['responseTime'];
+       // SPEED HAS A MAXIMUM INFLUENCE OF 20%
+       $speedFactor = exp(-$responseTime / 10);
+       // FITNESS REMAINS THE DOMINANT FACTOR
+       $responseScore =
+           $fitness * (0.8 + 0.2 * $speedFactor);
+       $totalScore += $responseScore;
+       $totalFitness += $fitness;
+       $totalResponseTime += $responseTime;
+       $count++;
+   }
+   if ($count === 0) {
+       return null;
+   }
+
+   return [
+       'score' => round($totalScore / $count, 1),
+       'averageHits' => round($totalFitness / $count, 1),
+       'averageTime' => round($totalResponseTime / $count, 2)
+   ];
+}
 
 /* RETURN A LIST OF JOURNEYS FOR A ROUTE ID
 ---------------------------------------------------------------------------- */
@@ -136,7 +218,6 @@ function journeysPerRoute(int $routeID): array {
         WHERE RouteID = ?
         ORDER BY StartTime DESC
     ");
-
     $query->execute([$routeID]);
 
     return $query->fetchAll(PDO::FETCH_ASSOC);
