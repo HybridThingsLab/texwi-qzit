@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) { session_start(); }
 /* ========================================================================= */
 /* CONNECT TO DATABASE
 ============================================================================ */
-require __DIR__ . '/assets/php/db.php';
+require __DIR__ . '/core/db.php';
 
 /* ========================================================================= */
 /* DECIDE + DO WHAT TO DO
@@ -16,7 +16,7 @@ require __DIR__ . '/assets/php/db.php';
 if (isset($_GET['qid']) && 
     $_GET['qid'] === 'all') {
 
-    require __DIR__ . '/assets/php/cms-lsq.php';
+    require __DIR__ . '/core/cms-lsq.php';
     exit;
 }
 
@@ -29,7 +29,7 @@ if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
     ) ||
     isset($_GET['qid'])) {
 
-    require __DIR__ . '/assets/php/cms-qa.php';
+    require __DIR__ . '/core/cms-qa.php';
     exit;    
 }
 
@@ -38,7 +38,7 @@ if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
 if (isset($_GET['rid']) && 
     $_GET['rid'] === 'manager') {
 
-    require __DIR__ . '/assets/php/cms-routemanager.php';
+    require __DIR__ . '/core/cms-routemanager.php';
     exit;
 }
 
@@ -49,7 +49,7 @@ if (($_SERVER['REQUEST_METHOD'] === 'POST'
     ) ||
     isset($_GET['rid'])) {
 
-    require __DIR__ . '/assets/php/cms-routeeditor.php';
+    require __DIR__ . '/core/cms-routeeditor.php';
     exit;    
 }
 
@@ -57,7 +57,7 @@ if (($_SERVER['REQUEST_METHOD'] === 'POST'
 ---------------------------------------------------------------------------- */
 if (isset($_GET['glossar'])) {
 
-    require __DIR__ . '/assets/php/cms-glossar.php';
+    require __DIR__ . '/core/cms-glossar.php';
     exit;
 }
 

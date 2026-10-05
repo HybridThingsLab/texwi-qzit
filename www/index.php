@@ -14,7 +14,7 @@ if (isset($_GET['clean'])) {
 /* ========================================================================= */
 /* CONNECT TO DATABASE
 ============================================================================ */
-require __DIR__ . '/assets/php/db.php';
+require __DIR__ . '/core/db.php';
 
 /* ========================================================================= */
 /* DECIDE + DO WHAT TO DO
@@ -27,7 +27,7 @@ if (($_SERVER['REQUEST_METHOD'] === 'POST'
     isset($_GET['special']) ||
     isset($_GET['route'])) {
 
-    require __DIR__ . '/assets/php/journey-main.php';
+    require __DIR__ . '/core/journey-main.php';
     exit;
 }
 

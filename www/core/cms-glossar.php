@@ -5,7 +5,7 @@
 ============================================================================ */
 $yourlsBaseUrl  = 'https://textilwissen.h-t-t-p.de';
 $yourlsApiUrl   = 'https://textilwissen.h-t-t-p.de/yourls-api.php';
-$yourlsKeyFile  = __DIR__ . '/../../../inc/yourls-api-key.php';
+$yourlsKeyFile  = __DIR__ . '/../../inc/yourls-api-key.php';
 if (!is_readable($yourlsKeyFile)) {
     die('YOURLS API key file not found.');
 }

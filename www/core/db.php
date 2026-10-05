@@ -3,7 +3,7 @@
 /* ========================================================================= */
 /* CONNECT TO DATABASE
 ============================================================================ */
-require __DIR__ . '/../../../inc/database.php';
+require __DIR__ . '/../../inc/database.php';
 
 try { $dbconnection = "mysql:host=$dbhost;
                              port=$dbport;
