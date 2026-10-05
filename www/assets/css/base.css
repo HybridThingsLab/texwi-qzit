@@ -107,6 +107,78 @@ img { width: 100%; }
 main ul {
   padding-bottom: .8rem;
 }
+/* SHARED BUTTON STYLES
+-------------------------------------------------------- */
+a.button,
+button.button {
+
+  position: sticky;
+  bottom: 5vh;
+  opacity: 0.8;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  appearance: none;
+ -webkit-appearance: none;
+
+  margin: auto;
+  margin-bottom: 5vh;
+
+  width: 240px;
+  height: 120px;
+  max-width: none;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 5% 10% 6.5%;
+  justify-content: center;
+  align-items: center;
+  border-radius: 70px;
+  background-color: #2990e9;
+  background-image: url("/assets/svg/weiter2.png");
+  background-position: 50% 50%;
+  background-size: 80px 80px;
+  background-repeat: no-repeat;
+  box-shadow: rgb(29, 82, 119) 0px -6px 0px 0px inset;
+  border: none;
+
+  font-family: "opensans";
+  font-weight: 700;
+}
+a.button > *,
+button.button > * {
+  display: none;
+}
+/* HOVER */
+a.button:hover,
+button.button:hover {
+  background-color: #0056b3;
+}
+/* ACTIVE */
+a.button:active,
+button.button:active {
+  /*transform: translateY(1px);*/
+}
+/* FOCUS */
+a.button:focus-visible,
+button.button:focus-visible {
+}
+a.button.text,
+button.button.text {
+  color: transparent; /* HIDE TEXT */
+}
+a.button.nonext,
+button.button.nonext {
+  color: #ffffff;
+  font-size: 1.2em;
+  min-width: 15em;
+  background-image: none;
+  text-decoration: none;
+  text-align: center;
+  padding-top: 40px;
+}
 /* ===================================================== */
 /* PAGES
 ======================================================== */
