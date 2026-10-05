@@ -32,14 +32,15 @@ function getSoloQuestion(): int {
             COUNT(r.RID) AS answerCount,
             AVG(qaf.fitness) AS avgFitness,
             latest.fitness AS latestFitness,
+            latest.EndTime AS latestEndTime,
             CASE
                 -- Never answered
                 WHEN COUNT(r.RID) = 0 THEN 1
                 -- Most recent answer was incorrect
                 WHEN latest.fitness = 0 THEN 2
                 -- Most recent answer was correct,
-                -- but there were previous incorrect answers
-                WHEN AVG(qaf.fitness) < 100 THEN 3
+                -- but previous answers were less than 50% correct
+                WHEN AVG(qaf.fitness) <= 50 THEN 3
                 -- Consistently correct
                 ELSE 4
             END AS priority
@@ -53,7 +54,8 @@ function getSoloQuestion(): int {
         LEFT JOIN (
             SELECT
                 r1.QuestionID,
-                qaf1.fitness
+                qaf1.fitness,
+                r1.EndTime
             FROM _responses r1
             LEFT JOIN q_a_fit qaf1
                 ON qaf1.questionID = r1.QuestionID
@@ -75,9 +77,11 @@ function getSoloQuestion(): int {
           AND TRIM(q.question) <> ''
         GROUP BY
             q.QID,
-            latest.fitness
+            latest.fitness,
+            latest.EndTime
         ORDER BY
             priority ASC,
+            DATE_FORMAT(latest.EndTime, '%Y-%m-%d %H:%i') ASC,
             RAND()
         LIMIT 1
     ");
