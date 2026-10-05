@@ -222,6 +222,12 @@ button, select, /* GLOBAL */
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
+
+  width: auto;
+  height: auto;
+  margin-top: .5vw;
+  margin-bottom: .5vw;
+  box-shadow: none;
 }
 select /* GLOBAL */ {
   appearance: auto;
