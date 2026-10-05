@@ -25,19 +25,70 @@ function getSoloQuestion(): int {
 
     global $db;
 
-    $_SESSION['rndqseed'] = rand();
+    $_SESSION['rndqseed'] = rand(); // RESET ANSWER SET
     $queryQuestions = $db->prepare("
-        SELECT QID, question
-        FROM questions
-        WHERE question IS NOT NULL
-          AND TRIM(question) <> ''
+        SELECT
+            q.QID,
+            COUNT(r.RID) AS answerCount,
+            AVG(qaf.fitness) AS avgFitness,
+            latest.fitness AS latestFitness,
+            CASE
+                -- Never answered
+                WHEN COUNT(r.RID) = 0 THEN 1
+                -- Most recent answer was incorrect
+                WHEN latest.fitness = 0 THEN 2
+                -- Most recent answer was correct,
+                -- but there were previous incorrect answers
+                WHEN AVG(qaf.fitness) < 100 THEN 3
+                -- Consistently correct
+                ELSE 4
+            END AS priority
+        FROM questions q
+        LEFT JOIN _responses r
+            ON r.QuestionID = q.QID
+           AND r.JourneyHash = ?
+        LEFT JOIN q_a_fit qaf
+            ON qaf.questionID = r.QuestionID
+           AND qaf.answerID = r.AnswerID
+        LEFT JOIN (
+            SELECT
+                r1.QuestionID,
+                qaf1.fitness
+            FROM _responses r1
+            LEFT JOIN q_a_fit qaf1
+                ON qaf1.questionID = r1.QuestionID
+               AND qaf1.answerID = r1.AnswerID
+            INNER JOIN (
+                SELECT
+                    QuestionID,
+                    MAX(RID) AS maxRID
+                FROM _responses
+                WHERE JourneyHash = ?
+                GROUP BY QuestionID
+            ) latest_r
+                ON latest_r.QuestionID = r1.QuestionID
+               AND latest_r.maxRID = r1.RID
+            WHERE r1.JourneyHash = ?
+        ) latest
+            ON latest.QuestionID = q.QID
+        WHERE q.question IS NOT NULL
+          AND TRIM(q.question) <> ''
+        GROUP BY
+            q.QID,
+            latest.fitness
+        ORDER BY
+            priority ASC,
+            RAND()
+        LIMIT 1
     ");
-    $queryQuestions->execute();
-    $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
-    $randomQ = array_rand($allQuestions);
-    $randomQID = $allQuestions[$randomQ]['QID'];
+    $journeyHash = setJourney(0,0);
+    $queryQuestions->execute([
+        $journeyHash,
+        $journeyHash,
+        $journeyHash
+    ]);
 
-    return $randomQID;
+    return (int) $queryQuestions->fetchColumn();
 }
 /*
 ---------------------------------------------------------------------------- */
