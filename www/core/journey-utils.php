@@ -322,14 +322,27 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid,
         sprintf('%.6F', $endTime)
     )->setTimezone(new DateTimeZone('Europe/Berlin'));
 
+    $checksolo = $db->prepare("
+        SELECT RouteID
+        FROM _journeys
+        WHERE JourneyHash = ?
+        LIMIT 1
+    ");
+    $checksolo->execute([$JourneyHash]);
+    $routeID = $checksolo->fetchColumn();
+    if ($routeID !== false && (int)$routeID === 0) {
+        $nid = -1;
+    }
+
     $query = $db->prepare("
         INSERT INTO _responses
-            (JourneyHash, QuestionID, AnswerID, StartTime, EndTime)
+            (JourneyHash, NodeID, QuestionID, AnswerID, StartTime, EndTime)
         VALUES
-            (?, ?, ?, ?, ?)
+            (?, ?, ?, ?, ?, ?)
     ");
     $query->execute([
         $JourneyHash,
+        $nid,
         $qid,
         $aid,
         $startDateTime->format('Y-m-d H:i:s.u'),
