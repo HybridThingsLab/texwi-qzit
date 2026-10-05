@@ -213,22 +213,10 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
 ---------------------------------------------------------------------------- */
 else if (isset($_GET['special']) && $_GET['special'] === 'random-question') {
 
-    $_SESSION['rndqseed'] = rand();
-
-    $queryQuestions = $db->prepare("
-        SELECT QID, question
-        FROM questions
-        WHERE question IS NOT NULL
-          AND TRIM(question) <> ''
-    ");
-    $queryQuestions->execute();
-    $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
-
     $JourneyHash = setJourney(0,0); // THIS JOURNEY IS S0L0 (N0 ROUTE)
     $_SESSION[$JourneyHash] = []; // CLEAR STORED ANSWERS
 
-    $randomQ = array_rand($allQuestions);
-    $randomQID = $allQuestions[$randomQ]['QID'];
+    $randomQID = getSoloQuestion();
     $randomQuestionUrl = "https://texquizit.h-t-t-p.de/q/" . $randomQID;
     header("Location: " . $randomQuestionUrl );
 }

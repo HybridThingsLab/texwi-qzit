@@ -21,6 +21,26 @@ function getQuestion(int $qid): ?string {
 }
 /*
 ---------------------------------------------------------------------------- */
+function getSoloQuestion(): int {
+
+    global $db;
+
+    $_SESSION['rndqseed'] = rand();
+    $queryQuestions = $db->prepare("
+        SELECT QID, question
+        FROM questions
+        WHERE question IS NOT NULL
+          AND TRIM(question) <> ''
+    ");
+    $queryQuestions->execute();
+    $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
+    $randomQ = array_rand($allQuestions);
+    $randomQID = $allQuestions[$randomQ]['QID'];
+
+    return $randomQID;
+}
+/*
+---------------------------------------------------------------------------- */
 function setUser(): string {
 
     global $db;
