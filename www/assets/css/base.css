@@ -259,7 +259,7 @@ p.colorbox.stats span {
 }
 p.colorbox.stats span.num {
   font-weight: 800;
-  font-size: 4rem;
+  font-size: 3rem;
   margin-top: 0;
 }
 p.colorbox.stats + ul {
