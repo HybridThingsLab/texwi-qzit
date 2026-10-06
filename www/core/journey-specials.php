@@ -509,8 +509,8 @@ function showScoreboard(int $nid): void {
        echo '<td class="avatar"><img src="/assets/svg/stoffie_happy_01.svg"></td>';
        echo '<td class="name">' . $name . '</td>';
        echo '<td class="score points">' . $score . '</td>';
-       echo '<td class="score time">' . $averageTime . '&nbsp;s</td>';
-       echo '<td class="score hits">' . $averageHits . '&nbsp;%</td>';
+       echo '<td class="score time">' . $averageTime . '<span class="unit">&#8239;s</span></td>';
+       echo '<td class="score hits">' . $averageHits . '<span class="unit">&#8239;%</span></td>';
        echo '</tr>' . "\n";
 
        $step++;

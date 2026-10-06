@@ -520,6 +520,9 @@ table.ranking td.name {
 table.ranking td.score {
   width: 20%;
 }
+table.ranking td.score span.unit {
+  padding-left: .15em;
+}
 table.ranking td.avatar img {
   width: 2.5rem;
 }
