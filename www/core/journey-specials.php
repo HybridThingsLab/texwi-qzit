@@ -420,6 +420,8 @@ function showScoreboard(int $nid): void {
     global $routeUrl;
     global $JourneyHash;
 
+    $UserHash = setUser();
+
     $routeID = getRouteID($JourneyHash);
     $journeysPerRoute = journeysPerRoute($routeID);
 
@@ -429,15 +431,16 @@ function showScoreboard(int $nid): void {
         $jHash = $journey['JourneyHash'];
         $result = journeyScore($jHash, $nid);
 
-        if ($result !== null && $result['score'] > 0) {
+        if ($result !== null ) { //&& $result['score'] > 0) {
 
-            $scores[$jHash]['score'] = $result['score'];
-            $scores[$jHash]['averageHits'] = $result['averageHits'];
-            $scores[$jHash]['averageTime'] = $result['averageTime'];
+          $scores[$jHash]['score'] = $result['score'];
+          $scores[$jHash]['averageHits'] = $result['averageHits'];
+          $scores[$jHash]['averageTime'] = $result['averageTime'];
 
-            $scores[$jHash]['JID'] = $journey['JID'];
-            $scores[$jHash]['UserHash'] = $journey['UserHash'];
-            $scores[$jHash]['StartTime'] = $journey['StartTime'];
+          $scores[$jHash]['JID'] = $journey['JID'];
+          $scores[$jHash]['JourneyHash'] = $journey['JourneyHash'];
+          $scores[$jHash]['UserHash'] = $journey['UserHash'];
+          $scores[$jHash]['StartTime'] = $journey['StartTime'];
         }
     }
     usort($scores, function ($a, $b) {
@@ -471,6 +474,7 @@ function showScoreboard(int $nid): void {
     echo '<thead>';
     echo '<tr class="header">';
     echo '<td class="title" colspan="3">Scoreboard</td>';
+    echo '<td class="score points"></td>';
     echo '<td class="score time"><img src="/assets/svg/icon_time-uibase.svg"></td>';
     echo '<td class="score hits"><img src="/assets/svg/icon_hits-uibase.svg"></td>';
     echo '</tr>' . "\n";
@@ -480,13 +484,22 @@ function showScoreboard(int $nid): void {
     $step = 1;
     foreach ($scores as $entry) {
 
-       $name = substr(htmlspecialchars($entry['UserHash']),0,12);
-       $score = $entry['score'];
+
+       $score = number_format($entry['score'],2);
        $jHash = $entry['JourneyHash'];
+       $uHash = $entry['UserHash'];
        $averageHits = $entry['averageHits'];
        $averageTime = $entry['averageTime'];
+       if ( $averageTime > 60 ) {
+         $averageTime = '> 60';
+       } else {
+         $averageTime = number_format($entry['averageTime'],2);
+       }
+
+       $name = substr(htmlspecialchars($entry['UserHash']),0,12);
 
        echo '<tr';
+     //if ($uHash == $UserHash) {
        if ($jHash == $JourneyHash) {
          echo ' class="you" id="score" ';
          $name = 'Du';
@@ -495,9 +508,8 @@ function showScoreboard(int $nid): void {
        echo '<td class="n">' . str_pad($step,2,'0',STR_PAD_LEFT) . '</td>';
        echo '<td class="avatar"><img src="/assets/svg/stoffie_happy_01.svg"></td>';
        echo '<td class="name">' . $name . '</td>';
-     //echo '<td class="score time">' . random_int(10, 200) . '&nbsp;s</td>';
+       echo '<td class="score points">' . $score . '</td>';
        echo '<td class="score time">' . $averageTime . '&nbsp;s</td>';
-     //echo '<td class="score hits">' . random_int(10, 80) . '&nbsp;%</td>';
        echo '<td class="score hits">' . $averageHits . '&nbsp;%</td>';
        echo '</tr>' . "\n";
 
