@@ -493,8 +493,12 @@ table.ranking thead {
   background-color: #ffffff;
 }
 table.ranking thead td {
-  padding-bottom: 1vh;
+  padding-bottom: 0;
 }
+table.ranking tbody tr:first-of-type td {
+  padding-top: 3vh;
+}
+
 table.ranking tr.header td.title {
   font-size: 1.4rem;
   text-transform: uppercase;
@@ -543,6 +547,9 @@ table.ranking tr.you td:last-child {
 }
 table.ranking #score {
   scroll-margin-top: 40vh;
+}
+table.ranking #score a {
+  color: #ffffff;
 }
 
 /* THE END

@@ -511,6 +511,7 @@ function showScoreboard(int $nid): void {
     echo '</tr>' . "\n";
     echo '</thead>';
     echo '<tbody>';
+    echo '<tr><td></td><td></td><td></td><td></td><td></td></tr>';
 
     $step = 1;
     foreach ($scores as $entry) {
