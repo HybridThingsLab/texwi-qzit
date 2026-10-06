@@ -471,6 +471,12 @@ main.scoreboard {
   padding-top: 8vh;
   margin-bottom: 0;
 }
+main.scoreboard #score.error {
+  margin-top: 5vh;
+  margin-bottom: 2rem;
+  color: rgb(250, 115, 155);
+  scroll-margin-top: 100vh;
+}
 table.ranking {
   width: calc(100% + 2rem);
   position: relative;

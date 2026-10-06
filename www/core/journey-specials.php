@@ -426,6 +426,7 @@ function showScoreboard(int $nid): void {
     $journeysPerRoute = journeysPerRoute($routeID);
 
     $scores = [];
+    $thisUserScore = false;
     foreach ($journeysPerRoute as $journey) {
 
         $jHash = $journey['JourneyHash'];
@@ -441,6 +442,9 @@ function showScoreboard(int $nid): void {
           $scores[$jHash]['JourneyHash'] = $journey['JourneyHash'];
           $scores[$jHash]['UserHash'] = $journey['UserHash'];
           $scores[$jHash]['StartTime'] = $journey['StartTime'];
+          if ($UserHash == $journey['UserHash'] ) {
+            $thisUserScore = true;
+          }
         }
     }
     usort($scores, function ($a, $b) {
@@ -470,6 +474,9 @@ function showScoreboard(int $nid): void {
     /* RANKING LIST
     ------------------------------------------------------------------- */
     echo '<main class="quiz scoreboard">' . "\n";
+    if ( !$thisUserScore ) {
+      echo '<p id="score" class="error">Du bist leider nicht in dieser Rangliste</p>';
+    }
     echo '<table class="ranking">' . "\n";
     echo '<thead>';
     echo '<tr class="header">';
