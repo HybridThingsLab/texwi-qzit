@@ -225,7 +225,7 @@ function soloQuestion(int $qid): void {
   }
       // LOAD QUESTION DATA
       $data = loadQuestion($db, $qid);
-  $factsheet = $data['factsheet']['factsheet'];
+  $factsheet = $data['factsheet']['factsheet'] ?? null;
    $question = $data['question'];
    $answers  = $data['answers'];
 
