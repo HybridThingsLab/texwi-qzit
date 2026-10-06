@@ -223,9 +223,29 @@ function journeysPerRoute(int $routeID): array {
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
-/* CREATE A SESSION (GROUP OF JOURNEYS) BY TIME FRAME
+/* CREATE A GROUP OF JOURNEYS (SESSION) BY TIME FRAME
 ---------------------------------------------------------------------------- */
-// function sessionByTime()
+function journeysPerRouteByTime(int $routeID): array {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT
+            JID,
+            JourneyHash,
+            UserHash,
+            RouteID,
+            StartTime,
+            Referrer
+        FROM _journeys
+        WHERE RouteID = ?
+          AND StartTime >= NOW() - INTERVAL 1 DAY
+        ORDER BY StartTime DESC
+    ");
+    $query->execute([$routeID]);
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
 
 /* CREATE A SESSION (GROUP OF JOURNEYS) BY REFERRER 
 ---------------------------------------------------------------------------- */
