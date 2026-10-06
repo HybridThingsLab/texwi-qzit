@@ -203,6 +203,21 @@ function journeyScore(string $journeyHash, int $nid): ?array {
    ];
 }
 
+/* RETURN ONE JOURNEY PER USER (HASH)
+---------------------------------------------------------------------------- */
+function journeyPerUser(array $journeys): array {
+
+    $users = [];
+    foreach ($journeys as $journey) {
+        $userHash = $journey['UserHash'];
+
+        if (!isset($users[$userHash])) {
+            $users[$userHash] = $journey;
+        }
+    }
+    return array_values($users);
+}
+
 /* RETURN A LIST OF JOURNEYS FOR A ROUTE ID
 ---------------------------------------------------------------------------- */
 function journeysPerRoute(int $routeID): array {

@@ -424,15 +424,23 @@ function showScoreboard(int $nid): void {
     $thisReferrer = referrerForJourney($JourneyHash);
     $routeID = getRouteID($JourneyHash);
 
-    $journeys = journeysPerRouteByReferrerTime($routeID, $thisReferrer);
-    if (count($journeys) <= 5) {
-      $journeys = journeysPerRouteByReferrer($routeID, $thisReferrer);
+    $journeys = journeyPerUser(
+        journeysPerRouteByReferrerTime($routeID, $thisReferrer)
+    );
+    if (count($journeys) < 5) {
+      $journeys = journeyPerUser(
+          journeysPerRouteByReferrer($routeID, $thisReferrer)
+      );
     }
-    if (count($journeys) <= 5) {
-      $journeys = journeysPerRouteByTime($routeID);
+    if (count($journeys) < 5) {
+      $journeys = journeyPerUser(
+          journeysPerRouteByTime($routeID)
+      );
     }
-    if (count($journeys) <= 5) {
-      $journeys = journeysPerRoute($routeID);
+    if (count($journeys) < 5) {
+      $journeys = journeyPerUser(
+          journeysPerRoute($routeID)
+      );
     }
 
     $scores = [];
@@ -530,7 +538,7 @@ function showScoreboard(int $nid): void {
        echo '>';
        echo '<td class="n">' . str_pad($step,2,'0',STR_PAD_LEFT) . '</td>';
        echo '<td class="avatar"><img src="/assets/svg/stoffie_happy_01.svg"></td>';
-       echo '<td class="name">' . $name . '</td>';
+       echo '<td class="name"><a href="/show/dashboard">' . $name . '</a></td>';
      //echo '<td class="score points">' . $score . '</td>';
      //echo '<td class="score time">' . $averageTime . '<span class="unit">&#8239;s</span></td>';
        echo '<td class="score time">' . $speed . '</td>';
