@@ -247,6 +247,27 @@ function journeysPerRouteByTime(int $routeID): array {
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
+/* GET THE REFERRER FOR A JOURNEY
+---------------------------------------------------------------------------- */
+function referrerForJourney(string $journeyHash): ?string {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT Referrer
+        FROM _journeys
+        WHERE JourneyHash = ?
+        LIMIT 1
+    ");
+    $query->execute([$journeyHash]);
+
+    $referrer = $query->fetchColumn();
+
+    return $referrer === false || $referrer === null
+        ? null
+        : (string)$referrer;
+}
+
 /* CREATE A SESSION (GROUP OF JOURNEYS) BY REFERRER 
 ---------------------------------------------------------------------------- */
 // function sessionByReferrer()
