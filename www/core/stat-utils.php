@@ -169,6 +169,7 @@ function journeyScore(string $journeyHash, int $nid): ?array {
 
     $count = 0;
     $totalScore = 0;
+    $totalSpeed = 0;
     $totalFitness = 0;
     $totalResponseTime = 0;
 
@@ -179,12 +180,13 @@ function journeyScore(string $journeyHash, int $nid): ?array {
        }
        $fitness = (float)$response['fitness'];
        $responseTime = (float)$response['responseTime'];
-       // SPEED HAS A MAXIMUM INFLUENCE OF 20%
-       $speedFactor = exp(-$responseTime / 10);
-       // FITNESS REMAINS THE DOMINANT FACTOR
-       $responseScore =
-           $fitness * (0.8 + 0.2 * $speedFactor);
+       // CONVERT RESPONSE TIME TO ABSTRACT SPEED SCORE
+       $speed = 100 * exp(-$responseTime / 15);
+       // FITNESS IS PRIMARY, SPEED SECONDARY
+       $responseScore = $fitness + ($speed * 0.2);
+
        $totalScore += $responseScore;
+       $totalSpeed += $speed;
        $totalFitness += $fitness;
        $totalResponseTime += $responseTime;
        $count++;
@@ -195,6 +197,7 @@ function journeyScore(string $journeyHash, int $nid): ?array {
 
    return [
        'score' => round($totalScore / $count, 1),
+       'speed' => round($totalSpeed / $count, 1),
        'averageHits' => round($totalFitness / $count, 1),
        'averageTime' => round($totalResponseTime / $count, 2)
    ];

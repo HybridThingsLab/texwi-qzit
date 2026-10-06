@@ -445,6 +445,7 @@ function showScoreboard(int $nid): void {
         if ($result !== null ) { //&& $result['score'] > 0) {
 
           $scores[$jHash]['score'] = $result['score'];
+          $scores[$jHash]['speed'] = $result['speed'];
           $scores[$jHash]['averageHits'] = $result['averageHits'];
           $scores[$jHash]['averageTime'] = $result['averageTime'];
 
@@ -491,7 +492,7 @@ function showScoreboard(int $nid): void {
     echo '<thead>';
     echo '<tr class="header">';
     echo '<td class="title" colspan="3">Scoreboard</td>';
-    echo '<td class="score points"></td>';
+  //echo '<td class="score points"></td>';
     echo '<td class="score time"><img src="/assets/svg/icon_time-uibase.svg"></td>';
     echo '<td class="score hits"><img src="/assets/svg/icon_hits-uibase.svg"></td>';
     echo '</tr>' . "\n";
@@ -501,10 +502,10 @@ function showScoreboard(int $nid): void {
     $step = 1;
     foreach ($scores as $entry) {
 
-
-       $score = number_format($entry['score'],2);
        $jHash = $entry['JourneyHash'];
        $uHash = $entry['UserHash'];
+       $score = number_format($entry['score'],2);
+       $speed = number_format($entry['speed'],2);
        $averageHits = $entry['averageHits'];
        $averageTime = $entry['averageTime'];
        if ( $averageTime > 60 ) {
@@ -525,8 +526,9 @@ function showScoreboard(int $nid): void {
        echo '<td class="n">' . str_pad($step,2,'0',STR_PAD_LEFT) . '</td>';
        echo '<td class="avatar"><img src="/assets/svg/stoffie_happy_01.svg"></td>';
        echo '<td class="name">' . $name . '</td>';
-       echo '<td class="score points">' . $score . '</td>';
-       echo '<td class="score time">' . $averageTime . '<span class="unit">&#8239;s</span></td>';
+     //echo '<td class="score points">' . $score . '</td>';
+     //echo '<td class="score time">' . $averageTime . '<span class="unit">&#8239;s</span></td>';
+       echo '<td class="score time">' . $speed . '</td>';
        echo '<td class="score hits">' . $averageHits . '<span class="unit">&#8239;%</span></td>';
        echo '</tr>' . "\n";
 
