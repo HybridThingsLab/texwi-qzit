@@ -308,9 +308,32 @@ function journeysPerRouteByReferrer(int $routeID, string $referrer): array {
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
-/* CREATE A SESSION (GROUP OF JOURNEYS) BY TIME + REFERRER 
+/* CREATE A GROUP OF JOURNEYS (SESSION) BY TIME + REFERRER 
 ---------------------------------------------------------------------------- */
-// function sessionByTimeAndReferrer()
+function journeysPerRouteByReferrerTime(int $routeID, string $referrer): array {
+
+    global $db;
+
+    $referrer = normalizeReferrer($referrer);
+
+    $query = $db->prepare("
+        SELECT
+            JID,
+            JourneyHash,
+            UserHash,
+            RouteID,
+            StartTime,
+            Referrer
+        FROM _journeys
+        WHERE RouteID = ?
+          AND Referrer = ?
+          AND StartTime >= NOW() - INTERVAL 1 DAY
+        ORDER BY StartTime DESC
+    ");
+    $query->execute([$routeID, $referrer]);
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
 
 /*
 ---------------------------------------------------------------------------- */
