@@ -100,16 +100,36 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
 ============================================================================ */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $userName = $_POST['UserName'] ?? '';
-    $userKey  = $_POST['UserKey'] ?? '';
-    if ($userName !== '' && $userKey !== '') {
-        if (setUserName($userName, $userKey)) {
-            // SUCCESSFULLY REGISTERED/LOGIN
-            header('Location: /show/dashboard');
+    $nickName = $_POST['NickName'] ?? '';
+    $pinCode  = $_POST['PinCode'] ?? '';
+    $action   = $_POST['action'] ?? '';
+
+    if ( $action == 'setnick' ||
+         $action == 'keepon' ) {
+
+        if ($pinCode === '') {
+            echo 'Please enter your PIN.';
             exit;
         }
-        echo 'Invalid username or key.'; // TBD
-        exit;
+        // AUTHENTICATE VIA PIN
+        if (!loginWithPin($pinCode)) {
+            echo 'Invalid PIN.';
+            exit;
+        }
+        // CHANGE NICKNAME
+        if ($action === 'setnick') {
+            if ($nickName === '') {
+                echo 'Please enter a nickname.';
+                exit;
+            }
+            if (!setNickName($nickName)) {
+                echo 'Could not change nickname.';
+                exit;
+            }
+        }
+      // CONTINUE TO DASHBOARD
+      header('Location: /show/dashboard');
+      exit;
     }
 
     $isAjax = str_contains(

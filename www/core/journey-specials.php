@@ -8,13 +8,10 @@ function showDashboard(): void {
   echo '<body>' . "\n";
   echo '<main class="dashboard';
 
-
   $userHash = setUser();
   $responses = getUserResponses($userHash);
   $questionsAnswered = count($responses);
-
   if ( $questionsAnswered < 1 ) {
-
     echo ' empty">';
     echo '<h1>Noch keine Ergebnisse?!</h1>';
     echo '<a class="button nonext next" href="/another/question">Frage beantworten?!</a>';
@@ -23,25 +20,6 @@ function showDashboard(): void {
   }
 
   echo '">';
-
-  if (isset($_SESSION['UserName'])) {
-      $UserNameInput = 'value="' . $_SESSION['UserName']  . '"';
-  } else {
-      $UserNameInput = 'placeholder="SPITZNAME"';
-  }
-  if (isset($_SESSION['UserKey'])) {
-      $UserKeyInput = 'value="' . $_SESSION['UserKey']  . '"';
-  } else {
-      $UserKeyInput = 'placeholder="KEYCODE"';
-  }
-
-  echo '<form method="post" class="userpin">';
-  echo '    <input type="text" name="UserName" ';
-  echo      $UserNameInput . ' required>';
-  echo '    <input type="text" name="UserKey" ';
-  echo      $UserKeyInput . ' required>';
-  echo '    <button type="submit">Continue</button>';
-  echo '</form>';
 
   $questionIDs = [];
   $responseTimes = [];
@@ -200,6 +178,38 @@ function showDashboard(): void {
     echo '</ul>';
     echo '</div>';
   }
+
+  $nickName = '';
+  if (isset($_SESSION['NickName'])) {
+      $nickName =
+          'value="' .
+          htmlspecialchars($_SESSION['NickName'], ENT_QUOTES, 'UTF-8') .
+          '"';
+  } else {
+      $nickName = 'placeholder="SPITZNAME"';
+  }
+  $pinCode = '';
+  if (isset($_SESSION['PinCode'])) {
+      $pinCode =
+          'value="' .
+          htmlspecialchars($_SESSION['PinCode'], ENT_QUOTES, 'UTF-8') .
+          '"';
+  } else {
+      $pinCode = 'placeholder="PIN"';
+  }
+
+  echo '<form method="post" class="userpin">';
+  echo '    <input type="text" name="NickName" ' .
+       $nickName . '>';
+  echo '    <button type="submit" name="action" value="setnick">';
+  echo '        Namen ändern';
+  echo '    </button>';
+  echo '    <input type="text" name="PinCode" ' .
+       $pinCode . ' required>';
+  echo '    <button type="submit" name="action" value="keepon">';
+  echo '        Mit dieser PIN weitermachen';
+  echo '    </button>';
+  echo '</form>';
 
   echo '</main>';
 }

@@ -114,17 +114,58 @@ function setUser(): string {
         ? pseudonymizeIP($_SERVER['REMOTE_ADDR'])
         : null;
 
+    // GENERATE A UNIQ 4 CHAR USER KEY
+    do {
+        $UserKey = '';
+        $characters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        for ($i = 0; $i < 4; $i++) {
+            $UserKey .= $characters[random_int(0, strlen($characters) - 1)];
+        }
+        $query = $db->prepare("
+            SELECT 1
+            FROM _users
+            WHERE UserKey = ?
+            LIMIT 1
+        ");
+        $query->execute([$UserKey]);
+
+    } while ($query->fetchColumn());
+
+    // GENERATE PIN
+    // EXAMPLE: JDUC-1235-FK34
+    $pinChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    $P1 = '';
+    $P2 = '';
+    for ($i = 0; $i < 4; $i++) {
+        $P1 .= $pinChars[random_int(0, strlen($pinChars) - 1)];
+        $P2 .= $pinChars[random_int(0, strlen($pinChars) - 1)];
+    }
+    $pinCode = $UserKey . '-' . $P1 . '-' . $P2;
+
+    // TEMPORARY RANDOM NICKNAME
+    $nickName = 'U-' . random_int(1000, 9999);
+
+    // STORE USER
     $query = $db->prepare("
         INSERT INTO _users
-            (UserHash, IP, Referrer)
+            (UserHash, UserKey, NickName, PinCodeHash, IP, Referrer)
         VALUES
-            (?, ?, ?)
+            (?, ?, ?, ?, ?, ?)
     ");
+
     $query->execute([
         $UserHash,
+        $UserKey,
+        $nickName,
+        password_hash($pinCode, PASSWORD_DEFAULT),
         $clientIP,
         $_SERVER['HTTP_REFERER'] ?? null
     ]);
+
+    // KEEP PLAINTEXT PIN TO DISPLAY
+    $_SESSION['PinCode'] = $pinCode;
+    $_SESSION['UserHash'] = $UserHash;
+    $_SESSION['NickName'] = $nickName;
 
     return $UserHash;
 }
@@ -171,61 +212,67 @@ function pseudonymizeIP(string $ip): string {
 }
 /*
 ---------------------------------------------------------------------------- */
-function setUserName(string $userName, string $userKey): bool {
+function loginWithPin(string $pinCode): bool {
 
     global $db;
 
-    $userName = trim($userName);
-    $userNameHash = hash('sha256', mb_strtolower($userName));
+    $pinCode = strtoupper(trim($pinCode));
+    if ($pinCode === '') {
+        return false;
+    }
+    // UserKey IS THE FIRST 4 CHARS OF PIN
+    $userKey = substr($pinCode, 0, 4);
 
-    // LOOK FOR EXISTING USER
     $query = $db->prepare("
-        SELECT UserHash, UserKeyHash
+        SELECT
+            UserHash,
+            NickName,
+            PinCodeHash
         FROM _users
-        WHERE UserNameHash = ?
+        WHERE UserKey = ?
         LIMIT 1
     ");
-    $query->execute([$userNameHash]);
+    $query->execute([$userKey]);
 
     $user = $query->fetch(PDO::FETCH_ASSOC);
 
-    // EXISTING USER -> VERIFY KEY
-    if ($user) {
-
-        if (!password_verify($userKey, $user['UserKeyHash'])) {
-            return false;
-        }
-
-        session_regenerate_id(true);
-
-        // SET/USE OLD USER HASH
-        $_SESSION['UserHash'] = $user['UserHash'];
-        // REMEMBER USER NAME FOR SESSION
-        $_SESSION['UserName'] = $userName;
-        // REMEMBER USER KEY FOR SESSION
-        $_SESSION['UserKey']  = $userKey;
-
-        return true;
+    if (!$user) {
+        return false;
+    }
+    if (empty($user['PinCodeHash']) ||
+        !password_verify($pinCode, $user['PinCodeHash'])) {
+        return false;
     }
 
-    // NEW USER -> CREATE ACCOUNT
-    $userHash = setUser();
+    session_regenerate_id(true);
 
+    $_SESSION['PinCode'] = $pinCode;
+    $_SESSION['UserHash'] = $user['UserHash'];
+    $_SESSION['NickName'] = $user['NickName'];
+
+    return true;
+}
+/*
+---------------------------------------------------------------------------- */
+function setNickName(string $nickName): bool {
+
+    global $db;
+
+    $nickName = trim($nickName);
+    if ($nickName === '') {
+        return false;
+    }
     $query = $db->prepare("
         UPDATE _users
-        SET UserNameHash = ?,
-            UserKeyHash = ?
+        SET NickName = ?
         WHERE UserHash = ?
     ");
-
     $query->execute([
-        $userNameHash,
-        password_hash($userKey, PASSWORD_DEFAULT),
-        $userHash
+        $nickName,
+        $_SESSION['UserHash']
     ]);
 
-    $_SESSION['UserName'] = $userName;
-    $_SESSION['UserKey']  = $userKey;
+    $_SESSION['NickName'] = $nickName;
 
     return true;
 }
