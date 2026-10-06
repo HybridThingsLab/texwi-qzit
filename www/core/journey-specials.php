@@ -442,6 +442,11 @@ function showScoreboard(int $nid): void {
         $jHash = $journey['JourneyHash'];
         $result = journeyScore($jHash, $nid);
 
+        if ($journey['UserHash'] === $UserHash &&
+            $journey['JourneyHash'] !== $JourneyHash) {
+          continue;
+        }
+
         if ($result !== null ) { //&& $result['score'] > 0) {
 
           $scores[$jHash]['score'] = $result['score'];
@@ -520,7 +525,7 @@ function showScoreboard(int $nid): void {
      //if ($uHash == $UserHash) {
        if ($jHash == $JourneyHash) {
          echo ' class="you" id="score" ';
-         $name = 'Du';
+       //$name = 'Du';
        }
        echo '>';
        echo '<td class="n">' . str_pad($step,2,'0',STR_PAD_LEFT) . '</td>';
