@@ -200,7 +200,7 @@ function showDashboard(): void {
 
   echo '<form method="post" class="userpin">';
   echo '    <input type="text" name="NickName" ' .
-       $nickName . '>';
+       $nickName . ' readonly>';
   echo '    <button type="submit" name="action" value="setnick">';
   echo '        Namen ändern';
   echo '    </button>';

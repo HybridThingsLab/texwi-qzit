@@ -254,14 +254,20 @@ function loginWithPin(string $pinCode): bool {
 }
 /*
 ---------------------------------------------------------------------------- */
-function setNickName(string $nickName): bool {
+function setNickName(string $currentNickName): bool {
 
     global $db;
 
-    $nickName = trim($nickName);
-    if ($nickName === '') {
+    $nickNames = ['Alex', 'Sam', 'Kim', 'Robin', 'Taylor', 'Jamie', 'Casey', 'Charlie', 'Cameron', 'Jordan', 'Morgan', 'Sascha', 'Janne', 'Mika', 'Noa', 'Luca', 'Niki', 'Toni', 'Jules', 'Lou', 'Riley', 'Avery', 'Dani', 'Elli', 'Emery', 'Jona', 'Marlon', 'Kiran', 'Aris', 'Remy'];
+    // DO NOT SELECT CURRENT NICKNAME AGAIN
+    $availableNames = array_values(
+        array_diff($nickNames, [$currentNickName])
+    );
+    if (empty($availableNames)) {
         return false;
     }
+    $nickName = $availableNames[array_rand($availableNames)];
+
     $query = $db->prepare("
         UPDATE _users
         SET NickName = ?
