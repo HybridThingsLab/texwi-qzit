@@ -268,9 +268,45 @@ function referrerForJourney(string $journeyHash): ?string {
         : (string)$referrer;
 }
 
-/* CREATE A SESSION (GROUP OF JOURNEYS) BY REFERRER 
+/* NORMALIZE REFERRER
 ---------------------------------------------------------------------------- */
-// function sessionByReferrer()
+function normalizeReferrer(string $referrer): string {
+    $referrer = trim($referrer);
+    // REMOVE PROTOCOL
+    $referrer = preg_replace('#^https?://#i', '', $referrer);
+    // REMOVE www.
+    $referrer = preg_replace('#^www\.#i', '', $referrer);
+    // REMOVE TRALING SLASH
+    $referrer = rtrim($referrer, '/');
+
+    return strtolower($referrer);
+}
+
+/* CREATE A GROUP OF JOURNEYS (SESSION) BY REFERRER
+---------------------------------------------------------------------------- */
+function journeysPerRouteByReferrer(int $routeID, string $referrer): array {
+
+    global $db;
+
+    $referrer = normalizeReferrer($referrer);
+
+    $query = $db->prepare("
+        SELECT
+            JID,
+            JourneyHash,
+            UserHash,
+            RouteID,
+            StartTime,
+            Referrer
+        FROM _journeys
+        WHERE RouteID = ?
+          AND Referrer = ?
+        ORDER BY StartTime DESC
+    ");
+    $query->execute([$routeID, $referrer]);
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
 
 /* CREATE A SESSION (GROUP OF JOURNEYS) BY TIME + REFERRER 
 ---------------------------------------------------------------------------- */
