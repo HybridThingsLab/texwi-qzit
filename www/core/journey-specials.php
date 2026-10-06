@@ -421,13 +421,23 @@ function showScoreboard(int $nid): void {
     global $JourneyHash;
 
     $UserHash = setUser();
-
+    $thisReferrer = referrerForJourney($JourneyHash);
     $routeID = getRouteID($JourneyHash);
-    $journeysPerRoute = journeysPerRoute($routeID);
+
+    $journeys = journeysPerRouteByReferrerTime($routeID, $thisReferrer);
+    if (count($journeys) <= 5) {
+      $journeys = journeysPerRouteByReferrer($routeID, $thisReferrer);
+    }
+    if (count($journeys) <= 5) {
+      $journeys = journeysPerRouteByTime($routeID);
+    }
+    if (count($journeys) <= 5) {
+      $journeys = journeysPerRoute($routeID);
+    }
 
     $scores = [];
     $thisUserScore = false;
-    foreach ($journeysPerRoute as $journey) {
+    foreach ($journeys as $journey) {
 
         $jHash = $journey['JourneyHash'];
         $result = journeyScore($jHash, $nid);
