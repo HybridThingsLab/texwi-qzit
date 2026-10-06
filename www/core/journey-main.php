@@ -76,7 +76,7 @@ if ( $shareCode != '' ) {
 if ( $rid != '' ) {
   $JourneyHash = setJourney($rid);
 } /* else {
-  $JourneyHash = setJourney(0,0); // NO ROUTE
+  $JourneyHash = setJourney(-1,0); // NO ROUTE
 } */
 
 /* LOAD EXISTING NODES
@@ -214,7 +214,7 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
 ---------------------------------------------------------------------------- */
 else if (isset($_GET['special']) && $_GET['special'] === 'random-question') {
 
-    $JourneyHash = setJourney(0,0); // THIS JOURNEY IS S0L0 (N0 ROUTE)
+    $JourneyHash = setJourney(-1,0); // THIS JOURNEY IS S0L0 (N0 ROUTE)
     $_SESSION[$JourneyHash] = []; // CLEAR STORED ANSWERS
 
     $randomQID = getSoloQuestion();
@@ -257,7 +257,7 @@ else if (isset($_GET['qid']) &&
     $referrerPath = rtrim(parse_url($referrer, PHP_URL_PATH) ?? '', '/');
     $currentPath = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '', '/');
     if ($referrerPath !== $currentPath) {
-       $JourneyHash = setJourney(0,0); // THIS JOURNEY IS S0L0 (N0 ROUTE)
+       $JourneyHash = setJourney(-1,0); // THIS JOURNEY IS S0L0 (N0 ROUTE)
        $_SESSION[$JourneyHash] = []; // CLEAR STORED ANSWERS
     }
 

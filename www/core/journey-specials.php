@@ -211,7 +211,7 @@ function soloQuestion(int $qid): void {
   global $db;
 
   $nid = $qid; // THIS IS NO NODE -> USE QUESTION ID
-  $JourneyHash = setJourney(0,0); // THIS IS JOURNEY IS S0L0 (N0 ROUTE)
+  $JourneyHash = setJourney(-1,0); // THIS IS JOURNEY IS S0L0 (N0 ROUTE)
 
   // SET START TIME FOR QUESTION (IF NOT SET)
   if (!isset($_SESSION[$JourneyHash]['nodes'][$nid]['StartTime'])) {

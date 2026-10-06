@@ -88,7 +88,7 @@ function getSoloQuestion(): int {
             RAND()
         LIMIT 1
     ");
-    $journeyHash = setJourney(0,0);
+    $journeyHash = setJourney(-1,0);
     $queryQuestions->execute([
         $journeyHash,
         $journeyHash,
@@ -302,7 +302,7 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid,
 
     global $JourneyHash;
     if (empty($JourneyHash)) {
-      $JourneyHash = setJourney(0,0);
+      $JourneyHash = setJourney(-1,0);
     }
 
     $_SESSION[$JourneyHash]['nodes'][$nid]['qid'] = $qid;
@@ -330,7 +330,7 @@ function storeAnswer(PDO $db, int $nid, int $qid, int $aid,
     ");
     $checksolo->execute([$JourneyHash]);
     $routeID = $checksolo->fetchColumn();
-    if ($routeID !== false && (int)$routeID === 0) {
+    if ($routeID !== false && (int)$routeID === -1) {
         $nid = -1;
     }
 
