@@ -526,6 +526,8 @@ table.ranking td.avatar {
 table.ranking td.name {
   width: 35%;
   text-align: left;
+  line-height: 1;
+  white-space: nowrap;
 }
 table.ranking td.score {
   width: 20%;
@@ -657,6 +659,7 @@ main.theend > p+p {
   table.ranking {
     width: calc(100% + 1rem);
     margin-left: -.5rem;
+    font-size: .9rem;
   }
   table.ranking thead {
     top: 70px;

@@ -22,6 +22,23 @@ function listAllUsers(): array {
     $query->execute();
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
+/* RETURN NICKNAME FOR A USER (HASH)
+---------------------------------------------------------------------------- */
+function getNickname(string $uHash): ?string {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT NickName
+        FROM _users
+        WHERE UserHash = ?
+        LIMIT 1
+    ");
+    $query->execute([$uHash]);
+    $nickName = $query->fetchColumn();
+
+    return $nickName !== false ? $nickName : null;
+}
 /* RETURN A LIST OF JOURNEYS FOR A USER HASH
 ---------------------------------------------------------------------------- */
 function journeysPerUser(string $uHash): array {

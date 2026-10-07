@@ -520,6 +520,8 @@ function showScoreboard(int $nid): void {
           $scores[$jHash]['JourneyHash'] = $journey['JourneyHash'];
           $scores[$jHash]['UserHash'] = $journey['UserHash'];
           $scores[$jHash]['StartTime'] = $journey['StartTime'];
+          $scores[$jHash]['NickName'] = getNickname($journey['UserHash'])
+                                        ?? substr(htmlspecialchars($journey['UserHash']),0,12);
           if ($UserHash == $journey['UserHash'] ) {
             $thisUserScore = true;
           }
@@ -570,6 +572,7 @@ function showScoreboard(int $nid): void {
     $step = 1;
     foreach ($scores as $entry) {
 
+       $name = $entry['NickName'];
        $jHash = $entry['JourneyHash'];
        $uHash = $entry['UserHash'];
        $score = number_format($entry['score'],2);
@@ -581,8 +584,6 @@ function showScoreboard(int $nid): void {
        } else {
          $averageTime = number_format($entry['averageTime'],2);
        }
-
-       $name = substr(htmlspecialchars($entry['UserHash']),0,12);
 
        echo '<tr';
      //if ($uHash == $UserHash) {
