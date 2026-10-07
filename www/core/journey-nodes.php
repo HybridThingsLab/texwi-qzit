@@ -230,7 +230,7 @@ function renderQuestion(array $data, int $nid): void
 
     /* PREPARE ANSWER SET
     ------------------------------------------------------------------- */
-    $seed = crc32(json_encode($route)); // 12345; // SET SEED
+    $seed = crc32(json_encode($JourneyHash)); // SET SEED
     mt_srand($seed);
     $right = [];
     $wrong = [];
