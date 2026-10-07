@@ -245,6 +245,7 @@ function loginWithPin(string $pinCode): bool {
     }
 
     session_regenerate_id(true);
+    unset($_SESSION['journeys']);
 
     $_SESSION['PinCode'] = $pinCode;
     $_SESSION['UserHash'] = $user['UserHash'];
