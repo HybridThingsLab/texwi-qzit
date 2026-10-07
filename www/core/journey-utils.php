@@ -220,13 +220,15 @@ function loginWithPin(string $pinCode): bool {
     if ($pinCode === '') {
         return false;
     }
-    if ($pinCode == $_SESSION['PinCode']) {
+    if ($pinCode == ($_SESSION['PinCode'] ?? '')) {
         return true;
     }
 
+    // CURRENT/SESSION USER
+    $currentUserHash = $_SESSION['UserHash'];
+
     // UserKey IS THE FIRST 4 CHARS OF PIN
     $userKey = substr($pinCode, 0, 4);
-
     $query = $db->prepare("
         SELECT
             UserHash,
@@ -240,17 +242,53 @@ function loginWithPin(string $pinCode): bool {
 
     $user = $query->fetch(PDO::FETCH_ASSOC);
 
-    if (!$user) {
-        return false;
-    }
+    if (!$user) { return false;  }
     if (empty($user['PinCodeHash']) ||
         !password_verify($pinCode, $user['PinCodeHash'])) {
         return false;
     }
+    // RESTORED/DATABASE USER
+    $restoredUserHash = $user['UserHash'];
+    // SAME USER
+    if ($currentUserHash === $restoredUserHash) {
+        return true;
+    }
 
+    // MERGE USERS: UPDATE DATABASE
+    //error_log('CURRENT UserHash: ' . $currentUserHash);
+    //error_log('RESTORED UserHash: ' . $restoredUserHash);
+    try {
+        $db->beginTransaction();
+        // MOVE RESPONSES FROM CURRENT USER TO RESTORED USER
+        $query = $db->prepare("
+            UPDATE _journeys
+            SET UserHash = ?
+            WHERE UserHash = ?
+        ");
+        $query->execute([
+            $restoredUserHash,
+            $currentUserHash
+        ]);
+        // DELETE CURRENT / TEMPORARY USER
+        $query = $db->prepare("
+            DELETE FROM _users
+            WHERE UserHash = ?
+        ");
+        $query->execute([
+            $currentUserHash
+        ]);
+        $db->commit();
+    } catch (Throwable $e) {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+        error_log('User merge failed: ' . $e->getMessage());
+        return false;
+    }
+
+    // NEW SESSION ID AFTER SUCCESSFUL LOGIN
     session_regenerate_id(true);
     unset($_SESSION['journeys']);
-
     $_SESSION['PinCode'] = $pinCode;
     $_SESSION['UserHash'] = $user['UserHash'];
     $_SESSION['NickName'] = $user['NickName'];
