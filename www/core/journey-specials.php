@@ -194,8 +194,8 @@ function showDashboard(): void {
       $pinCode = '-';
   }
 
-  echo '<form class="userpin">';
-  echo '    <input type="text" class="pin" name="PinCode" ' .
+  echo '<form class="userpin readonly hide">';
+  echo '    <input type="text" class="pin txtleft" name="PinCode" ' .
        '    value="' .$pinCode . '" readonly onfocus="this.select()">';
   echo '</form>';
   echo '<p class="info">PIN merken um später ';
@@ -240,7 +240,8 @@ function showPinboard(): void {
   echo '    </button>';
   echo '</form>';
 
-  echo '<form class="userpin">';
+  echo '<p class="info txtcenter">Diese PIN merken um später weiterzuspielen</p>';
+  echo '<form class="userpin readonly">';
   echo '    <input type="text" class="pin" name="PinCode" ' .
        '    value="' .$pinCode . '" readonly onfocus="this.select()">';
   echo '</form>';
@@ -250,7 +251,7 @@ function showPinboard(): void {
   echo ' placeholder="' . $pinCode . '"';
   echo '>';
   echo '    <button type="submit" name="action" value="keepon">';
-  echo '        Mit anderer PIN weiterspielen';
+  echo '        Mit anderer PIN weiterspielen!';
   echo '    </button>';
   echo '</form>';
 

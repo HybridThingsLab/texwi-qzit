@@ -107,6 +107,10 @@ img { width: 100%; }
 main ul {
   padding-bottom: .8rem;
 }
+.txtleft { text-align: left !important; }
+.txtcenter { text-align: center !important; }
+.txtright { text-align: right !important; }
+
 /* SHARED BUTTON STYLES
 -------------------------------------------------------- */
 a.button,
@@ -223,7 +227,12 @@ form.userpin + p.info {
 }
 form.userpin + p.info {
   margin-top: .2rem;
-  font-size: .8rem;
+}
+p.info + form.userpin {
+  margin-top: 0;
+}
+main.dashboard p.info {
+  font-size: .7rem;
 }
 main.dashboard.empty form.userpin {
   width: 70%;
@@ -235,6 +244,7 @@ main.dashboard form.userpin button {
   text-align: center;
 }
 main.dashboard form.userpin button {
+  margin-top: .2rem;
   margin-bottom: 2rem;
 }
 main.dashboard form.userpin input {
@@ -242,9 +252,6 @@ main.dashboard form.userpin input {
 }
 main.dashboard form.userpin input.hidden {
   display: none;
-}
-form.userpin + form.userpin {
-  margin-top: 0;
 }
 main.dashboard input.pin {
   text-transform: uppercase;
@@ -256,7 +263,23 @@ main.dashboard input.pin::placeholder {
 main.dashboard input.pin:focus::placeholder {
   color: transparent;
 }
-
+form.userpin.readonly input.pin,
+form.userpin.readonly input.pin:focus {
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  height: auto;
+  margin-top: .2em;
+}
+form.userpin.hide input.pin {
+  height: 2em !important;
+  color: var(--uibase);
+  background-color: var(--uibase);
+}
+form.userpin + form.userpin {
+  margin-top: 1rem;
+}
 main.dashboard .button {
   margin-top: 1rem;
   margin-bottom: 1rem;
