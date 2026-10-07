@@ -221,7 +221,7 @@ main.dashboard.empty {
 }
 main.dashboard form.userpin,
 form.userpin + p.info {
-  width: 90%;
+  width: 100%;
   margin: auto;
   margin-top: 3rem;
 }
