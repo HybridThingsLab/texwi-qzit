@@ -142,8 +142,8 @@ function setUser(): string {
     }
     $pinCode = $UserKey . '-' . $P1 . '-' . $P2;
 
-    // TEMPORARY RANDOM NICKNAME
-    $nickName = 'U-' . random_int(1000, 9999);
+    // RANDOM NICKNAME
+    $nickName = generateName();
 
     // STORE USER
     $query = $db->prepare("
@@ -301,15 +301,7 @@ function setNickName(string $currentNickName): bool {
 
     global $db;
 
-    $nickNames = ['Alex', 'Sam', 'Kim', 'Robin', 'Taylor', 'Jamie', 'Casey', 'Charlie', 'Cameron', 'Jordan', 'Morgan', 'Sascha', 'Janne', 'Mika', 'Noa', 'Luca', 'Niki', 'Toni', 'Jules', 'Lou', 'Riley', 'Avery', 'Dani', 'Elli', 'Emery', 'Jona', 'Marlon', 'Kiran', 'Aris', 'Remy'];
-    // DO NOT SELECT CURRENT NICKNAME AGAIN
-    $availableNames = array_values(
-        array_diff($nickNames, [$currentNickName])
-    );
-    if (empty($availableNames)) {
-        return false;
-    }
-    $nickName = $availableNames[array_rand($availableNames)];
+    $nickName = generateName();
 
     $query = $db->prepare("
         UPDATE _users
@@ -324,6 +316,28 @@ function setNickName(string $currentNickName): bool {
     $_SESSION['NickName'] = $nickName;
 
     return true;
+}
+/*
+---------------------------------------------------------------------------- */
+function generateName(): string {
+
+    static $firstNames = null;
+    static $lastNames = null;
+
+    if ($firstNames === null) {
+        $firstNames = file(
+            __DIR__ . '/../assets/var/firstnames.txt',
+            FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES
+        );
+        $lastNames = file(
+            __DIR__ . '/../assets/var/lastnames.txt',
+            FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES
+        );
+    }
+
+    return $firstNames[array_rand($firstNames)]
+         . ' '
+         . $lastNames[array_rand($lastNames)];
 }
 /*
 ---------------------------------------------------------------------------- */
