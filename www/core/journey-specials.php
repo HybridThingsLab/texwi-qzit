@@ -198,7 +198,7 @@ function showDashboard(): void {
       $pinCode = 'placeholder="PIN"';
   }
 
-  echo '<form method="post" class="userpin">';
+  echo '<form method="post" class="userpin" id="nickname">';
   echo '    <input type="text" name="NickName" ' .
        $nickName . ' readonly>';
   echo '    <button type="submit" name="action" value="setnick">';

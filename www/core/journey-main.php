@@ -128,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
       // CONTINUE TO DASHBOARD
-      header('Location: /show/dashboard');
+      header('Location: /show/dashboard#nickname');
       exit;
     }
 
