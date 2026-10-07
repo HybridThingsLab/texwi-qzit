@@ -4,3 +4,10 @@ roll
 spitz
 knopf
 bund
+faden
+schnur
+schluss
+gurt
+maus
+kette
+halt
