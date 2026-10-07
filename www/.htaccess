@@ -23,6 +23,7 @@ RewriteRule ^another/question/?$ index.php?special=random-question [L,QSA]
 RewriteRule ^all/routes/?$ index.php?special=all-routes [L,QSA]
 RewriteRule ^q/([^/]+)/?$ index.php?special=question&qid=$1 [L,QSA]
 RewriteRule ^show/dashboard/?$ index.php?special=dashboard [L,QSA]
+RewriteRule ^pin/?$ index.php?special=pinboard [L,QSA]
 RewriteRule ^show/([^/]+)/?$ index.php?special=page&page=$1 [L,QSA]
 
 # DOMAIN ROOT -> /index.php?route=index
