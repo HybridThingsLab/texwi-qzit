@@ -220,6 +220,10 @@ function loginWithPin(string $pinCode): bool {
     if ($pinCode === '') {
         return false;
     }
+    if ($pinCode == $_SESSION['PinCode']) {
+        return true;
+    }
+
     // UserKey IS THE FIRST 4 CHARS OF PIN
     $userKey = substr($pinCode, 0, 4);
 
