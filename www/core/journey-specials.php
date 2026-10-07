@@ -15,6 +15,14 @@ function showDashboard(): void {
     echo ' empty">';
     echo '<h1>Noch keine Ergebnisse?!</h1>';
     echo '<a class="button nonext next" href="/another/question">Frage beantworten?!</a>';
+    echo '<form method="post" class="userpin" id="nickname">';
+    echo '    <input class="pin" type="text" name="PinCode" required ';
+    echo ' placeholder="A0DF-GHU2-LI32"';
+    echo '>';
+    echo '    <button type="submit" name="action" value="keepon">';
+    echo '        Ich habe eine PIN!';
+    echo '    </button>';
+    echo '</form>';
     echo '</main>';
     return;
   }
@@ -179,6 +187,33 @@ function showDashboard(): void {
     echo '</div>';
   }
 
+  $pinCode = '';
+  if (isset($_SESSION['PinCode'])) {
+      $pinCode = htmlspecialchars($_SESSION['PinCode'], ENT_QUOTES, 'UTF-8');
+  } else {
+      $pinCode = '-';
+  }
+
+  echo '<form class="userpin">';
+  echo '    <input type="text" class="pin" name="PinCode" ' .
+       '    value="' .$pinCode . '" readonly onfocus="this.select()">';
+  echo '</form>';
+  echo '<p class="info">PIN merken um später ';
+  echo '<a href="/pin">weiterzuspielen</a></p>';
+
+  echo '</main>';
+}
+/* ========================================================================= */
+/* SHOW PIN BOARD
+============================================================================ */
+function showPinboard(): void {
+
+  setUser(); // IF COMING DIRECTLY VIA /pin
+
+  echo '</head>' . "\n";
+  echo '<body>' . "\n";
+  echo '<main class="dashboard pinboard">';
+
   $nickName = '';
   if (isset($_SESSION['NickName'])) {
       $nickName =
@@ -190,24 +225,32 @@ function showDashboard(): void {
   }
   $pinCode = '';
   if (isset($_SESSION['PinCode'])) {
-      $pinCode =
-          'value="' .
-          htmlspecialchars($_SESSION['PinCode'], ENT_QUOTES, 'UTF-8') .
-          '"';
+      $pinCode = htmlspecialchars($_SESSION['PinCode'], ENT_QUOTES, 'UTF-8');
   } else {
-      $pinCode = 'placeholder="PIN"';
+      $pinCode = 'A0DF-GHU2-LI32';
   }
 
-  echo '<form method="post" class="userpin" id="nickname">';
+  echo '<form method="post" class="userpin">';
   echo '    <input type="text" name="NickName" ' .
        $nickName . ' readonly>';
+  echo '    <input type="text" name="PinCode" class="hidden" ';
+  echo ' value="' . $pinCode . '">';
   echo '    <button type="submit" name="action" value="setnick">';
   echo '        Namen ändern';
   echo '    </button>';
-  echo '    <input type="text" name="PinCode" ' .
-       $pinCode . ' required>';
+  echo '</form>';
+
+  echo '<form class="userpin">';
+  echo '    <input type="text" class="pin" name="PinCode" ' .
+       '    value="' .$pinCode . '" readonly onfocus="this.select()">';
+  echo '</form>';
+
+  echo '<form method="post" class="userpin">';
+  echo '    <input class="pin" type="text" name="PinCode" required ';
+  echo ' placeholder="' . $pinCode . '"';
+  echo '>';
   echo '    <button type="submit" name="action" value="keepon">';
-  echo '        Mit dieser PIN weitermachen';
+  echo '        Mit anderer PIN weiterspielen';
   echo '    </button>';
   echo '</form>';
 

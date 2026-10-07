@@ -128,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
       // CONTINUE TO DASHBOARD
-      header('Location: /show/dashboard#nickname');
+      header('Location: /pin');
       exit;
     }
 
@@ -262,10 +262,15 @@ if (isset($_GET['special']) && $_GET['special'] === 'all-routes') {
     echo '<body>';
     echo '<h1>LIST ALL ROUTES</h1>';
 }
-/* SHOW DASHBOARD (INCLUDES SET USER NAME)
+/* SHOW DASHBOARD
 ..-------------------------------------------------------------------------- */
 else if (isset($_GET['special']) && $_GET['special'] === 'dashboard') {
   showDashboard();
+}
+/* SHOW PINBOARD (SET PIN/NICKNAME)
+..-------------------------------------------------------------------------- */
+else if (isset($_GET['special']) && $_GET['special'] === 'pinboard') {
+  showPinboard();
 }
 /* SHOW SOLO QUESTION
 ..-------------------------------------------------------------------------- */

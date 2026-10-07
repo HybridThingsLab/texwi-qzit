@@ -215,6 +215,48 @@ div.logos img {
 main.dashboard.empty {
   text-align: center;
 }
+main.dashboard form.userpin,
+form.userpin + p.info {
+  width: 90%;
+  margin: auto;
+  margin-top: 3rem;
+}
+form.userpin + p.info {
+  margin-top: .2rem;
+  font-size: .8rem;
+}
+main.dashboard.empty form.userpin {
+  width: 70%;
+  margin-top: 1rem;
+}
+main.dashboard form.userpin input,
+main.dashboard form.userpin button {
+  padding-left: 0;
+  text-align: center;
+}
+main.dashboard form.userpin button {
+  margin-bottom: 2rem;
+}
+main.dashboard form.userpin input {
+  font-size: 1.2rem;
+}
+main.dashboard form.userpin input.hidden {
+  display: none;
+}
+form.userpin + form.userpin {
+  margin-top: 0;
+}
+main.dashboard input.pin {
+  text-transform: uppercase;
+}
+main.dashboard input.pin::placeholder {
+  color: #999;
+  opacity: 1;
+}
+main.dashboard input.pin:focus::placeholder {
+  color: transparent;
+}
+
 main.dashboard .button {
   margin-top: 1rem;
   margin-bottom: 1rem;
@@ -232,9 +274,6 @@ main.dashboard ul.stats {
 }
 main.dashboard ul.stats li {
   margin-bottom: .8em;
-}
-form.userpin {
-  display: none;
 }
 p.colorbox.stats {
   background-color: var(--primary);
