@@ -145,12 +145,29 @@ function setUser(): string {
     // RANDOM NICKNAME
     $nickName = generateName();
 
+    // REFERRER WITHOUT QUERY STRING OR FRAGMENT
+    $referrer = $_SERVER['HTTP_REFERER'] ?? null;
+    if ($referrer) {
+        $referrer = strtok($referrer, '?#');
+    }
+    // LANDING PAGE WITHOUT QUERY STRING OR FRAGMENT
+    $requestUri = $_SERVER['REQUEST_URI'] ?? '/';
+    $LandingPage = parse_url($requestUri, PHP_URL_PATH) ?: '/';
+
+    // GET/SET TRACKING PARAMETERS
+    $utmParams = $_SESSION['UTMParams'] ?? [];
+    $utmJson = !empty($utmParams)
+        ? json_encode($utmParams, JSON_THROW_ON_ERROR)
+        : null;
+    $TrafficSource = $utmParams['utm_source'] ?? null;
+
     // STORE USER
     $query = $db->prepare("
         INSERT INTO _users
-            (UserHash, UserKey, NickName, PinCodeHash, IP, Referrer)
+            (UserHash, UserKey, NickName, PinCodeHash,
+             IP, Referrer, TrafficSource, LandingPage, UTMParams)
         VALUES
-            (?, ?, ?, ?, ?, ?)
+            (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ");
 
     $query->execute([
@@ -159,7 +176,10 @@ function setUser(): string {
         $nickName,
         password_hash($pinCode, PASSWORD_DEFAULT),
         $clientIP,
-        $_SERVER['HTTP_REFERER'] ?? null
+        $referrer,
+        $TrafficSource,
+        $LandingPage,
+        $utmJson
     ]);
 
     // KEEP PLAINTEXT PIN TO DISPLAY
@@ -539,6 +559,62 @@ function getUserResponses(string $UserHash): array {
     $query->execute([$UserHash]);
 
     return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+/*
+---------------------------------------------------------------------------- */
+function cleanTrackingUrl(): void {
+
+    // DO CLEAN ONLY FOR GET
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
+        return;
+    }
+    $requestUri = $_SERVER['REQUEST_URI'] ?? '/';
+    $path = parse_url($requestUri, PHP_URL_PATH) ?: '/';
+    // TRACKING PARAMETERS TO RETAIN IN THE DATABASE
+    $trackingKeys = [
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_term',
+        'utm_content',
+        'utm_id',
+        'utm_source_platform',
+        'utm_creative_format',
+        'utm_marketing_tactic',
+        'fbclid',
+        'gclid',
+        'gbraid',
+        'wbraid',
+        'msclkid',
+        'ttclid',
+        'li_fat_id',
+        'twclid',
+        'yclid'
+    ];
+    // CAPTURE TRACKING PARAMETERS BEFORE CLEANING THE URL
+    $trackingParams = array_intersect_key(
+        $_GET,
+        array_flip($trackingKeys)
+    );
+    if (!empty($trackingParams)) {
+        $_SESSION['UTMParams'] = array_merge(
+            $_SESSION['UTMParams'] ?? [],
+            $trackingParams
+        );
+    }
+    /*  CLEAN URL AND REDIRECT IF NECESSARY
+    --------------------------------------- */
+    if (!empty($trackingParams)) {
+        $_SESSION['UTMParams'] = array_merge(
+            $_SESSION['UTMParams'] ?? [],
+            $trackingParams
+        );
+        // Remove all query parameters from the browser URL.
+        if (parse_url($requestUri, PHP_URL_QUERY) !== null) {
+            header('Location: ' . $path, true, 302);
+            exit;
+        }
+    }
 }
 /*
 ---------------------------------------------------------------------------- */

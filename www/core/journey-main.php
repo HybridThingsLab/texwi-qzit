@@ -5,13 +5,17 @@ require __DIR__ . '/journey-nodes.php';
 require __DIR__ . '/journey-specials.php';
 require __DIR__ . '/stat-utils.php';
 
-/* SET DEFAULTS/FALLBACKS
+/* STORE (SESSION) PARAMETERS AND CLEAN URL
 ---------------------------------------------------------------------------- */
-$shareCode = ''; $routeUrl = ''; $nodeUrl = '';
+cleanTrackingUrl();
 
 /* SET USER AT THE VERY BEGINNING
 ---------------------------------------------------------------------------- */
 setUser();
+
+/* SET DEFAULTS/FALLBACKS
+---------------------------------------------------------------------------- */
+$shareCode = ''; $routeUrl = ''; $nodeUrl = '';
 
 /* CHECK/SET NODE (NUMBER)
 ---------------------------------------------------------------------------- */
