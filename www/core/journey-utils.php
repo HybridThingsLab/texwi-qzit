@@ -185,6 +185,9 @@ function setUser(): string {
         $utmJson
     ]);
 
+    // UNSET TRACKING PARAMETERS TO ONLY STORE THEM ONCE
+    unset($_SESSION['UTMParams']);
+
     // KEEP PLAINTEXT PIN TO DISPLAY
     $_SESSION['PinCode'] = $pinCode;
     $_SESSION['UserHash'] = $UserHash;
@@ -418,6 +421,9 @@ function setJourney(int $routeID, string $seed = ''): string {
         $_SERVER['HTTP_REFERER'] ?? '',
         $utmJson
     ]);
+
+    // UNSET TRACKING PARAMETERS TO ONLY STORE THEM ONCE
+    unset($_SESSION['UTMParams']);
 
     // SAVE IN SESSION DATA
     $_SESSION['journeys'][$routeID] = [
