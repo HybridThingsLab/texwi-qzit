@@ -399,19 +399,26 @@ function setJourney(int $routeID, string $seed = ''): string {
     $startDateTime = new DateTimeImmutable('now',
                           new DateTimeZone('Europe/Berlin'));
 
+    // GET/SET TRACKING PARAMETERS
+    $utmParams = $_SESSION['UTMParams'] ?? [];
+    $utmJson = !empty($utmParams)
+        ? json_encode($utmParams, JSON_THROW_ON_ERROR)
+        : null;
+
     // SAVE IN DATABASE
     $query = $db->prepare("
         INSERT INTO _journeys
-            (JourneyHash, UserHash, RouteID, StartTime, Referrer)
+            (JourneyHash, UserHash, RouteID, StartTime, Referrer, UTMParams)
         VALUES
-            (?, ?, ?, ?, ?)
+            (?, ?, ?, ?, ?, ?)
     ");
     $query->execute([
         $JourneyHash,
         $UserHash,
         $routeID,
         $startDateTime->format('Y-m-d H:i:s.u'),
-        $_SERVER['HTTP_REFERER'] ?? ''
+        $_SERVER['HTTP_REFERER'] ?? '',
+        $utmJson
     ]);
 
     // SAVE IN SESSION DATA
@@ -618,7 +625,7 @@ function cleanTrackingUrl(): void {
             $_SESSION['UTMParams'] ?? [],
             $trackingParams
         );
-        // Remove all query parameters from the browser URL.
+        // REMOVE ALL QUERY PARAMETERS FROM THE BROWSER URL
         if (parse_url($requestUri, PHP_URL_QUERY) !== null) {
             header('Location: ' . $path, true, 302);
             exit;
