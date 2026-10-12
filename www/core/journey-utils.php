@@ -164,15 +164,14 @@ function setUser(): string {
     $utmJson = !empty($utmParams)
         ? json_encode($utmParams, JSON_THROW_ON_ERROR)
         : null;
-    $TrafficSource = $utmParams['utm_source'] ?? null;
 
     // STORE USER
     $query = $db->prepare("
         INSERT INTO _users
             (UserHash, UserKey, NickName, PinCodeHash,
-             IP, Referrer, TrafficSource, LandingPage, UTMParams)
+             IP, Referrer, LandingPage, UTMParams)
         VALUES
-            (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (?, ?, ?, ?, ?, ?, ?, ?)
     ");
 
     $query->execute([
@@ -182,7 +181,6 @@ function setUser(): string {
         password_hash($pinCode, PASSWORD_DEFAULT),
         $clientIP,
         $referrer,
-        $TrafficSource,
         $LandingPage,
         $utmJson
     ]);
