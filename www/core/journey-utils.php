@@ -101,6 +101,11 @@ function getSoloQuestion(): int {
 ---------------------------------------------------------------------------- */
 function setUser(): string {
 
+    // SKIP USER STORAGE FOR HEAD REQUESTS (E.G. LINK PREVIEWS)
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'HEAD') {
+        return '00000000000000000000000000000000';
+    }
+
     global $db;
 
     if (isset($_SESSION['UserHash'])) {
@@ -366,6 +371,10 @@ function setJourney(int $routeID, string $seed = ''): string {
     global $db;
 
     $UserHash = setUser();
+    // SKIP JOURNEY STORAGE FOR HEAD/NON-USER REQUESTS
+    if ($UserHash === '00000000000000000000000000000000') {
+        return '00000000000000000000000000000000';
+    }
 
     /* UNFINISHED JOURNEY FOR THIS ROUTE EXISTS
     ----------------------------------------------------------------- */
