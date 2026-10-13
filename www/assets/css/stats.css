@@ -6,6 +6,7 @@
 }
 body {
  background: #ffffff;
+ padding: 1rem;
 }
 /* ===================================================== */
 /* TABLE
@@ -16,7 +17,7 @@ table {
 thead th {
   position: sticky;
   top: 0;
-  height: 10vh;
+  height: 5vh;
   background: var(--primary-light);
   z-index: 1;
 }
@@ -30,6 +31,17 @@ td {
   padding-left: .5em;
   padding-right: .5em;
   border-bottom: 1px solid #000000;
+}
+tr td:first-of-type {
+  padding-left: 0;
+}
+tr:target td,
+tr:target td * {
+  color: #ffffff !important;
+}
+tr:target td {
+  background-color: var(--uibase);
+  border-bottom: 1px solid var(--primary);
 }
 td.limit,
 table ul.limit li {

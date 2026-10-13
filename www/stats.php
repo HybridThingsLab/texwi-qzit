@@ -58,7 +58,7 @@ if (isset($_GET['users'])) {
          $createdAt = date('Y-m-d H:i:s',strtotime($user['CreatedAt']));
          $createdAtDate = date('Y-m-d',strtotime($user['CreatedAt']));
          $createdAtTime = date('H:i:s',strtotime($user['CreatedAt']));
-         echo '<tr>';
+         echo '<tr id="' . $uHash . '">';
          echo '<td class="limit">'
                      . '<a href="/stats/u/'
                      . $uHash
@@ -100,7 +100,9 @@ if (isset($_GET['uhash']) &&
     !isset($_GET['solo'])) {
 
     $uHash = $_GET['uhash'];
-    echo '<h1>PRINT A LIST OF JOURNEYS PER USER HASH</h1>';
+    echo '<h1>PRINT A LIST OF JOURNEYS PER ';
+    echo '<a href="/stats/u/all#' . $uHash . '">USER</a>';
+    echo '</h1>';
     $journeys = journeysPerUser($uHash);
     echo '<table id="table2sort" class="journeys">' . "\n";
     echo '<thead>';
