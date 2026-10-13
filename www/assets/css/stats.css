@@ -1,13 +1,18 @@
 /* ===================================================== */
 /* BASIC/GLOBAL STUFF
 ======================================================== */
+:root {
+  font-size: 16px;
+}
 body {
  background: #ffffff;
 }
-
 /* ===================================================== */
 /* TABLE
 ======================================================== */
+table {
+  width: 100%;
+}
 thead th {
   position: sticky;
   top: 0;
@@ -26,6 +31,13 @@ td {
   padding-right: .5em;
   border-bottom: 1px solid #000000;
 }
+td.limit,
+table ul.limit li {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 tbody tr.group {
   background: #ffd5d5;
 }
@@ -36,5 +48,4 @@ table ul {
   margin: 0;
   padding: 0 1em;
 }
-
 /* ===================================================== */

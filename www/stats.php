@@ -59,7 +59,7 @@ if (isset($_GET['users'])) {
          $createdAtDate = date('Y-m-d',strtotime($user['CreatedAt']));
          $createdAtTime = date('H:i:s',strtotime($user['CreatedAt']));
          echo '<tr>';
-         echo '<td>'
+         echo '<td class="limit">'
                      . '<a href="/stats/u/'
                      . $uHash
                      . '">'
@@ -68,12 +68,14 @@ if (isset($_GET['users'])) {
               '</td>';
          echo '<td>' . $createdAtDate       . '</td>';
          echo '<td>' . $createdAtTime       . '</td>';
-         echo '<td>' . $user['LandingPage'] . '</td>';
-         echo '<td>' . $user['Referrer']    . '</td>';
+         echo '<td title="' . $user['LandingPage'] . '"';
+         echo ' class="limit">' . $user['LandingPage'] . '</td>';
+         echo '<td title="' . $user['Referrer'] . '"';
+         echo ' class="limit">' . $user['Referrer']    . '</td>';
          echo '<td>';
          $utmParams = json_decode($user['UTMParams'], true);
          if (is_array($utmParams)) {
-             echo '<ul>';
+             echo '<ul class="limit">';
              foreach ($utmParams as $key => $value) {
                 echo '<li>';
                 echo htmlspecialchars($key);
