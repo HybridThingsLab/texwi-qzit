@@ -12,6 +12,19 @@ require __DIR__ . '/core/db.php';
 require __DIR__ . '/core/stat-utils.php';
 
 /* ========================================================================= */
+/* HTML HEAD
+============================================================================ */
+?>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/assets/css/base.css" />
+</head>
+<body>
+<?php
+/* ========================================================================= */
 /* DECIDE + DO WHAT TO DO
 ============================================================================ */
 
@@ -71,8 +84,6 @@ if (isset($_GET['users'])) {
     }
     echo '</tbody>' , "\n";
     echo '</table>';
-
-    exit;
 }
 
 /* PRINT A LIST OF JOURNEYS PER USER HASH
@@ -105,7 +116,6 @@ if (isset($_GET['uhash']) &&
       echo '<li><a href="/stats/u/' . $uHash . '/solo">solo questions</a></li>';
       echo '</ul>';
     }
-    exit;
 }
 
 /* PRINT A LIST OF RESPONSES PER JOURNEY
@@ -126,7 +136,6 @@ if (isset($_GET['jhash']) &&
        echo '</li>';
     }
     echo '</ul>';
-    exit;
 }
 
 /* PRINT A LIST OF RESPONSES FOR SOLO QUESTIONS
@@ -148,7 +157,13 @@ if (isset($_GET['uhash']) &&
        echo '</li>';
     }
     echo '</ul>';
-    exit;
 }
 
 /* ------------------------------------------------------------------------- */
+/* ========================================================================= */
+/* HTML HEAD
+============================================================================ */
+?>
+
+</body>
+</html>
