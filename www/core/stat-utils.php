@@ -129,7 +129,7 @@ function responsesForSoloQuestions(string $uHash): array {
             ON qaf.questionID = r.QuestionID
            AND qaf.answerID = r.AnswerID
         WHERE j.UserHash = ?
-          AND j.RouteID = 0
+          AND j.RouteID = -1
         ORDER BY r.RID ASC
     ");
 
