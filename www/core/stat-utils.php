@@ -54,9 +54,14 @@ function journeysPerUser(string $uHash): array {
             UserHash,
             RouteID,
             Referrer
-        FROM _journeys
+        FROM _journeys j
         WHERE UserHash = ?
           AND RouteID <> 0
+          AND EXISTS (
+              SELECT 1
+              FROM _responses r
+              WHERE r.JourneyHash = j.JourneyHash
+          )
         ORDER BY JID DESC
     ");
     $query->execute([$uHash]);
