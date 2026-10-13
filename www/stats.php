@@ -177,14 +177,20 @@ function sortTable(col) {
   const rows = [...tbody.rows];
   const ascending = table.dataset.col != col ||
                     table.dataset.order != "asc";
-
   rows.sort((a, b) => {
     const x = a.cells[col].textContent.trim();
     const y = b.cells[col].textContent.trim();
-
-    return !isNaN(x) && !isNaN(y)
-      ? (Number(x) - Number(y)) * (ascending ? 1 : -1)
-      : x.localeCompare(y) * (ascending ? 1 : -1);
+    const primary = !isNaN(x) && !isNaN(y)
+      ? Number(x) - Number(y)
+      : x.localeCompare(y);
+    if (primary !== 0) {
+      return primary * (ascending ? 1 : -1);
+    }
+    const dateCompare = a.cells[1].textContent.trim()
+      .localeCompare(b.cells[1].textContent.trim());
+    if (dateCompare !== 1) return dateCompare;
+    return a.cells[2].textContent.trim()
+      .localeCompare(b.cells[2].textContent.trim());
   });
   rows.forEach(row => tbody.appendChild(row));
   table.dataset.col = col;
