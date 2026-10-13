@@ -49,20 +49,24 @@ function journeysPerUser(string $uHash): array {
 
     $query = $db->prepare("
         SELECT
-            JID,
-            JourneyHash,
-            UserHash,
-            RouteID,
-            Referrer
+            j.JID,
+            j.JourneyHash,
+            j.UserHash,
+            j.RouteID,
+            j.StartTime,
+            rt.routeName,
+            j.Referrer
         FROM _journeys j
-        WHERE UserHash = ?
-          AND RouteID <> -1
+        LEFT JOIN routes rt
+            ON rt.RID = j.RouteID
+        WHERE j.UserHash = ?
+          AND j.RouteID <> -1
           AND EXISTS (
               SELECT 1
               FROM _responses r
               WHERE r.JourneyHash = j.JourneyHash
           )
-        ORDER BY JID DESC
+        ORDER BY j.JID ASC
     ");
     $query->execute([$uHash]);
     return $query->fetchAll(PDO::FETCH_ASSOC);

@@ -102,26 +102,38 @@ if (isset($_GET['uhash']) &&
     $uHash = $_GET['uhash'];
     echo '<h1>PRINT A LIST OF JOURNEYS PER USER HASH</h1>';
     $journeys = journeysPerUser($uHash);
-    echo '<ul>';
+    echo '<table id="table2sort" class="journeys">' . "\n";
+    echo '<thead>';
+    echo '<tr>';
+    echo '<th>Route</th>';
+    echo '<th>Start Time</th>';
+    echo '<th>Referrer</th>';
+    echo '</tr>';
+    echo '</thead>' . "\n";
+    echo '<tbody>'  . "\n";
     foreach ($journeys as $journey) {
-       echo '<li>';
-       echo '<span>JourneyHash: '
-                   . '<a href="/stats/j/'
-                   . $journey['JourneyHash']
-                   . '">'
-                   . $journey['JourneyHash']
-                   . '</a>' .
-            '</span> | ';
-       echo '<span>RouteID: '  . $journey['RouteID'] . '</span> | ';
-       echo '<span>Referrer: ' . $journey['Referrer'] . '</span>';
-       echo '</li>';
+
+       $startTime = !empty($journey['StartTime'])
+           ? date('Y-m-d H:i:s', strtotime($journey['StartTime']))
+           : '';
+       echo '<tr>';
+       echo '<td>'
+                 . '<a href="/stats/j/'
+                 . $journey['JourneyHash']
+                 . '">'
+                 . $journey['routeName']
+                 . '</a>' .
+            '</td>';
+       echo '<td>' . $startTime . '</td>';
+       echo '<td>' . $journey['Referrer'] . '</td>';
+       echo '</tr>';
     }
-    echo '</ul>';
+    echo '</tbody>' , "\n";
+    echo '</table>';
+
 
     if (!empty(responsesForSoloQuestions($uHash))) {
-      echo '<ul>';
-      echo '<li><a href="/stats/u/' . $uHash . '/solo">solo questions</a></li>';
-      echo '</ul>';
+      echo '<p><a href="/stats/u/' . $uHash . '/solo">solo questions</a></p>';
     }
 }
 
