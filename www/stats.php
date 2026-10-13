@@ -21,6 +21,7 @@ require __DIR__ . '/core/stat-utils.php';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/stats.css" />
 </head>
 <body>
 <?php
@@ -35,14 +36,14 @@ if (isset($_GET['users'])) {
     echo '<h1>PRINT A LIST OF ALL USERS</h1>';
     $users = listAllUsers();
 
-    echo '<table border="1">' . "\n";
+    echo '<table id="table2sort" border="1">' . "\n";
     echo '<thead>';
     echo '<tr>';
-    echo '<th>User</th>';
-    echo '<th>Created At</th>';
-    echo '<th>Landing Page</th>';
-    echo '<th>Refererrer</th>';
-    echo '<th>URL Parameters</th>';
+    echo '<th onclick="sortTable(0)">User ↕</th>';
+    echo '<th onclick="sortTable(1)">Created At ↕</th>';
+    echo '<th onclick="sortTable(2)">Landing Page ↕</th>';
+    echo '<th onclick="sortTable(3)">Referrer ↕</th>';
+    echo '<th onclick="sortTable(4)">URL Parameters ↕</th>';
     echo '</tr>';
     echo '</thead>' . "\n";
     echo '<tbody>'  . "\n";
@@ -165,5 +166,27 @@ if (isset($_GET['uhash']) &&
 ============================================================================ */
 ?>
 
+<script>
+function sortTable(col) {
+  const table = document.getElementById("table2sort");
+  const tbody = table.tBodies[0];
+  const rows = [...tbody.rows];
+  const ascending = table.dataset.col != col ||
+                    table.dataset.order != "asc";
+
+  rows.sort((a, b) => {
+    const x = a.cells[col].textContent.trim();
+    const y = b.cells[col].textContent.trim();
+
+    return !isNaN(x) && !isNaN(y)
+      ? (Number(x) - Number(y)) * (ascending ? 1 : -1)
+      : x.localeCompare(y) * (ascending ? 1 : -1);
+  });
+
+  rows.forEach(row => tbody.appendChild(row));
+  table.dataset.col = col;
+  table.dataset.order = ascending ? "asc" : "desc";
+}
+</script>
 </body>
 </html>
