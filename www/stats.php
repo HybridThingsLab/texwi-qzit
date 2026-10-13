@@ -40,10 +40,11 @@ if (isset($_GET['users'])) {
     echo '<thead>';
     echo '<tr>';
     echo '<th onclick="sortTable(0)">User ↕</th>';
-    echo '<th onclick="sortTable(1)">Created At ↕</th>';
-    echo '<th onclick="sortTable(2)">Landing Page ↕</th>';
-    echo '<th onclick="sortTable(3)">Referrer ↕</th>';
-    echo '<th onclick="sortTable(4)">URL Parameters ↕</th>';
+    echo '<th onclick="sortTable(1)">Date ↕</th>';
+    echo '<th onclick="sortTable(2)">Time ↕</th>';
+    echo '<th onclick="sortTable(3)">Landing Page ↕</th>';
+    echo '<th onclick="sortTable(4)">Referrer ↕</th>';
+    echo '<th onclick="sortTable(5)">URL Parameters ↕</th>';
     echo '</tr>';
     echo '</thead>' . "\n";
     echo '<tbody>'  . "\n";
@@ -55,6 +56,8 @@ if (isset($_GET['users'])) {
             !empty(responsesForSoloQuestions($uHash)) ) {
 
          $createdAt = date('Y-m-d H:i:s',strtotime($user['CreatedAt']));
+         $createdAtDate = date('Y-m-d',strtotime($user['CreatedAt']));
+         $createdAtTime = date('H:i:s',strtotime($user['CreatedAt']));
          echo '<tr>';
          echo '<td>'
                      . '<a href="/stats/u/'
@@ -63,7 +66,8 @@ if (isset($_GET['users'])) {
                      . $uHash
                      . '</a>' .
               '</td>';
-         echo '<td>' . $createdAt           . '</td>';
+         echo '<td>' . $createdAtDate       . '</td>';
+         echo '<td>' . $createdAtTime       . '</td>';
          echo '<td>' . $user['LandingPage'] . '</td>';
          echo '<td>' . $user['Referrer']    . '</td>';
          echo '<td>';
