@@ -15,6 +15,8 @@ function listAllUsers(): array {
             UID,
             UserHash,
             Referrer,
+            LandingPage,
+            UTMParams,
             CreatedAt
         FROM _users
         ORDER BY CreatedAt ASC

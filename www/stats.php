@@ -21,26 +21,56 @@ if (isset($_GET['users'])) {
 
     echo '<h1>PRINT A LIST OF ALL USERS</h1>';
     $users = listAllUsers();
-    echo '<ul>';
+
+    echo '<table border="1">' . "\n";
+    echo '<thead>';
+    echo '<tr>';
+    echo '<th>User</th>';
+    echo '<th>Created At</th>';
+    echo '<th>Landing Page</th>';
+    echo '<th>Refererrer</th>';
+    echo '<th>URL Parameters</th>';
+    echo '</tr>';
+    echo '</thead>' . "\n";
+    echo '<tbody>'  . "\n";
     foreach ($users as $user) {
 
        $uHash = $user['UserHash'];
+
        if ( !empty(journeysPerUser($uHash)) ||
             !empty(responsesForSoloQuestions($uHash)) ) {
-         echo '<li>';
-         echo '<span>UserHash: '
+
+         $createdAt = date('Y-m-d H:i:s',strtotime($user['CreatedAt']));
+         echo '<tr>';
+         echo '<td>'
                      . '<a href="/stats/u/'
                      . $uHash
                      . '">'
                      . $uHash
                      . '</a>' .
-              '</span> | ';
-         echo '<span>CreatedAt: '  . $user['CreatedAt'] . '</span> | ';
-         echo '<span>Referrer: '   . $user['Referrer'] . '</span>';
-         echo '</li>';
+              '</td>';
+         echo '<td>' . $createdAt           . '</td>';
+         echo '<td>' . $user['LandingPage'] . '</td>';
+         echo '<td>' . $user['Referrer']    . '</td>';
+         echo '<td>';
+         $utmParams = json_decode($user['UTMParams'], true);
+         if (is_array($utmParams)) {
+             echo '<ul>';
+             foreach ($utmParams as $key => $value) {
+                echo '<li>';
+                echo htmlspecialchars($key);
+                echo ': ';
+                echo htmlspecialchars($value);
+                echo '</li>';
+             }
+             echo '</ul>';
+         }
+         echo '</td>';
+         echo '</tr>' . "\n";
        }
     }
-    echo '</ul>';
+    echo '</tbody>' , "\n";
+    echo '</table>';
 
     exit;
 }
