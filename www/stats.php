@@ -41,7 +41,7 @@ if (isset($_GET['users'])) {
     echo '<tr>';
     echo '<th onclick="sortTable(0)" class="sort">User ↕</th>';
     echo '<th onclick="sortTable(1)" class="sort">Date ↕</th>';
-    echo '<th>Time ↕</th>';
+    echo '<th>Time</th>';
     echo '<th onclick="sortTable(3)" class="sort">Landing Page ↕</th>';
     echo '<th onclick="sortTable(4)" class="sort">Referrer ↕</th>';
     echo '<th onclick="sortTable(5)" class="sort">URL Parameters ↕</th>';
@@ -220,6 +220,13 @@ function sortTable(col) {
     });
   } else {
     groupRows(table, col);
+  }
+  if (location.hash) {
+    document.getElementById(decodeURIComponent(location.hash.slice(1)))
+      ?.scrollIntoView({
+        behavior: "instant",
+        block: "start"
+      });
   }
 }
 

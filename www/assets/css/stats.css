@@ -35,6 +35,9 @@ td {
 tr td:first-of-type {
   padding-left: 0;
 }
+tr:target {
+  scroll-margin-top: 10vh;
+}
 tr:target td,
 tr:target td * {
   color: #ffffff !important;
