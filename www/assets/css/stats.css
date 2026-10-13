@@ -1,6 +1,9 @@
 /* ===================================================== */
 /* BASIC/GLOBAL STUFF
 ======================================================== */
+body {
+ background: #ffffff;
+}
 
 /* ===================================================== */
 /* TABLE
@@ -8,8 +11,25 @@
 thead th {
   position: sticky;
   top: 0;
-  background: white;
+  height: 10vh;
+  background: var(--primary-light);
   z-index: 1;
+}
+thead th.sorted {
+  color: #ff0000;
+}
+td {
+  border-bottom: 1px solid #000000;
+}
+tbody tr.group {
+  background: #ffd5d5;
+}
+tbody tr.group-first td {
+  border-top: 5vh solid #ffffff;
+}
+table ul {
+  margin: 0;
+  padding: 0 1em;
 }
 
 /* ===================================================== */

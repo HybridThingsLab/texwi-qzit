@@ -36,7 +36,7 @@ if (isset($_GET['users'])) {
     echo '<h1>PRINT A LIST OF ALL USERS</h1>';
     $users = listAllUsers();
 
-    echo '<table id="table2sort" border="1">' . "\n";
+    echo '<table id="table2sort">' . "\n";
     echo '<thead>';
     echo '<tr>';
     echo '<th onclick="sortTable(0)">User ↕</th>';
@@ -186,10 +186,31 @@ function sortTable(col) {
       ? (Number(x) - Number(y)) * (ascending ? 1 : -1)
       : x.localeCompare(y) * (ascending ? 1 : -1);
   });
-
   rows.forEach(row => tbody.appendChild(row));
   table.dataset.col = col;
   table.dataset.order = ascending ? "asc" : "desc";
+  table.querySelectorAll("th").forEach((th, i) => {
+    th.classList.toggle("sorted", i === col);
+  });
+  groupRows(table, col);
+}
+
+function groupRows(table, col) {
+  let previous;
+  let alternate = false;
+
+  [...table.tBodies[0].rows].forEach((row, i) => {
+    const value = row.cells[col].textContent.trim();
+    const isGroupStart = i === 0 || value !== previous;
+
+    if (isGroupStart) {
+      alternate = !alternate;
+    }
+    row.classList.toggle("group", alternate);
+    row.classList.toggle("group-first", isGroupStart);
+
+    previous = value;
+  });
 }
 </script>
 </body>
