@@ -56,7 +56,7 @@ function journeysPerUser(string $uHash): array {
             Referrer
         FROM _journeys j
         WHERE UserHash = ?
-          AND RouteID <> 0
+          AND RouteID <> -1
           AND EXISTS (
               SELECT 1
               FROM _responses r
