@@ -22,6 +22,8 @@ th.sorted {
   color: #ff0000;
 }
 td {
+  padding-left: .5em;
+  padding-right: .5em;
   border-bottom: 1px solid #000000;
 }
 tbody tr.group {
