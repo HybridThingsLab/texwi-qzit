@@ -39,12 +39,12 @@ if (isset($_GET['users'])) {
     echo '<table id="table2sort">' . "\n";
     echo '<thead>';
     echo '<tr>';
-    echo '<th onclick="sortTable(0)">User ↕</th>';
-    echo '<th onclick="sortTable(1)">Date ↕</th>';
-    echo '<th onclick="sortTable(2)">Time ↕</th>';
-    echo '<th onclick="sortTable(3)">Landing Page ↕</th>';
-    echo '<th onclick="sortTable(4)">Referrer ↕</th>';
-    echo '<th onclick="sortTable(5)">URL Parameters ↕</th>';
+    echo '<th onclick="sortTable(0)" class="sort">User ↕</th>';
+    echo '<th onclick="sortTable(1)" class="sort">Date ↕</th>';
+    echo '<th>Time ↕</th>';
+    echo '<th onclick="sortTable(3)" class="sort">Landing Page ↕</th>';
+    echo '<th onclick="sortTable(4)" class="sort">Referrer ↕</th>';
+    echo '<th onclick="sortTable(5)" class="sort">URL Parameters ↕</th>';
     echo '</tr>';
     echo '</thead>' . "\n";
     echo '<tbody>'  . "\n";
@@ -192,7 +192,13 @@ function sortTable(col) {
   table.querySelectorAll("th").forEach((th, i) => {
     th.classList.toggle("sorted", i === col);
   });
-  groupRows(table, col);
+  if (col == 0 ) {
+    table.querySelectorAll("tbody tr").forEach(row => {
+      row.classList.remove("group", "group-first");
+    });
+  } else {
+    groupRows(table, col);
+  }
 }
 
 function groupRows(table, col) {

@@ -15,7 +15,10 @@ thead th {
   background: var(--primary-light);
   z-index: 1;
 }
-thead th.sorted {
+th.sort {
+  cursor: pointer;
+}
+th.sorted {
   color: #ff0000;
 }
 td {
