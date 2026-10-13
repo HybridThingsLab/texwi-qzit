@@ -82,7 +82,9 @@ function responsesPerJourney(string $jHash): array {
         SELECT
             r.RID,
             r.QuestionID,
+            q.question,
             r.AnswerID,
+            a.answer,
             r.StartTime,
             r.EndTime,
             TIMESTAMPDIFF(
@@ -90,16 +92,44 @@ function responsesPerJourney(string $jHash): array {
                 r.StartTime,
                 r.EndTime
             ) / 1000000 AS responseTime,
-            qaf.fitness
+            qaf.fitness,
+            j.StartTime AS journeyStartTime,
+            rt.routeName
         FROM _responses r
+        INNER JOIN _journeys j
+            ON j.JourneyHash = r.JourneyHash
+        LEFT JOIN routes rt
+            ON rt.RID = j.RouteID
         LEFT JOIN q_a_fit qaf
             ON qaf.questionID = r.QuestionID
            AND qaf.answerID = r.AnswerID
+        LEFT JOIN questions q
+            ON q.QID = r.QuestionID
+        LEFT JOIN answers a
+            ON a.AID = r.AnswerID
         WHERE r.JourneyHash = ?
-        ORDER BY RID ASC
+        ORDER BY r.RID ASC
     ");
     $query->execute([$jHash]);
-    return $query->fetchAll(PDO::FETCH_ASSOC);
+    $responses = $query->fetchAll(PDO::FETCH_ASSOC);
+
+    $previousEndTime = null;
+    foreach ($responses as &$response) {
+        $currentStart = !empty($response['StartTime'])
+            ? strtotime($response['StartTime'])
+            : false;
+        $previousEnd = !empty($previousEndTime)
+            ? strtotime($previousEndTime)
+            : false;
+        $response['timeSincePrevious'] =
+            ($currentStart !== false && $previousEnd !== false)
+                ? $currentStart - $previousEnd
+                : null;
+        $previousEndTime = $response['EndTime'];
+    }
+    unset($response);
+
+    return $responses;
 }
 
 /* RETURN A LIST OF RESPONSES FOR SOLO QUESTIONS

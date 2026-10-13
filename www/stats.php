@@ -145,18 +145,56 @@ if (isset($_GET['jhash']) &&
     preg_match('/^[a-f0-9]{32}$/i',$_GET['jhash']) ) {
 
     $jHash = $_GET['jhash'];
-    echo '<h1>PRINT A LIST OF RESPONSES PER JOURNEY</h1>';
     $responses = responsesPerJourney($jHash);
-    echo '<ul>';
-    foreach ($responses as $response) {
-       echo '<li>';
-       echo '<span>RID: ' . $response['RID'] . '</span> | ';
-       echo '<span>fitness: ' . $response['fitness'] . '</span> | ';
-       echo '<span>StartTime: ' . $response['StartTime'] . '</span> | ';
-       echo '<span>responseTime: ' . $response['responseTime'] . '</span>';
-       echo '</li>';
+    if (!empty($responses)) {
+
+      $journeyStartTime = !empty($responses['journeyStartTime'])
+          ? date('Y-m-d H:i:s', strtotime($responses['journeyStartTime']))
+          : '?';
+      echo '<h1>'
+           . htmlspecialchars($responses[0]['routeName'])
+           . ' ('
+           . $journeyStartTime
+           . ')'
+           . '</h1>';
+       echo '<table class="responses">' . "\n";
+       foreach ($responses as $response) {
+
+          $question = htmlspecialchars($response['question'] ?? '');
+          $answer = htmlspecialchars($response['answer'] ?? '');
+          $fitness = ($response['fitness'] == 100) ? 'y' : 'n';
+
+          $minHeight = 20;$maxHeight = 150;$maxTime = 30;
+          $responseTime = (float)($response['responseTime'] ?? 0);
+          $aHeight = $minHeight + (
+              min(max($responseTime, 0), $maxTime) / $maxTime
+          ) * ($maxHeight - $minHeight);
+          $betweenTime = (float)($response['timeSincePrevious'] ?? 0);
+          $bHeight = $minHeight + (
+              min(max($betweenTime, 0), $maxTime) / $maxTime
+          ) * ($maxHeight - $minHeight);
+
+          echo '<tr><td class="q">' . $question . '</td></tr>';
+
+          echo '<tr class="a ' . $fitness . '">' ;
+          echo '<td style="';
+          echo 'min-height: ' . round($aHeight) . 'px;" ';
+          echo 'class="a">';
+          echo '<div style="min-height: ' . round($aHeight) . 'px;';
+          echo '">' . $answer
+                    . ' (' . htmlspecialchars((string)$responseTime) . ' s)'
+                    . '</div>';
+          echo '</td>';
+          echo '</tr>';
+
+          echo '<tr class="time between">' ;
+          echo '<td style="';
+          echo 'height: ' . round($bHeight) . 'px;">';
+          echo '</td>';
+          echo '</tr>';
+       }
+       echo '</table>' . "\n";
     }
-    echo '</ul>';
 }
 
 /* PRINT A LIST OF RESPONSES FOR SOLO QUESTIONS

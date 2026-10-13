@@ -31,9 +31,6 @@ td {
   padding: .5em;
   border-bottom: 1px solid #000000;
 }
-tr td:first-of-type {
-  padding-left: 0;
-}
 tr:target {
   scroll-margin-top: 10vh;
 }
@@ -61,5 +58,32 @@ tbody tr.group-first td {
 table ul {
   margin: 0;
   padding: 0 1em;
+}
+table.responses {
+  margin-top: 5vh;
+  border-collapse: collapse;
+}
+table.responses td {
+  padding: .5em;
+  border-bottom: none;
+}
+table.responses td.q {
+}
+table.responses td.a {
+  vertical-align: bottom;
+}
+table.responses td.a div {
+  display: flex;
+  align-items: flex-end;
+  justify-content: left;
+}
+table.responses tr.y td {
+  background-color: #00ff00;
+}
+table.responses tr.n td {
+  background-color: #ff0000;
+}
+table.responses tr.time.between td {
+  background-color: #dddddd;
 }
 /* ===================================================== */
