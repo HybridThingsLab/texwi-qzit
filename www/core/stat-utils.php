@@ -173,20 +173,47 @@ function responsesForSoloQuestions(string $uHash): array {
     $previousEndTime = null;
     foreach ($responses as &$response) {
         $currentStart = !empty($response['StartTime'])
-            ? strtotime($response['StartTime'])
+            ? DateTimeImmutable::createFromFormat(
+                'Y-m-d H:i:s.v',
+                $response['StartTime']
+            )
             : false;
         $previousEnd = !empty($previousEndTime)
-            ? strtotime($previousEndTime)
+            ? DateTimeImmutable::createFromFormat(
+                'Y-m-d H:i:s.v',
+                $previousEndTime
+            )
             : false;
         $response['timeSincePrevious'] =
             ($currentStart !== false && $previousEnd !== false)
-                ? $currentStart - $previousEnd
+                ? (int) round(
+                    ($currentStart->format('U.u') -
+                     $previousEnd->format('U.u')) * 1000
+                )
                 : null;
         $previousEndTime = $response['EndTime'];
     }
     unset($response);
 
     return $responses;
+}
+/* RETURN HH:MM:SS.MLS FOR $milliseconds
+---------------------------------------------------------------------------- */
+function formatMilliseconds(?int $milliseconds): ?string {
+    if ($milliseconds === null) {
+        return null;
+    }
+
+    $sign = $milliseconds < 0 ? '-' : '';
+    $milliseconds = abs($milliseconds);
+
+    return $sign . sprintf(
+        '%02d:%02d:%02d.%03d',
+        intdiv($milliseconds, 3600000),
+        intdiv($milliseconds % 3600000, 60000),
+        intdiv($milliseconds % 60000, 1000),
+        $milliseconds % 1000
+    );
 }
 
 /* CHECK RESPONSE: RETURN TRUE/FALSE AND TIME FOR A RESPONSE ID

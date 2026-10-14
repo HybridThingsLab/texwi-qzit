@@ -59,10 +59,49 @@ table ul {
   margin: 0;
   padding: 0 1em;
 }
+/* DISPLAY RESPONSES
+-------------------------------------------------------- */
 table.responses {
   margin-top: 5vh;
   border-collapse: collapse;
 }
+.responses td {
+  border-bottom: none;
+}
+.responses tr td:first-of-type {
+  border-left: 1px solid #000000;
+}
+.responses tr td:last-of-type {
+  border-right: 1px solid #000000;
+}
+.responses tr.y td {
+  background-color: #00ff00;
+}
+.responses tr.n td {
+  background-color: #ff0000;
+}
+.responses tr.q td {
+  border-top: 1px solid #000000;
+}
+.responses tr.q td.q {
+  font-weight: 700;
+}
+.responses tr.a td {
+  border-bottom: 1px solid #000000;
+}
+.responses tr.a td.q {
+  font-weight: 700;
+}
+.responses td.timestamp {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.responses tr.time.between td {
+  border: none;
+  background-color: #dddddd;
+}
+
+/*
 table.responses td {
   padding: .5em;
   border-bottom: none;
@@ -73,6 +112,7 @@ table.responses td.q {
 table.responses td.a {
   vertical-align: bottom;
 }
+
 table.responses td.a div {
   display: flex;
   align-items: flex-end;
@@ -87,4 +127,6 @@ table.responses tr.n td {
 table.responses tr.time.between td {
   background-color: #dddddd;
 }
+*/
+
 /* ===================================================== */
