@@ -158,41 +158,82 @@ if (isset($_GET['jhash']) &&
             . ')'
             . '</h1>';
        echo '<table class="responses">' . "\n";
+
        foreach ($responses as $response) {
 
           $question = htmlspecialchars($response['question'] ?? '');
           $answer = htmlspecialchars($response['answer'] ?? '');
           $fitness = ($response['fitness'] == 100) ? 'y' : 'n';
+          $startTime = DateTimeImmutable::createFromFormat(
+              'Y-m-d H:i:s.v',
+              $response['StartTime']
+          );
+          $endTime = DateTimeImmutable::createFromFormat(
+              'Y-m-d H:i:s.v',
+              $response['EndTime']
+          );
+          $rtms = (int) round((float) $response['responseTime'] * 1000);
+          $responseTime = sprintf(
+              '%02d:%02d:%02d.%03d',
+              intdiv($rtms, 3600000),
+              intdiv($rtms % 3600000, 60000),
+              intdiv($rtms % 60000, 1000),
+              $rtms % 1000
+          );
+          $betweenTime = formatMilliseconds($response['timeSincePrevious']);
 
-          $minHeight = 20;$maxHeight = 150;$maxTime = 30;
-          $responseTime = (float)($response['responseTime'] ?? 0);
-          $aHeight = $minHeight + (
-              min(max($responseTime, 0), $maxTime) / $maxTime
-          ) * ($maxHeight - $minHeight);
-          $betweenTime = (float)($response['timeSincePrevious'] ?? 0);
-          $bHeight = $minHeight + (
-              min(max($betweenTime, 0), $maxTime) / $maxTime
-          ) * ($maxHeight - $minHeight);
+          $minHeight = 10;
+          $maxHeight = 200;
+          $maxTime = 20_000; // IN MILLISECONDS
+          $rTime = min(max($rtms, 0), $maxTime);
+          $ratio = pow($rTime / $maxTime, 0.8);
+          $rHeight = $minHeight + $ratio * ($maxHeight - $minHeight);
 
-          echo '<tr><td class="q">' . $question . '</td></tr>';
+          if ( $betweenTime != null ) {
 
-          echo '<tr class="a ' . $fitness . '">' ;
-          echo '<td style="';
-          echo 'min-height: ' . round($aHeight) . 'px;" ';
-          echo 'class="a">';
-          echo '<div style="min-height: ' . round($aHeight) . 'px;';
-          echo '">' . $answer
-                    . ' (' . htmlspecialchars((string)$responseTime) . ' s)'
-                    . '</div>';
-          echo '</td>';
-          echo '</tr>';
+               $maxHeight = 500;
+               $maxTime = 120_000; // IN MILLISECONDS
+               $bTime = min(max($response['timeSincePrevious'] ?? 0, 0), $maxTime);
+               $ratio = pow($bTime / $maxTime, 0.8);
+               $bHeight = $minHeight + $ratio * ($maxHeight - $minHeight);
 
-          echo '<tr class="time between">' ;
-          echo '<td style="';
-          echo 'height: ' . round($bHeight) . 'px;">';
-          echo '</td>';
-          echo '</tr>';
+               echo '<tr class="time between">' .
+                    '<td style="height:'
+                    . round($bHeight) . 'px;">' .
+                    '</td>' .
+                    '<td>' .
+                    $betweenTime .
+                    '</td>' .
+                    '</tr>';
+          }
+
+          echo '<tr class="q ' . $fitness  . '">' .
+               '<td class="q">'
+               . $question .
+               '</td>' .
+               '<td class="timestamp">'
+               . $startTime->format('H:i:s.v Y-m-d').
+               '</td>' .
+               '</tr>';
+          echo '<tr class="time response ' . $fitness  . '">' .
+               '<td style="height:'
+               . round($rHeight) . 'px;">' .
+               '</td>' .
+               '<td>' .
+               $responseTime .
+               '</td>' .
+               '</tr>';
+          echo '<tr class="a ' . $fitness  . '">' .
+               '<td class="a">'
+               . $answer .
+               '</td>' .
+               '<td class="timestamp">'
+               . $endTime->format('H:i:s.v Y-m-d').
+               '</td>' .
+               '</tr>';
+
        }
+
        echo '</table>' . "\n";
     }
 }

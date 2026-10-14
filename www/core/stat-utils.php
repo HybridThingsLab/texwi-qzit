@@ -116,14 +116,23 @@ function responsesPerJourney(string $jHash): array {
     $previousEndTime = null;
     foreach ($responses as &$response) {
         $currentStart = !empty($response['StartTime'])
-            ? strtotime($response['StartTime'])
+            ? DateTimeImmutable::createFromFormat(
+                'Y-m-d H:i:s.v',
+                $response['StartTime']
+            )
             : false;
         $previousEnd = !empty($previousEndTime)
-            ? strtotime($previousEndTime)
+            ? DateTimeImmutable::createFromFormat(
+                'Y-m-d H:i:s.v',
+                $previousEndTime
+            )
             : false;
         $response['timeSincePrevious'] =
             ($currentStart !== false && $previousEnd !== false)
-                ? $currentStart - $previousEnd
+                ? (int) round(
+                    ($currentStart->format('U.u') -
+                     $previousEnd->format('U.u')) * 1000
+                )
                 : null;
         $previousEndTime = $response['EndTime'];
     }
