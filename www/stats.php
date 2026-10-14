@@ -148,8 +148,8 @@ if (isset($_GET['jhash']) &&
     $responses = responsesPerJourney($jHash);
     if (!empty($responses)) {
 
-       $journeyStartTime = !empty($responses['journeyStartTime'])
-           ? date('Y-m-d H:i:s', strtotime($responses['journeyStartTime']))
+       $journeyStartTime = !empty($responses[0]['journeyStartTime'])
+           ? date('Y-m-d H:i:s', strtotime($responses[0]['journeyStartTime']))
            : '?';
        echo '<h1>'
             . htmlspecialchars($responses[0]['routeName'])
