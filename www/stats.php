@@ -139,14 +139,20 @@ if (isset($_GET['uhash']) &&
     }
 }
 
-/* PRINT A LIST OF RESPONSES PER JOURNEY
+/* PRINT NODES/ROUTE FOR A JOURNEY AND CHECK RESPONSES
 ---------------------------------------------------------------------------- */
 if (isset($_GET['jhash']) &&
     preg_match('/^[a-f0-9]{32}$/i',$_GET['jhash']) ) {
 
     $jHash = $_GET['jhash'];
     $responses = responsesPerJourney($jHash);
+
     if (!empty($responses)) {
+
+       $jRoute = getRoute($responses[0]['RouteID']);
+       $responsesByNodeID = array_column($responses, null, 'NodeID');
+       $responsesByQuestionID = array_column($responses, null, 'QuestionID');
+       $responsesByRID = array_column($responses, null, 'RID');
 
        $journeyStartTime = !empty($responses[0]['journeyStartTime'])
            ? date('Y-m-d H:i:s', strtotime($responses[0]['journeyStartTime']))
@@ -157,10 +163,77 @@ if (isset($_GET['jhash']) &&
             . $journeyStartTime
             . ')'
             . '</h1>';
+
        echo '<table class="responses">' . "\n";
+       foreach ($jRoute as $node) {
 
-       foreach ($responses as $response) {
+          $NodeID = $node['position'];
+          $response = $responsesByNodeID[$NodeID - 1] ?? null;
+          $nodeInfo = ""; // RESET
 
+          /* HANDLE NODE MIS-MATCHING
+          -------------------------------------------------------- */
+          if (!isset($node['isType'],
+                     $node['isID'],
+                     $response['QuestionID']) ||
+              $node['isType'] != 'question' ||
+              $node['isID'] != $response['QuestionID']) {
+
+            if ($node['isType'] == 'standalone') {
+
+              echo '<tr class="time between">' .
+                   '<td></td><td></td>' .
+                   '</tr>' . "\n";
+              echo '<tr class="standalone">' .
+                   '<td>'
+                   . $node['isType'] .
+                   ': '
+                   . $node['isID'] .
+                   '</td>' .
+                   '<td></td>' .
+                   '</tr>' . "\n";
+              continue;
+
+            } else if ($node['isType'] == 'question') {
+
+              $QuestionID = $node['isID'];
+              if (isset($responsesByQuestionID[$QuestionID])) {
+                $response = $responsesByQuestionID[$QuestionID];
+                $fitness = ($response['fitness'] == 100) ? 'y' : 'n';
+                $nodeInfo = '<tr class="q info ' . $fitness  . '">' .
+                            '<td>Frage beantwortet, aber nicht an dieser Position</td>' .
+                            '<td></td>' .
+                            '</tr>' . "\n";
+              } else {
+                echo '<tr class="time between">' .
+                     '<td></td><td></td>' .
+                     '</tr>' . "\n";
+                echo '<tr class="q mismatch">' .
+                     '<td class="q">'
+                     . $node['question'] .
+                     '</td>' .
+                     '<td>' .
+                     'Frage nicht beantwortet' .
+                     '</td>' .
+                     '</tr>' . "\n";
+                continue;
+              }
+            } else {
+              echo '<tr class="mismatch">' .
+                   '<td>'
+                   . $node['isType'] .
+                   ': '
+                   . $node['isID'] .
+                   '</td>' .
+                   '<td></td>' .
+                   '</tr>';
+              continue;
+            }
+          } /*
+          -------------------------------------------------------- */
+
+          /* SET VALUES
+          -------------------------------------------------------- */
           $question = htmlspecialchars($response['question'] ?? '');
           $answer = htmlspecialchars($response['answer'] ?? '');
           $fitness = ($response['fitness'] == 100) ? 'y' : 'n';
@@ -189,6 +262,8 @@ if (isset($_GET['jhash']) &&
           $ratio = pow($rTime / $maxTime, 0.8);
           $rHeight = $minHeight + $ratio * ($maxHeight - $minHeight);
 
+          /* HANDLE NODE MIS-MATCHING
+          -------------------------------------------------------- */
           if ( $betweenTime != null ) {
 
                $maxHeight = 500;
@@ -207,6 +282,12 @@ if (isset($_GET['jhash']) &&
                     '</tr>';
           }
 
+          /* INSERT NODE INFO (IF SET)
+          -------------------------------------------------------- */
+          echo $nodeInfo;
+
+          /* INSERT RESPONSE INFO
+          -------------------------------------------------------- */
           echo '<tr class="q ' . $fitness  . '">' .
                '<td class="q">'
                . $question .
@@ -214,7 +295,7 @@ if (isset($_GET['jhash']) &&
                '<td class="timestamp">'
                . $startTime->format('H:i:s.v Y-m-d').
                '</td>' .
-               '</tr>';
+               '</tr>' . "\n";
           echo '<tr class="time response ' . $fitness  . '">' .
                '<td style="height:'
                . round($rHeight) . 'px;">' .
@@ -222,7 +303,7 @@ if (isset($_GET['jhash']) &&
                '<td>' .
                $responseTime .
                '</td>' .
-               '</tr>';
+               '</tr>' . "\n";
           echo '<tr class="a ' . $fitness  . '">' .
                '<td class="a">'
                . $answer .
@@ -230,12 +311,73 @@ if (isset($_GET['jhash']) &&
                '<td class="timestamp">'
                . $endTime->format('H:i:s.v Y-m-d').
                '</td>' .
-               '</tr>';
+               '</tr>' . "\n";
 
+          /* REMOVE RESPONSE FROM COLLECTION IF DISPLAYED
+          -------------------------------------------------------- */
+          unset($responsesByRID[$response['RID']]);
        }
-
        echo '</table>' . "\n";
     }
+
+    /* PRINT REMAINING RESPONSES (IF ANY)
+    -------------------------------------------------------------------- */
+    if (!empty($responsesByRID)) {
+
+      echo '<h1>' .
+           'Beantwortet Fragen die inzwischen nicht mehr Teil dieser Route sind' .
+           '</h1>' . "\n";
+      echo '<table class="responses solo">' . "\n";
+      foreach ($responsesByRID as $response) {
+
+         $question = htmlspecialchars($response['question'] ?? '');
+         $answer = htmlspecialchars($response['answer'] ?? '');
+         $fitness = ($response['fitness'] == 100) ? 'y' : 'n';
+         $startTime = DateTimeImmutable::createFromFormat(
+             'Y-m-d H:i:s.v',
+             $response['StartTime']
+         );
+         $endTime = DateTimeImmutable::createFromFormat(
+             'Y-m-d H:i:s.v',
+             $response['EndTime']
+         );
+         $rtms = (int) round((float) $response['responseTime'] * 1000);
+         $responseTime = sprintf(
+             '%02d:%02d:%02d.%03d',
+             intdiv($rtms, 3600000),
+             intdiv($rtms % 3600000, 60000),
+             intdiv($rtms % 60000, 1000),
+             $rtms % 1000
+         );
+
+         echo '<tr class="q ' . $fitness  . '">' .
+              '<td class="q">'
+              . $question .
+              '</td>' .
+              '<td class="timestamp">'
+              . $startTime->format('H:i:s.v Y-m-d').
+              '</td>' .
+              '</tr>';
+         echo '<tr class="time response ' . $fitness  . '">' .
+              '<td style="height:'
+              . round($rHeight) . 'px;">' .
+              '</td>' .
+              '<td>' .
+              $responseTime .
+              '</td>' .
+              '</tr>';
+         echo '<tr class="a ' . $fitness  . '">' .
+              '<td class="a">'
+              . $answer .
+              '</td>' .
+              '<td class="timestamp">'
+              . $endTime->format('H:i:s.v Y-m-d').
+              '</td>' .
+              '</tr>';
+      }
+      echo '</table>' . "\n";
+    } /*
+    -------------------------------------------------------------------- */
 }
 
 /* PRINT A LIST OF RESPONSES FOR SOLO QUESTIONS

@@ -83,10 +83,29 @@ table.responses {
 .responses tr.q td {
   border-top: 1px solid #000000;
 }
+.responses tr.q.mismatch td {
+  border-bottom: 1px solid #000000;
+}
+.responses tr.q.info td {
+  font-size: .75em;
+  font-style: italic;
+  color: rgba(0,0,0,0.5);
+  border-top: 1px solid #000000;
+  border-bottom: none;
+}
+.responses tr.q.info+tr.q td {
+  border-top: none;
+}
+span.q,
 .responses tr.q td.q {
   font-weight: 700;
 }
 .responses tr.a td {
+  border-bottom: 1px solid #000000;
+}
+.responses tr.standalone td {
+  background-color: #ffff00;
+  border-top: 1px solid #000000;
   border-bottom: 1px solid #000000;
 }
 .responses tr.a td.q {

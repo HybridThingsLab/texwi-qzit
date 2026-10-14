@@ -105,6 +105,7 @@ function responsesPerJourney(string $jHash): array {
     $query = $db->prepare("
         SELECT
             r.RID,
+            r.NodeID,
             r.QuestionID,
             q.question,
             r.AnswerID,
