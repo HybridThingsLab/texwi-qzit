@@ -24,6 +24,7 @@ function listAllUsers(): array {
     $query->execute();
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
+
 /* RETURN NICKNAME FOR A USER (HASH)
 ---------------------------------------------------------------------------- */
 function getNickname(string $uHash): ?string {
@@ -41,6 +42,29 @@ function getNickname(string $uHash): ?string {
 
     return $nickName !== false ? $nickName : null;
 }
+
+/* RETURN NODES FOR A ROUTE (ID)
+---------------------------------------------------------------------------- */
+function getRoute(int $routeID): array {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT
+            nr.*,
+            q.question
+        FROM nodes_route nr
+        LEFT JOIN questions q
+            ON nr.isType='question'
+           AND nr.isID=q.QID
+        WHERE nr.routeID=?
+        ORDER BY nr.position
+    ");
+    $query->execute([$routeID]);
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
 /* RETURN A LIST OF JOURNEYS FOR A USER HASH
 ---------------------------------------------------------------------------- */
 function journeysPerUser(string $uHash): array {
@@ -94,6 +118,7 @@ function responsesPerJourney(string $jHash): array {
             ) / 1000000 AS responseTime,
             qaf.fitness,
             j.StartTime AS journeyStartTime,
+            j.RouteID,
             rt.routeName
         FROM _responses r
         INNER JOIN _journeys j
