@@ -141,9 +141,10 @@ function responsesForSoloQuestions(string $uHash): array {
     $query = $db->prepare("
         SELECT
             r.RID,
-            r.JourneyHash,
             r.QuestionID,
+            q.question,
             r.AnswerID,
+            a.answer,
             r.StartTime,
             r.EndTime,
             TIMESTAMPDIFF(
@@ -158,14 +159,34 @@ function responsesForSoloQuestions(string $uHash): array {
         LEFT JOIN q_a_fit qaf
             ON qaf.questionID = r.QuestionID
            AND qaf.answerID = r.AnswerID
+        LEFT JOIN questions q
+            ON q.QID = r.QuestionID
+        LEFT JOIN answers a
+            ON a.AID = r.AnswerID
         WHERE j.UserHash = ?
           AND j.RouteID = -1
         ORDER BY r.RID ASC
     ");
-
     $query->execute([$uHash]);
+    $responses = $query->fetchAll(PDO::FETCH_ASSOC);
 
-    return $query->fetchAll(PDO::FETCH_ASSOC);
+    $previousEndTime = null;
+    foreach ($responses as &$response) {
+        $currentStart = !empty($response['StartTime'])
+            ? strtotime($response['StartTime'])
+            : false;
+        $previousEnd = !empty($previousEndTime)
+            ? strtotime($previousEndTime)
+            : false;
+        $response['timeSincePrevious'] =
+            ($currentStart !== false && $previousEnd !== false)
+                ? $currentStart - $previousEnd
+                : null;
+        $previousEndTime = $response['EndTime'];
+    }
+    unset($response);
+
+    return $responses;
 }
 
 /* CHECK RESPONSE: RETURN TRUE/FALSE AND TIME FOR A RESPONSE ID

@@ -68,6 +68,7 @@ table.responses td {
   border-bottom: none;
 }
 table.responses td.q {
+  font-weight: 700;
 }
 table.responses td.a {
   vertical-align: bottom;

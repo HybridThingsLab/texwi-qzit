@@ -148,15 +148,15 @@ if (isset($_GET['jhash']) &&
     $responses = responsesPerJourney($jHash);
     if (!empty($responses)) {
 
-      $journeyStartTime = !empty($responses['journeyStartTime'])
-          ? date('Y-m-d H:i:s', strtotime($responses['journeyStartTime']))
-          : '?';
-      echo '<h1>'
-           . htmlspecialchars($responses[0]['routeName'])
-           . ' ('
-           . $journeyStartTime
-           . ')'
-           . '</h1>';
+       $journeyStartTime = !empty($responses['journeyStartTime'])
+           ? date('Y-m-d H:i:s', strtotime($responses['journeyStartTime']))
+           : '?';
+       echo '<h1>'
+            . htmlspecialchars($responses[0]['routeName'])
+            . ' ('
+            . $journeyStartTime
+            . ')'
+            . '</h1>';
        echo '<table class="responses">' . "\n";
        foreach ($responses as $response) {
 
@@ -204,18 +204,57 @@ if (isset($_GET['uhash']) &&
     isset($_GET['solo'])) {
 
     $uHash = $_GET['uhash'];
-    echo '<h1>PRINT A LIST OF RESPONSES FOR SOLO QUESTIONS</h1>';
     $responses = responsesForSoloQuestions($uHash);
-    echo '<ul>';
-    foreach ($responses as $response) {
-       echo '<li>';
-       echo '<span>RID: ' . $response['RID'] . '</span> | ';
-       echo '<span>fitness: ' . $response['fitness'] . '</span> | ';
-       echo '<span>StartTime: ' . $response['StartTime'] . '</span> | ';
-       echo '<span>responseTime: ' . $response['responseTime'] . '</span>';
-       echo '</li>';
+    if (!empty($responses)) {
+
+       echo '<h1>Antworten auf einzelne Fragen von ';
+       echo '<a href="/stats/u/' . $uHash
+             . '">Nutzer:in&nbsp;'
+             . substr($uHash,0,12)
+             .'</a>';
+       echo '</h1>';
+       echo '<table class="responses solo">' . "\n";
+       foreach ($responses as $response) {
+
+          $question = htmlspecialchars($response['question'] ?? '');
+          $answer = htmlspecialchars($response['answer'] ?? '');
+          $fitness = ($response['fitness'] == 100) ? 'y' : 'n';
+          $startTime = date('Y-m-d H:i:s',strtotime($response['StartTime']));
+
+          $minHeight = 20;$maxHeight = 150;$maxTime = 30;
+          $responseTime = (float)($response['responseTime'] ?? 0);
+          $aHeight = $minHeight + (
+              min(max($responseTime, 0), $maxTime) / $maxTime
+          ) * ($maxHeight - $minHeight);
+          $betweenTime = (float)($response['timeSincePrevious'] ?? 0);
+          $bHeight = $minHeight + (
+              min(max($betweenTime, 0), $maxTime) / $maxTime
+          ) * ($maxHeight - $minHeight);
+
+          echo '<tr><td class="q">'
+                    . $question
+                    . ' (' . $startTime . ') '
+                    . '</td></tr>';
+
+          echo '<tr class="a ' . $fitness . '">' ;
+          echo '<td style="';
+          echo 'min-height: ' . round($aHeight) . 'px;" ';
+          echo 'class="a">';
+          echo '<div style="min-height: ' . round($aHeight) . 'px;';
+          echo '">' . $answer
+                    . ' (' . htmlspecialchars((string)$responseTime) . ' s)'
+                    . '</div>';
+          echo '</td>';
+          echo '</tr>';
+
+          echo '<tr class="time between">' ;
+          echo '<td style="';
+          echo 'height: ' . round($bHeight) . 'px;">';
+          echo '</td>';
+          echo '</tr>';
+       }
+       echo '</table>' . "\n";
     }
-    echo '</ul>';
 }
 
 /* ------------------------------------------------------------------------- */
