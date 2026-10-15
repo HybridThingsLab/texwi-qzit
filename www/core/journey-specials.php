@@ -325,7 +325,7 @@ function soloQuestion(int $qid): void {
 ?>
    <link rel="stylesheet" href="/assets/css/journey.css">
 </head>
-<body class="journey questions<?php
+<body class="journey solo questions<?php
 
   if ($storedAnswer !== null) {
       echo ' done' . ($storedAnswerRight ? ' y' : ' n');

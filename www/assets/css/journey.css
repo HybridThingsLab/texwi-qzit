@@ -42,6 +42,9 @@ main.questions {
   padding-left: 0;
   padding-right: 0;
 }
+main.solo.questions {
+  min-height: 89vh;
+}
 legend {
   width: 100%;
 
