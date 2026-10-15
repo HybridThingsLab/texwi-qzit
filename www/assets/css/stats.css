@@ -119,5 +119,8 @@ span.q,
   border: none;
   background-color: #dddddd;
 }
+.responses tr.time.between:first-child td {
+    display: none;
+}
 
 /* ===================================================== */
