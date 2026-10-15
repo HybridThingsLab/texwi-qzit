@@ -677,7 +677,7 @@ main.theend > p+p {
   }
   .quiz-option span {
     padding-top: 1rem;
-    padding-bottom: 1rem;
+    padding-bottom: 1.2rem;
     min-height: 40px;
   }
 }
