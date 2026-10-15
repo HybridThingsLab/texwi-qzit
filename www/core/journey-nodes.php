@@ -11,11 +11,52 @@ function renderNode(PDO $db, array $route, int $nid): void
 
     /* COUNT/HANDLE  NODES
     ------------------------------------------------------------------- */
-    $nodeMax = count($route);
-    if ($nid > $nodeMax) {
+    $nodesMax = count($route);
+    if ($nid > $nodesMax) {
         echo 'NO SUCH NODE. GO TO START.';
         return;
-    } elseif ($nid == $nodeMax) {
+    } else if ($nid == $nodesMax) {
+
+        // COLLECT ALL QUESTIONS
+        $questionNodes = [];
+        foreach ($route as $item) {
+           if ($item['isType'] === 'question') {
+               $questionNodes[$item['position'] - 1] = $item;
+           }
+        }
+        $questionsMax = count($questionNodes);
+        // COLLECT WHAT IS DONE
+        $questionsDone = count(array_filter(
+            $_SESSION[$JourneyHash]['nodes'] ?? [],
+            fn($item) => !empty($item['EndTime'])
+        ));
+
+        if ($questionsDone >= $questionsMax) { // ALL DONE
+
+          // END JOURNEY (SET ENDTIME)
+          endJourney();
+
+        } else { // STILL THINGS TODO
+
+         // COLLECT NOT ANSWERED
+         $nodes = $_SESSION[$JourneyHash]['nodes'];
+         $questionsTodo = array_filter(
+             $questionNodes,
+             function ($item, $key) use ($nodes) {
+                 return !isset($nodes[$key]['EndTime'])
+                     || empty($nodes[$key]['EndTime']);
+             },
+             ARRAY_FILTER_USE_BOTH
+         );
+         $questionTodo = reset($questionsTodo)['position'] ?? null;
+         echo '<main>';
+         echo '<p><a href="' .
+                   $routeUrl . '/' . $questionTodo .
+                  '">Da fehlt noch was!</a>' .
+              '</p>';
+         echo '</main>';
+         return;
+        }
         // THIS IS THE END. THE ONLY END MY FRIEND
         renderEnd($route);
         return;

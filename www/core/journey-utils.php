@@ -439,11 +439,24 @@ function setJourney(int $routeID, string $seed = ''): string {
 ---------------------------------------------------------------------------- */
 function endJourney(): void {
 
-    global $rid;
+    global $db;
+    global $JourneyHash;
 
-    // RESET ONGOING (~START NEW) JOURNEY
-    unset($_SESSION['journeys'][$rid]);
-    $_SESSION[$JourneyHash] = []; // CLEAR JOURNEY
+    // START TIME
+    $endDateTime = new DateTimeImmutable('now',
+                        new DateTimeZone('Europe/Berlin'));
+
+    // SAVE ENDTIME IN DATABASE
+    $query = $db->prepare("
+        UPDATE _journeys
+        SET EndTime = ?
+        WHERE JourneyHash = ?
+    ");
+
+    $query->execute([
+        $endDateTime->format('Y-m-d H:i:s.u'),
+        $JourneyHash
+    ]);
 }
 /*
 ---------------------------------------------------------------------------- */
