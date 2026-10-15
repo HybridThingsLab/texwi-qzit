@@ -131,8 +131,8 @@ button.button {
   margin: auto;
   margin-bottom: 5vh;
 
-  width: 240px;
-  height: 120px;
+  width: 12rem;
+  height: 5rem;
   max-width: none;
   margin-right: auto;
   margin-left: auto;
@@ -143,7 +143,7 @@ button.button {
   background-color: #2990e9;
   background-image: url("/assets/svg/weiter2.png");
   background-position: 50% 50%;
-  background-size: 80px 80px;
+  background-size: 3rem 3rem;
   background-repeat: no-repeat;
   box-shadow: rgb(29, 82, 119) 0px -6px 0px 0px inset;
   border: none;
@@ -181,6 +181,7 @@ button.button.nonext {
   background-image: none;
   text-decoration: none;
   text-align: center;
+  line-height: 0;
 }
 /* ===================================================== */
 /* PAGES
