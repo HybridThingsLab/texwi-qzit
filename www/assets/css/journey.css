@@ -14,8 +14,8 @@ main.quiz, .button {
 main.quiz,
 main.factsheet {
   display: flex;
-  min-height: 80vh;
-  margin-bottom: 20vh;
+  min-height: 90vh;
+  margin-bottom: 10vh;
 }
 main.questions.solo {
   padding-top: 2vh;
@@ -33,7 +33,7 @@ main form {
 fieldset {
   border: none;
   padding: 0 10px;
-  margin: 0 0 2vh;
+  margin: 0 0 10vh;
 }
 
 /* QUESTION
@@ -570,33 +570,11 @@ main.theend > p+p {
 /* ===================================================== */
 /* R E S P O N S I V E
 -------------------------------------------------------- */
-@media ( max-height: 700px ) {
-
-  :root {
-    font-size: 18px;
-  }
-  main,
-  #gamification {
-    max-width: 500px;
-  }
-  footer ul {
-    max-width: 450px;
-  }
-  legend > span {
-    min-height: 100px;
-  }
-  legend {
-    background-size: auto 100px;
-    background-position: right 0px bottom;
-  }
-  .quiz-option span {
-    padding-top: .6em;
-    padding-bottom: .8em;
-    min-height: 40px;
-  }
-}
 @media ( max-width: 800px ) {
 
+  main.quiz {
+    min-height: 80vh;
+  }
   main.questions.solo {
     padding-top: 1vh;
   }
@@ -609,11 +587,12 @@ main.theend > p+p {
   }
   legend {
     background-position: right 0 bottom;
-    background-size: auto 28vw;
-    min-height: 30vw;
+    background-size: auto 25vw !important;
+    min-height: 20vw;
+    padding-top: 4vh;
   }
   legend > span {
-    min-height: 18vh;
+    min-height: 10vh;
   }
   main.questions.solo legend {
     margin-bottom: 2vh;
@@ -669,6 +648,34 @@ main.theend > p+p {
   }
   table.ranking td:first-child {
     padding-left: .5rem;
+  }
+}
+@media ( max-height: 900px ) {
+  :root {
+    font-size: 20px;
+  }
+  legend > span {
+    padding-top: 2vh;
+    min-height: 14vh;
+  }
+  legend {
+    background-size: auto 20vh;
+    background-position: right 0px bottom;
+    margin-bottom: 2vh;
+  }
+  fieldset {
+    min-height: 50vh;
+    margin-bottom: 2vh;
+  }
+  .quiz-option span {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    min-height: 40px;
+  }
+}
+@media ( max-width: 700px ) {
+  :root {
+    font-size: 18px;
   }
 }
 /* ===================================================== */
