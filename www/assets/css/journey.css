@@ -420,8 +420,16 @@ main.factsheet .button {
   translate: -.5rem; /* COMPENSATE ZERO PARENT PADDING */
 }
 main.factsheet > div {
-  padding-top: 0;
+  padding-top: 2vh;
   padding-bottom: 4vh;
+}
+main.factsheet > div {
+  padding-bottom: 20vh;
+  margin-bottom: 2vh;
+  background-repeat: no-repeat;
+  background-position: right 20px bottom;
+  background-size: auto 20vh;
+/*background-image: url("/assets/svg/stoffie_happy_01.svg");*/
 }
 main.factsheet h1 {
   font-size: 1.6em;
