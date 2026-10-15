@@ -192,6 +192,9 @@ if (isset($_GET['jhash']) &&
                    '</td>' .
                    '<td></td>' .
                    '</tr>' . "\n";
+              echo '<tr class="time between">' .
+                   '<td></td><td></td>' .
+                   '</tr>' . "\n";
               continue;
 
             } else if ($node['isType'] == 'question') {

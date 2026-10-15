@@ -119,6 +119,9 @@ span.q,
   border: none;
   background-color: #dddddd;
 }
+.responses tr.time.between+tr.time.between td {
+  padding-top: 0;
+}
 .responses tr.time.between:first-child td {
     display: none;
 }
