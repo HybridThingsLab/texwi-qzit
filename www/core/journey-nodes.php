@@ -40,7 +40,7 @@ function renderNode(array $route, int $nid): void {
         } else { // STILL THINGS TODO
 
          // COLLECT NOT ANSWERED
-         $nodes = $_SESSION[$JourneyHash]['nodes'];
+         $nodes = $_SESSION[$JourneyHash]['nodes'] ?? [];
          $questionsTodo = array_filter(
              $questionNodes,
              function ($item, $key) use ($nodes) {
