@@ -9,3 +9,4 @@ __MACOSX
 # -------------------
 /inc/database.php
 /inc/yourls-api-key.php
+/inc/backend.htpasswd

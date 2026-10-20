@@ -17,6 +17,9 @@ RewriteRule ^cms\.php$ - [L]
 RewriteRule ^stats\.php$ - [L]
 RewriteRule ^index\.php$ - [L]
 
+# LOGOUT FROM BACKEND
+RewriteRule ^logout/?$ cms.php?logout [L,QSA]
+
 # SPECIALS
 RewriteRule ^another/quiz/?$ index.php?special=random-route [L,QSA]
 RewriteRule ^another/question/?$ index.php?special=random-question [L,QSA]
