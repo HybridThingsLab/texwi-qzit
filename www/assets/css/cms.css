@@ -353,7 +353,7 @@ button.new.route,
 }
 .cms.glossar button,
 .cms.glossar .button {
-  width: 100%;
+  width: 100% !important;
 }
 
 /* ===================================================== */
