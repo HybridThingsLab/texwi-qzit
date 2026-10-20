@@ -278,7 +278,7 @@ function soloQuestion(int $qid): void {
            unset($_SESSION[$JourneyHash]['nodes'][$nid]['EndTime']);
   }
       // LOAD QUESTION DATA
-      $data = loadQuestion($db, $qid);
+      $data = loadQuestion($qid);
   $factsheet = $data['factsheet']['factsheet'] ?? null;
    $question = $data['question'];
    $answers  = $data['answers'];

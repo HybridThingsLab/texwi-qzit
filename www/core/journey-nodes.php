@@ -3,8 +3,9 @@
 /* ========================================================================= */
 /* RENDER NODE
 ============================================================================ */
-function renderNode(PDO $db, array $route, int $nid): void
-{
+function renderNode(array $route, int $nid): void {
+
+    global $db;
     global $routeUrl;
     global $routeName;
     global $JourneyHash;
@@ -105,7 +106,7 @@ function renderNode(PDO $db, array $route, int $nid): void
 
             echo '    <title>' . $routeName . '</title>';
             echo '</head>' . "\n";
-            $data = loadQuestion($db, $id);
+            $data = loadQuestion($id);
             renderQuestion($data, $nid);
             break;
 
@@ -131,8 +132,10 @@ function renderNode(PDO $db, array $route, int $nid): void
 /* ========================================================================= */
 /* LOAD QUESTION DATA (QID)
 ============================================================================ */
-function loadQuestion(PDO $db, int $qid): array
-{
+function loadQuestion(int $qid): array {
+
+    global $db;
+
     /* QUESTION ------------------------------------------------------------ */
     $query = $db->prepare("
         SELECT QID, question

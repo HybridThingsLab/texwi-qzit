@@ -460,9 +460,10 @@ function endJourney(): void {
 }
 /*
 ---------------------------------------------------------------------------- */
-function storeAnswer(PDO $db, int $nid, int $qid, int $aid,
+function storeAnswer(int $nid, int $qid, int $aid,
                      int $timebonus = 0): void {
 
+    global $db;
     global $JourneyHash;
     if (empty($JourneyHash)) {
       $JourneyHash = setJourney(-1,0);

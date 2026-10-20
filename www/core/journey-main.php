@@ -164,13 +164,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit('Invalid answer.');
     }
 
-    storeAnswer($db, $nid, $qid, $aid, $timebonus);
+    storeAnswer($nid, $qid, $aid, $timebonus);
     $debugResponse = getStoredResponse($JourneyHash, $nid);
 
     // AJAX ENHANCED REQUEST
     if ($isAjax) {
 
-        $answers = loadQuestion($db, $qid);
+        $answers = loadQuestion($qid);
 
         $options = [];
         $correct = false;
@@ -306,7 +306,7 @@ else if (isset($_GET['page']) &&
 ============================================================================ */
 else {
 
-  renderNode($db, $route, $nid);
+  renderNode($route, $nid);
 }
 ?>
 <?php include __DIR__ . '/journey-footer.php'; ?>
