@@ -113,6 +113,10 @@ function setUser(): string {
     }
 
     $UserHash = bin2hex(random_bytes(16));
+    if (!empty($_SESSION['authenticated'])) {
+      // MARKED AUTHENTICAED USERS WITH 8 LEADING ZEROS
+      $UserHash = substr_replace($UserHash, '00000000', 0, 8);
+    }
     $_SESSION['UserHash'] = $UserHash;
 
     $clientIP = isset($_SERVER['REMOTE_ADDR'])

@@ -55,6 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     $_SESSION['authenticated'] = true;
                     $_SESSION['username'] = $username;
+                    // CLEAR USER HASH
+                    unset($_SESSION['UserHash']);
 
                     $redirect = $_SERVER['REQUEST_URI'] ?? '/';
                     // ONLY ALLOW RELATIVE URLS TO PREVENT OPEN REDIRECT
