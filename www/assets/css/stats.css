@@ -62,7 +62,7 @@ table ul {
 /* DISPLAY RESPONSES
 -------------------------------------------------------- */
 table.responses {
-  margin-top: 5vh;
+  margin-top: 1em;
   border-collapse: collapse;
 }
 .responses td {
@@ -123,7 +123,10 @@ span.q,
   padding-top: 0;
 }
 .responses tr.time.between:first-child td {
-    display: none;
+  display: none;
+}
+table.responses + h1 {
+  margin-top: 5vh;
 }
 
 /* ===================================================== */
