@@ -159,14 +159,30 @@ if (isset($_GET['jhash']) &&
        $responsesByRID = array_column($responses, null, 'RID');
 
        $journeyStartTime = !empty($responses[0]['journeyStartTime'])
-           ? date('Y-m-d H:i:s', strtotime($responses[0]['journeyStartTime']))
-           : '?';
+           ? strtotime($responses[0]['journeyStartTime'])
+           : null;
+       $journeyEndTime = !empty($responses[0]['journeyEndTime'])
+           ? strtotime($responses[0]['journeyEndTime'])
+           : null;
        echo '<h1>'
             . htmlspecialchars($responses[0]['routeName'])
-            . ' ('
-            . $journeyStartTime
-            . ')'
             . '</h1>';
+       if ($journeyEndTime == null) {
+         echo '<p class="journey info"><i>journey</i> nicht abgeschlossen</p>';
+       } else {
+         $journeyDuration = '-';
+         if ($journeyStartTime !== null && $journeyEndTime !== null) {
+             $duration = $journeyEndTime - $journeyStartTime;
+             $minutes = floor($duration / 60);
+             $seconds = $duration % 60;
+             $journeyDuration = sprintf('%d Minuten %02d Sekunden', $minutes, $seconds);
+         }
+         echo '<ul class="journey info">';
+         echo '<li>Start: ' . date('Y-m-d H:i:s',$journeyStartTime) . '</li>';
+         echo '<li>Ende: ' . date('Y-m-d H:i:s',$journeyEndTime) . '</li>';
+         echo '<li>Dauer: ' . $journeyDuration . '</li>';
+         echo '</ul>';
+       }
 
        echo '<table class="responses">' . "\n";
        foreach ($jRoute as $node) {

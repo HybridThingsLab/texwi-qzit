@@ -119,6 +119,7 @@ function responsesPerJourney(string $jHash): array {
             ) / 1000000 AS responseTime,
             qaf.fitness,
             j.StartTime AS journeyStartTime,
+            j.EndTime AS journeyEndTime,
             j.RouteID,
             rt.routeName
         FROM _responses r

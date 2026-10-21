@@ -59,11 +59,20 @@ table ul {
   margin: 0;
   padding: 0 1em;
 }
+/* DISPLAY JOURNEY
+-------------------------------------------------------- */
+.journey.info {
+  margin-top: .5em;
+}
+
 /* DISPLAY RESPONSES
 -------------------------------------------------------- */
 table.responses {
   margin-top: 1em;
   border-collapse: collapse;
+}
+.journey.info + table.responses {
+  margin-top: 3vh;
 }
 .responses td {
   border-bottom: none;
