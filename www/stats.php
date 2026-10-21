@@ -332,7 +332,7 @@ if (isset($_GET['jhash']) &&
     if (!empty($responsesByRID)) {
 
       echo '<h1>' .
-           'Beantwortet Fragen die inzwischen nicht mehr Teil dieser Route sind' .
+           'Beantwortete Fragen die inzwischen nicht mehr Teil dieser Route sind' .
            '</h1>' . "\n";
       echo '<table class="responses solo">' . "\n";
       foreach ($responsesByRID as $response) {
