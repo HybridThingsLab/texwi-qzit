@@ -604,7 +604,7 @@ endif;
 </ol>
 
 <form method="post" id="addNodeForm">
-<select name="node">
+<select name="node" required>
 <option value="" disabled selected>-- Node wählen --</option>
     <optgroup label="Fragen">
         <?php foreach ($allQuestions as $question): ?>
