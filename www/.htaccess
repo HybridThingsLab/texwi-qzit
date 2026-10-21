@@ -9,6 +9,9 @@ RewriteRule ^-/(.*)$ https://textilwissen.h-t-t-p.de/$1 [R=301,L]
 # SEND /cms TO ROUTE MANAGER
 RewriteRule ^cms/?$ /cms/r/manager [R=301,L]
 
+# SEND /stats TO USER LIST
+RewriteRule ^stats/?$ /stats/u/all [R=301,L]
+
 # DO NOT REWRITE THESE DIRECTORIES
 RewriteRule ^(?:assets|standalone|landing|\.cache)(?:/|$) - [L]
 
