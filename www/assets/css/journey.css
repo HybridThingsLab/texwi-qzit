@@ -245,7 +245,7 @@ body.questions .button {
   background-image: none;
 }
 body.questions.done .button {
-  background-image: url("/assets/svg/weiter2.png");
+  background-image: url("/assets/svg/weiter.svg");
 }
 */
 html.js body.questions .button {
