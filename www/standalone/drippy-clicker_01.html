@@ -26,6 +26,9 @@
   * {
     touch-action: none;
   }
+  body.standalone > * {
+    margin-left: 0;
+  }
   #gameContainer {
     position: relative;
     width: 100vw;
@@ -68,8 +71,8 @@
   #timerBarTrack {
     position: fixed;
     top: 22px;
-    left: 24px;
-    right: 24px;
+    left: 10%;
+    right: 10%;
     height: 24px;
     background: #1c1c1c;
     border-radius: 12px;
@@ -85,7 +88,7 @@
   /* Header whoosh text (intro) and end-of-game message share this look */
   #introTextWrap, #endTextWrap {
     position: fixed;
-    top: 6%;
+    top: 8vh;
     left: 0;
     width: 100%;
     text-align: center;
@@ -96,7 +99,7 @@
     display: inline-block;
     font-family: 'Open Sans', sans-serif;
     font-weight: 800;
-    font-size: clamp(28px, 5vw, 56px);
+    font-size: clamp(16px, 5vw, 36px);
     color: #2b2b2b;
     white-space: nowrap;
   }
