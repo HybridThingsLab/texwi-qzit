@@ -486,9 +486,12 @@ function endJourney(): void {
     global $db;
     global $JourneyHash;
 
-    // START TIME
+    // END TIME
     $endDateTime = new DateTimeImmutable('now',
                         new DateTimeZone('Europe/Berlin'));
+
+    // SAVE STATUS=DONE IN SESSION
+    $_SESSION[$JourneyHash]['status'] = 'done';
 
     // SAVE ENDTIME IN DATABASE
     $query = $db->prepare("

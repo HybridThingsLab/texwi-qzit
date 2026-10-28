@@ -63,6 +63,13 @@ function renderNode(array $route, int $nid): void {
         return;
     }
 
+    /* RESET JOURNEY ON NODE=0 IF END WAS REACHED (STATUS=DONE)
+    ------------------------------------------------------------------- */
+    if ($nid == 0 &&
+        isset($_SESSION[$JourneyHash]['status'])) {
+      $_SESSION[$JourneyHash] = []; // CLEAR JOURNEY
+    }
+
     /* COUNT STEPS:
        COMPLICATED BECAUSE FACTSHEETS ARE NOT SEPARATE NODES :(
     ------------------------------------------------------------------- */
