@@ -103,36 +103,39 @@ function getWrongAnswer(): int {
 
     global $db;
 
+    $UserHash = setUser();
     $queryQuestions = $db->prepare("
         SELECT r.QuestionID
         FROM _responses r
-        INNER JOIN q_a_fit qaf
-            ON qaf.questionID = r.QuestionID
-           AND qaf.answerID = r.AnswerID
         INNER JOIN (
             SELECT
-                QuestionID,
-                MAX(RID) AS maxRID
-            FROM _responses
-            WHERE JourneyHash = ?
-            GROUP BY QuestionID
+                r2.QuestionID,
+                MAX(r2.RID) AS maxRID
+            FROM _responses r2
+            INNER JOIN _journeys j
+                ON j.JourneyHash = r2.JourneyHash
+            WHERE j.UserHash = ?
+            GROUP BY r2.QuestionID
         ) latest_r
             ON latest_r.QuestionID = r.QuestionID
            AND latest_r.maxRID = r.RID
+        INNER JOIN _journeys j
+            ON j.JourneyHash = r.JourneyHash
+        INNER JOIN q_a_fit qaf
+            ON qaf.questionID = r.QuestionID
+           AND qaf.answerID = r.AnswerID
         INNER JOIN questions q
             ON q.QID = r.QuestionID
-        WHERE r.JourneyHash = ?
+        WHERE j.UserHash = ?
           AND qaf.fitness = 0
           AND q.question IS NOT NULL
           AND TRIM(q.question) <> ''
         ORDER BY RAND()
         LIMIT 1
     ");
-
-    $journeyHash = setJourney(-1, 0);
     $queryQuestions->execute([
-        $journeyHash,
-        $journeyHash
+        $UserHash,
+        $UserHash
     ]);
 
     return (int) ($queryQuestions->fetchColumn() ?: 0);
