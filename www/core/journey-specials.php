@@ -134,9 +134,10 @@ function showDashboard(): void {
 
   echo '<p class="colorbox stats done">';
   echo '<span class="num">' . $stats['medianResponse']  . '</span>';
-  echo '<span>Sekunden durchschnittlich pro Frage</span>';
+  echo '<span class="description">Sekunden durchschnittlich pro Frage</span>';
   echo '</p>';
 
+/*
   echo '<ul class="stats">';
    echo '<li>Deine schnellste Antwort kam nach ';
    echo $stats['quickestResponse'];
@@ -161,7 +162,7 @@ function showDashboard(): void {
    echo '&quot;</a> ';
    echo ' und zwar '; 
    echo $stats['slowestResponse'];
-   echo '&nbsp;Sekunden.';
+   echo '&nbsp;Sekunden. ';
    echo 'Die Antwort war ';
    if (($stats['slowestResponseFitness'] ?? 0) >= 100.0) {
      echo 'richtig';
@@ -170,10 +171,12 @@ function showDashboard(): void {
    }
    echo '.</li>';
   echo '</ul>';
+*/
 
   if ( count($stats['uniqueFalseQuestions']) > 0 ) {
+    echo '<h1>Noch nicht richtig beantwortete Fragen</h1>';
     echo '<div class="colorbox center">';
-    echo '<p>Nicht richtig beantworte Fragen. Nochmal versuchen!</p>';
+  //echo '<p>Nicht richtig beantworte Fragen. Nochmal versuchen!</p>';
     echo '<ul class="questions">';
     foreach ($stats['uniqueFalseQuestions'] as $question) {
         $qid = $question['QuestionID'];
@@ -185,22 +188,23 @@ function showDashboard(): void {
     }
     echo '</ul>';
     echo '</div>';
-  }
 
+    echo '<a class="button  next nonext" href="/wrong/answer">Das kann ich besser!</a>';
+  }
+/*
   $pinCode = '';
   if (isset($_SESSION['PinCode'])) {
       $pinCode = htmlspecialchars($_SESSION['PinCode'], ENT_QUOTES, 'UTF-8');
   } else {
       $pinCode = '-';
   }
-
   echo '<form class="userpin readonly hide">';
   echo '    <input type="text" class="pin txtleft" name="PinCode" ' .
        '    value="' .$pinCode . '" readonly onfocus="this.select()">';
   echo '</form>';
   echo '<p class="info">PIN merken um später ';
   echo '<a href="/pin">weiterzuspielen</a></p>';
-
+*/
   echo '</main>';
 }
 /* ========================================================================= */
@@ -260,7 +264,7 @@ function showPinboard(): void {
 /* ========================================================================= */
 /* SHOW SOLO QUESTION
 ============================================================================ */
-function soloQuestion(int $qid): void {
+function soloQuestion(int $qid, string $mode = ''): void {
 
   global $db;
 
@@ -422,8 +426,13 @@ function soloQuestion(int $qid): void {
 
                  $buttonclass = ' next nonext';
                  $buttontext = 'Neue Frage!';
+                 if ($mode === 'wrong') {
+                  $href = '/wrong/answer';
+                 } else {
+                  $href = '/another/question';
+                 }
                  echo '<a class="button ' . $buttonclass
-                                          . '" href="/another/question"'
+                                          . '" href="' . $href . '"'
                                           . 'class="' . $buttonclass
                                           . '">' . $buttontext . '</a>';
 
