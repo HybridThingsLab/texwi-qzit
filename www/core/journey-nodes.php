@@ -574,7 +574,9 @@ function renderEnd(array $route): void
   echo '<main class="theend">' . "\n";
   echo '<h1>Geschafft! Vielen Dank für dein Interesse :)</h1>' . "\n";
   echo '<p><a href="' . $routeUrl  . '/-/again">Nochmal probieren</a></p>' . "\n";
+  echo '<hr class="space xs">';
   echo '<p><a href="/another/quiz">Anderes Quiz</a></p>' . "\n";
+  echo '<p><a href="/show/dashboard">Meine Statistik</a></p>' . "\n";
   echo '</main>' . "\n";
 
 }

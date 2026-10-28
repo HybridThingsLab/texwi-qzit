@@ -111,6 +111,21 @@ main ul {
 .txtcenter { text-align: center !important; }
 .txtright { text-align: right !important; }
 
+/* WHITESPACE
+-------------------------------------------------------- */
+hr.space { display: block;
+           margin: 0;
+           padding: 0;
+           width: 95%;
+           position: relative;
+           visibility: hidden; }
+hr.zero     { height:  0;   }
+hr.space.xs { height:  1vh; }
+hr.space.s  { height:  2vh; }
+hr.space.m  { height:  5vh; }
+hr.space.l  { height: 10vh; }
+hr.space.xl { height: 20vh; }
+
 /* SHARED BUTTON STYLES
 -------------------------------------------------------- */
 a.button,
