@@ -25,14 +25,11 @@ function getSoloQuestion(): int {
 
     global $db;
 
+    $UserHash = setUser();
     $_SESSION['rndqseed'] = rand(); // RESET ANSWER SET
     $queryQuestions = $db->prepare("
         SELECT
             q.QID,
-            COUNT(r.RID) AS answerCount,
-            AVG(qaf.fitness) AS avgFitness,
-            latest.fitness AS latestFitness,
-            latest.EndTime AS latestEndTime,
             CASE
                 -- Never answered
                 WHEN COUNT(r.RID) = 0 THEN 1
@@ -50,7 +47,11 @@ function getSoloQuestion(): int {
         FROM questions q
         LEFT JOIN _responses r
             ON r.QuestionID = q.QID
-           AND r.JourneyHash = ?
+           AND r.JourneyHash IN (
+                SELECT j.JourneyHash
+                FROM _journeys j
+                WHERE j.UserHash = ?
+           )
         LEFT JOIN q_a_fit qaf
             ON qaf.questionID = r.QuestionID
            AND qaf.answerID = r.AnswerID
@@ -65,15 +66,16 @@ function getSoloQuestion(): int {
                AND qaf1.answerID = r1.AnswerID
             INNER JOIN (
                 SELECT
-                    QuestionID,
-                    MAX(RID) AS maxRID
-                FROM _responses
-                WHERE JourneyHash = ?
-                GROUP BY QuestionID
+                    r2.QuestionID,
+                    MAX(r2.RID) AS maxRID
+                FROM _responses r2
+                INNER JOIN _journeys j2
+                    ON j2.JourneyHash = r2.JourneyHash
+                WHERE j2.UserHash = ?
+                GROUP BY r2.QuestionID
             ) latest_r
                 ON latest_r.QuestionID = r1.QuestionID
                AND latest_r.maxRID = r1.RID
-            WHERE r1.JourneyHash = ?
         ) latest
             ON latest.QuestionID = q.QID
         WHERE q.question IS NOT NULL
@@ -88,14 +90,12 @@ function getSoloQuestion(): int {
             RAND()
         LIMIT 1
     ");
-    $journeyHash = setJourney(-1,0);
     $queryQuestions->execute([
-        $journeyHash,
-        $journeyHash,
-        $journeyHash
+        $UserHash,
+        $UserHash
     ]);
 
-    return (int) $queryQuestions->fetchColumn();
+    return (int) ($queryQuestions->fetchColumn() ?: 0);
 }
 /*
 ---------------------------------------------------------------------------- */
@@ -104,6 +104,7 @@ function getWrongAnswer(): int {
     global $db;
 
     $UserHash = setUser();
+    $_SESSION['rndqseed'] = rand(); // RESET ANSWER SET
     $queryQuestions = $db->prepare("
         SELECT r.QuestionID
         FROM _responses r
