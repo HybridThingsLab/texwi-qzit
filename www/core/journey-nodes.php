@@ -6,6 +6,7 @@
 function renderNode(array $route, int $nid): void {
 
     global $db;
+    global $rid;
     global $routeUrl;
     global $routeName;
     global $JourneyHash;
@@ -68,6 +69,10 @@ function renderNode(array $route, int $nid): void {
     if ($nid == 0 &&
         isset($_SESSION[$JourneyHash]['status'])) {
       $_SESSION[$JourneyHash] = []; // CLEAR JOURNEY
+      if ( $rid != '' ) {
+        unset($_SESSION['journeys'][$rid]);
+        $JourneyHash = setJourney($rid);
+      }
     }
 
     /* COUNT STEPS:
