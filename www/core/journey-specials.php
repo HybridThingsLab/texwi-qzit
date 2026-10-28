@@ -181,7 +181,7 @@ function showDashboard(): void {
     foreach ($stats['uniqueFalseQuestions'] as $question) {
         $qid = $question['QuestionID'];
         echo '<li>';
-        echo '<a href="/q/' . $qid . '">';
+        echo '<a href="/a/' . $qid . '">';
         echo getQuestion($qid);
         echo '</a>';
         echo '</li>';
@@ -190,6 +190,10 @@ function showDashboard(): void {
     echo '</div>';
 
     echo '<a class="button  next nonext" href="/wrong/answer">Das kann ich besser!</a>';
+  } else {
+
+    echo '<hr class="space m">';
+    echo '<a class="button  next nonext" href="/another/question">Mehr Fragen!</a>';
   }
 /*
   $pinCode = '';
