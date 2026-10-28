@@ -128,6 +128,10 @@ function renderNode(array $route, int $nid): void {
                 showScoreboard($nid);
                 break;
             }
+            if ($id == "_scoreroute.html") {
+                showScoreboard($nid, 'route-score');
+                break;
+            }
 
             renderStandalone($id, $nid);
             break;

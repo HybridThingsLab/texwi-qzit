@@ -482,7 +482,7 @@ function showPage(string $page): void {
 /* ========================================================================= */
 /* SHOW SCOREBOARD FOR ROUTE/SESSION
 ============================================================================ */
-function showScoreboard(int $nid): void {
+function showScoreboard(int $nid, string $modus = 'default'): void {
 
     global $routeUrl;
     global $JourneyHash;
@@ -491,25 +491,57 @@ function showScoreboard(int $nid): void {
     $thisReferrer = referrerForJourney($JourneyHash);
     $routeID = getRouteID($JourneyHash);
 
-    $journeys = journeyPerUser(
-        journeysPerRouteByReferrerTime($routeID, $thisReferrer)
-    );
-    if (count($journeys) < 5) {
-      $journeys = journeyPerUser(
-          journeysPerRouteByReferrer($routeID, $thisReferrer)
-      );
-    }
-    if (count($journeys) < 5) {
-      $journeys = journeyPerUser(
-          journeysPerRouteByTime($routeID)
-      );
-    }
-    if (count($journeys) < 5) {
-      $journeys = journeyPerUser(
-          journeysPerRoute($routeID)
-      );
-    }
+   /* ===================================================================
+     COLLECT JOURNEYS
+    ===================================================================== */
+    /* SAME ROUTE, SAME REFERRER, MAX 24H
+       FALLBACK: SAME ROUTE, MAX 24H
+    ------------------------------------------------------------------- */
+    if ($modus == 'route-score') {
 
+      $journeys = journeyPerUser(
+          journeysPerRouteByReferrerTime($routeID, $thisReferrer)
+      );
+     if (count($journeys) < 5) {
+       $journeys = journeyPerUser(
+           journeysPerRouteByTime($routeID)
+       );
+     }
+
+    /* TBD!
+       SAME REFERRER, MAX 24H
+       FALLBACK: MAX 24H
+    ------------------------------------------------------------------- */
+    } else if ($modus == 'user-score') {
+
+
+    /* FALLBACK/DEFAULT (FOR NOW)
+    ------------------------------------------------------------------- */
+    } else {
+
+      $journeys = journeyPerUser(
+          journeysPerRouteByReferrerTime($routeID, $thisReferrer)
+      );
+      if (count($journeys) < 5) {
+        $journeys = journeyPerUser(
+            journeysPerRouteByReferrer($routeID, $thisReferrer)
+        );
+      }
+      if (count($journeys) < 5) {
+        $journeys = journeyPerUser(
+            journeysPerRouteByTime($routeID)
+        );
+      }
+      if (count($journeys) < 5) {
+        $journeys = journeyPerUser(
+            journeysPerRoute($routeID)
+        );
+      }
+    }
+   /* =================================================================== */
+
+    /* COLLECT/PREPARE SCORES PER JOURNEY
+    ------------------------------------------------------------------- */
     $scores = [];
     $thisUserScore = false;
     foreach ($journeys as $journey) {
@@ -544,7 +576,8 @@ function showScoreboard(int $nid): void {
         return $b['score'] <=> $a['score'];
     });
 
-    // CLOSE THE OUTER HEAD AND OPEN THE OUTER BODY
+    /* CLOSE HEAD, OPEN BODY
+    ------------------------------------------------------------------- */
     echo '</head>' . "\n";
     echo '<body class="journey scoreboard">' . "\n";
 
@@ -603,11 +636,14 @@ function showScoreboard(int $nid): void {
        if ($jHash == $JourneyHash) {
          echo ' class="you" id="score" ';
        //$name = 'Du';
+         $tdname = '<td class="name"><a href="/show/dashboard">' . $name . '</a></td>';
+       } else {
+         $tdname = '<td class="name">' . $name . '</td>';
        }
        echo '>';
        echo '<td class="n">' . str_pad($step,2,'0',STR_PAD_LEFT) . '</td>';
        echo '<td class="avatar"><img src="/assets/svg/stoffie_happy_01.svg"></td>';
-       echo '<td class="name"><a href="/show/dashboard">' . $name . '</a></td>';
+       echo $tdname;
      //echo '<td class="score points">' . $score . '</td>';
      //echo '<td class="score time">' . $averageTime . '<span class="unit">&#8239;s</span></td>';
        echo '<td class="score time">' . $speed . '</td>';
