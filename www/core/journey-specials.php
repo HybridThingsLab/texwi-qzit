@@ -15,6 +15,7 @@ function showDashboard(): void {
     echo ' empty">';
     echo '<h1>Noch keine Ergebnisse?!</h1>';
     echo '<a class="button nonext next" href="/another/question">Frage beantworten?!</a>';
+/*
     echo '<form method="post" class="userpin" id="nickname">';
     echo '    <input class="pin" type="text" name="PinCode" required ';
     echo ' placeholder="A0DF-GHU2-LI32"';
@@ -23,6 +24,7 @@ function showDashboard(): void {
     echo '        Ich habe eine PIN!';
     echo '    </button>';
     echo '</form>';
+*/
     echo '</main>';
     return;
   }
