@@ -489,6 +489,7 @@ main.scoreboard {
 main.scoreboard #score.error {
   margin-top: 5vh;
   margin-bottom: 2rem;
+  padding-top: 100px;
   color: rgb(250, 115, 155);
   scroll-margin-top: 100vh;
 }
