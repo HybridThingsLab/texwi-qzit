@@ -35,21 +35,23 @@ do
     fi
 done
 
+SOURCENAME=`echo $SOURCE | sed 's/\.otf$//'`
+
 EOT_PATH="$DESTINATION/$FILENAME.eot"
-echo "[OTF ---> EOT]: (over-)write to $EOT_PATH"
+echo "[OTF --> EOT]: (over-)write to $EOT_PATH"
 mkeot ${SOURCE} > ${EOT_PATH}
 
 TTF_PATH="$DESTINATION/$FILENAME.ttf"
-echo "[EOT ---> TTF]: (over-)write to $TTF_PATH"
+echo "[EOT --> TTF]: (over-)write to $TTF_PATH"
 eot2ttf ${EOT_PATH} ${TTF_PATH}
 
 WOFF_PATH="$DESTINATION/$FILENAME.woff"
 echo "[OTF --> WOFF]: (over-)write to $WOFF_PATH"
 sfnt2woff ${SOURCE}
-mv $FILENAME.woff  ${WOFF_PATH}
+mv ${SOURCENAME}.woff ${WOFF_PATH}
 
 WOFF2_PATH="$DESTINATION/$FILENAME.woff2"
-echo "[TTF -> WOFF2]: (over-)write to $WOFF2_PATH"
-woff2_compress ${TTF_PATH} > ${WOFF2_PATH}
+echo "[TTF --> WOFF2]: (over-)write to $WOFF2_PATH"
+woff2_compress ${TTF_PATH} > /dev/null 2>&1
 
 exit 0;
