@@ -245,8 +245,6 @@ function setUser(): string {
 }
 /*
 ---------------------------------------------------------------------------- */
-const PSEUDONYM_SECRET = 'some-long-random-secret'; //TBD: PUT IN ENVIRONMENT VARIABLE
-
 function pseudonymizeIP(string $ip): string {
 
     // NORMALIZE IPv6
