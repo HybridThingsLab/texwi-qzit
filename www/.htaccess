@@ -1,3 +1,12 @@
+# TO DEBUG
+# --------
+  php_flag log_errors on
+  php_value error_log /usr/home/udhhpy/LOG/texquizit_php.log
+
+# FcgidWrapper "/home/httpd/cgi-bin/php85-fcgi-starter.fcgi" .php
+php_value session.gc_maxlifetime 604800
+php_value session.cookie_lifetime 604800
+
 RewriteEngine On
 
 # TELL THE THE BROWSER THERE IS INTENTIONALLY NO FAVICON

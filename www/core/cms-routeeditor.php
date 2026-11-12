@@ -530,9 +530,9 @@ endif;
             value="<?= htmlspecialchars($routeInfo['routeName']) ?>"
             required>
     </label>
-    <label><a href="https://texquizit.h-t-t-p.de/<?=
+    <label><a href="<?= $siteUrl . '/' .
                     htmlspecialchars($routeInfo['shareCode']) ?>">
-            https://texquiz.it/
+            <?= $siteUrl . '/' ?>
            </a>
         <input
             type="text"

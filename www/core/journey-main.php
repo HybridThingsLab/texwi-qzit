@@ -31,9 +31,9 @@ if (isset($_GET['qid']) &&
   $shareCode = '';
 
   if (isset($_GET['wrong'])) {
-    $routeUrl = "https://texquizit.h-t-t-p.de/a";
+    $routeUrl = $siteUrl . "/a";
   } else {
-    $routeUrl = "https://texquizit.h-t-t-p.de/q";
+    $routeUrl = $siteUrl . "/q";
   }
   $nodeUrl =  $routeUrl . '/' . (int)($nid);
 }
@@ -41,7 +41,7 @@ if (isset($_GET['qid']) &&
 ---------------------------------------------------------------------------- */
 if (isset($_GET['route'])) {
   $shareCode = htmlspecialchars($_GET['route']);
-  $routeUrl = "https://texquizit.h-t-t-p.de/" . $shareCode;
+  $routeUrl = $siteUrl . "/" . $shareCode;
   $nodeUrl =  $routeUrl . '/' . (int)($nid + 1);
 }
 /* CHECK/SET VIEW
@@ -229,7 +229,7 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
     $randomR = array_rand($routes);
     $randomRID = $routes[$randomR]['RID'];
     $randomShareCode = $randomR;
-    $randomRouteUrl = "https://texquizit.h-t-t-p.de/" . $randomShareCode;
+    $randomRouteUrl = $siteUrl . "/" . $randomShareCode;
 
     // IS THERE A ACTIVE JOURNEY
     $JourneyHash = $_SESSION['journeys'][$randomRID]['JourneyHash'] ?? null;
@@ -247,7 +247,7 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-question') {
     $_SESSION[$JourneyHash] = []; // CLEAR STORED ANSWERS
 
     $randomQID = getSoloQuestion();
-    $randomQuestionUrl = "https://texquizit.h-t-t-p.de/q/" . $randomQID;
+    $randomQuestionUrl = $siteUrl . "/q/" . $randomQID;
     header("Location: " . $randomQuestionUrl );
 }
 /* FIX WRONG ANSWER
@@ -262,7 +262,7 @@ else if (isset($_GET['special']) && $_GET['special'] === 'wrong-answer') {
       header("Location: /show/dashboard");
       exit;
     }
-    $randomQuestionUrl = "https://texquizit.h-t-t-p.de/a/" . $randomQID;
+    $randomQuestionUrl = $siteUrl . "/a/" . $randomQID;
     header("Location: " . $randomQuestionUrl );
 }
 /* ========================================================================= */
