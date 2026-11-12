@@ -182,8 +182,9 @@ textarea.factsheet {
 }
 .pell-content * {
   position: relative;
-  display: inline !important;
-  margin: 0; padding: 0;
+  margin: 0;
+  margin-bottom: .5em;
+  padding: 0;
   color: #ffffff;
 }
 .pell-content a {
