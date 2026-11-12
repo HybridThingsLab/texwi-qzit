@@ -620,8 +620,12 @@ main.theend > p+p {
     margin-bottom: 1rem;
   }
   main.factsheet {
+    width: 95%;
     padding-right: .5rem;
     line-height: 1.4;
+  }
+  main.factsheet > div > :first-child {
+    padding-right: 16%;
   }
   main.factsheet .button {
     translate: -.25rem;
