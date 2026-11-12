@@ -604,7 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const editor = pell.init({
         element: editorElement,
-        actions: [ 'bold', 'italic', 'underline', 'strikethrough', glossaryLinkAction ],
+        actions: [ 'heading1' , 'bold', 'italic', 'underline', 'strikethrough', glossaryLinkAction ],
         onChange: html => {
             textarea.value = html;
         }

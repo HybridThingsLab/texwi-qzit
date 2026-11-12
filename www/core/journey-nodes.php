@@ -262,12 +262,6 @@ function renderQuestion(array $data, int $nid): void
       echo '</div>' . "\n";
       echo '</div>' . "\n";
       echo '<main class="quiz factsheet">';
-      $h1s = [ 'Schon gewusst?!',
-               'Übrigens!',
-               'Nicht vergessen!',
-               'Außerdem!' ];
-      $h1 = $h1s[array_rand($h1s)];
-      echo '<h1>' . $h1 . '</h1>' . "\n";
       echo '<div>' . "\n";
       echo $factsheet;
       echo '</div>' . "\n";

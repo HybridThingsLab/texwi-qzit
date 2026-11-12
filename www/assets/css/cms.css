@@ -184,8 +184,11 @@ textarea.factsheet {
   position: relative;
   display: inline !important;
   margin: 0; padding: 0;
+  color: #ffffff;
 }
-
+.pell-content a {
+  color: var(--uibase);
+}
 
 /* SAVE
 -------------------------------------------------------- */
