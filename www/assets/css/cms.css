@@ -331,6 +331,9 @@ button.new.route,
 #addNodeForm button {
   width: 100%;
 }
+.routetopics {
+  margin-bottom: 2rem;
+}
 
 /* ===================================================== */
 /* GLOSSAR CHECK

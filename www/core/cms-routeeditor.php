@@ -290,11 +290,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 /* GET QUESTIONS
 ---------------------------------------------------------------------------- */
 $queryQuestions = $db->prepare("
-    SELECT QID, question
-    FROM questions
+    SELECT
+        q.QID,
+        q.question,
+        GROUP_CONCAT(DISTINCT qt.topicID) AS topicIDs
+    FROM questions q
+    LEFT JOIN question_topic qt
+        ON qt.questionID = q.QID
+    GROUP BY q.QID, q.question
+    ORDER BY q.question
 ");
 $queryQuestions->execute();
 $allQuestions = $queryQuestions->fetchAll(PDO::FETCH_ASSOC);
+
+/* GET ALL TOPICS
+---------------------------------------------------------------------------- */
+$query = $db->prepare("
+    SELECT TID, topic
+    FROM topics
+    ORDER BY topic
+");
+$query->execute();
+$allTopics = $query->fetchAll(PDO::FETCH_ASSOC);
+
+/* GET TOPICS FOR ROUTE
+---------------------------------------------------------------------------- */
+$query = $db->prepare("
+    SELECT DISTINCT qt.topicID
+    FROM nodes_route nr
+    JOIN question_topic qt
+        ON qt.questionID = nr.isID
+    WHERE nr.routeID = ?
+      AND nr.isType = 'question'
+");
+$query->execute([$rid]);
+$routeTopicIDs = array_map(
+    'strval',
+    $query->fetchAll(PDO::FETCH_COLUMN)
+);
 
 /* GET STANDALONE NODES
 ---------------------------------------------------------------------------- */
@@ -414,6 +447,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 addNodeToRoute(data);
                 // RESET DROPDOWN
                 addForm.reset();
+                updateRequiredTopics();
             } else {
                 alert('Could not add node.');
             }
@@ -423,6 +457,15 @@ document.addEventListener('DOMContentLoaded', function () {
             alert('Could not add node.');
         });
     });
+
+    topicCheckboxes = document.querySelectorAll('.topic-filter');
+    questionSelect = document.querySelector(
+        '#addNodeForm select[name="node"]'
+    );
+    topicCheckboxes.forEach(cb => {
+        cb.addEventListener('change', filterQuestions);
+    });
+    updateRequiredTopics();
 
     document.getElementById('route')
             .addEventListener('submit', function (event) {
@@ -448,6 +491,7 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(data => {
             if (data.success) {
                 form.closest('li').remove();
+                updateRequiredTopics();
             }
         })
         .catch(console.error);
@@ -508,6 +552,49 @@ function escapeHtml(value) {
     return div.innerHTML;
 }
 
+let topicCheckboxes;
+let questionSelect;
+
+function getRequiredTopics() {
+    const required = new Set();
+    document.querySelectorAll('#route li.question').forEach(li => {
+        const questionID = li.id.replace('node-', '');
+        const option = questionSelect.querySelector(
+            'option[value="question:' + questionID + '"]'
+        );
+        if (!option) {
+            console.warn('Question option not found:', questionID);
+            return;
+        }
+        const topics = JSON.parse(option.dataset.topics || '[]');
+        topics.forEach(id => required.add(String(id)));
+    });
+    return required;
+}
+
+function updateRequiredTopics() {
+    if (!topicCheckboxes) return;
+    topicCheckboxes.forEach(cb => {
+        const required = cb.dataset.required === '1';
+        cb.checked = required || cb.checked;
+        cb.disabled = required;
+    });
+    filterQuestions();
+}
+
+function filterQuestions() {
+    if (!questionSelect || !topicCheckboxes) return;
+    const selected = [...topicCheckboxes]
+        .filter(cb => cb.checked)
+        .map(cb => cb.value);
+    questionSelect.querySelectorAll('option[data-topics]')
+        .forEach(option => {
+            const topics = JSON.parse(option.dataset.topics || '[]');
+            const matches = selected.length === 0 ||
+                topics.some(id => selected.includes(String(id)));
+            option.hidden = !matches;
+        });
+}
 </script>
 </head>
 <body class="cms routes">
@@ -608,7 +695,20 @@ endif;
 <option value="" disabled selected>-- Node wählen --</option>
     <optgroup label="Fragen">
         <?php foreach ($allQuestions as $question): ?>
-            <option value="question:<?= (int)$question['QID'] ?>">
+            <option value="question:<?= (int)$question['QID'] ?>"
+                    data-topics="<?= htmlspecialchars(
+                    json_encode(
+                        $question['topicIDs']
+                            ? array_map(
+                                'intval',
+                                explode(',', $question['topicIDs'])
+                            )
+                            : []
+                    ),
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?>"
+            >
                 <?= htmlspecialchars($question['question']) ?>
             </option>
         <?php endforeach; ?>
@@ -625,6 +725,26 @@ endif;
         Hinzufügen
     </button>
 </form>
+
+<div class="routetopics">
+    <h3>Themengebiete</h3>
+    <?php foreach ($allTopics as $topic): ?>
+        <?php
+        $tid = (string)$topic['TID'];
+        $required = in_array($tid, $routeTopicIDs, true);
+        ?>
+        <label>
+            <input
+                type="checkbox"
+                class="topic-filter"
+                value="<?= htmlspecialchars($tid) ?>"
+                <?= $required ? 'checked disabled' : '' ?>
+                data-required="<?= $required ? '1' : '0' ?>"
+            >
+            <?= htmlspecialchars($topic['topic']) ?>
+        </label>
+    <?php endforeach; ?>
+</div>
 
 <?php include __DIR__ . '/cms-footer.php'; ?>
 
