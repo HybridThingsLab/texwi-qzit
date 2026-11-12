@@ -9,6 +9,7 @@
      body {
        background: linear-gradient( to bottom, var(--white) 0, var(--primary-light) 100%);
        -webkit-user-select: none;
+       overflow-x: hidden;
      }
      .button.next {
        display: flex;
@@ -17,11 +18,21 @@
        transform: translate(-50%, -50%);
        margin: auto;
     }
+    h1 {
+      font-size: 1.3rem;
+      margin-bottom: 1em;
+    }
     </style>
 </head>
 <body class="journey landing">
-<h1> Willkommen beim Forscherinnen-Camp 🙂👋 </h1>
-<p>Hier geht's zum <a href="https://texquizit.h-t-t-p.de/forscherinnen_camp">Quiz</a></p>
+<main>
+<h1> Willkommen beim <span style="white-space: nowrap">Forscherinnen-Camp 🙂👋</span></h1>
+
+<p>Woher kommt die Baumwolle in deinem T-Shirt? Und was passiert eigentlich, bis es im Laden hängt? Das und einiges mehr darüber, wie Kleidung hergestellt wird und was du selbst für mehr Nachhaltigkeit tun kannst, erfährst du in diesem Lernpfad.</p>
+
+<p>Nach vielen Fragen findest du kurze Zusatzinfos, die dir die Antwort erklären. Dazwischen gibt es ein paar Aufgaben, bei denen du zuschauen, ausprobieren oder einfach kurz durchatmen kannst. Das Quiz ist ganz neu und du bist eine der Ersten, die es durchspielen. Deshalb sag uns einfach, wenn dir etwas auffällt oder unklar ist, auch wenn es dir nur eine Kleinigkeit zu sein scheint :)</p>
+
 <a class="button next text" href="https://texquizit.h-t-t-p.de/forscherinnen_camp">Zum Quiz!</a>
+</main>
 </body>
 </html>
