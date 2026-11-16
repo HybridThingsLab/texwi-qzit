@@ -781,7 +781,10 @@ function optimizeHTML(string $file): string {
        $videoHash = hash_file('sha256', $real);
        $optimized = true;
        foreach ([720, 1280, 1920] as $width) {
-          if (!is_file($shrink . '/' . $videoHash . '-' . $width . '.mp4')) {
+          if (!is_file($shrink . '/' .
+                       $videoHash . '-' .
+                       str_pad($width, 4, '0', STR_PAD_LEFT) .
+                       '.mp4')) {
               $optimized = false;
               break;
           }
@@ -936,7 +939,10 @@ function optimizeVideos(DOMDocument $dom, string $source): void {
        $variants = [720, 1280, 1920];
        $available = true;
        foreach ($variants as $width) {
-           if (!is_file($shrink . '/' . $hash . '-' . $width . '.mp4')) {
+           if (!is_file($shrink . '/' .
+                        $hash . '-' .
+                        str_pad($width, 4, '0', STR_PAD_LEFT) .
+                        '.mp4')) {
                $available = false;
                break;
            }
