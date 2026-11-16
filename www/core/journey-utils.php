@@ -796,13 +796,11 @@ function optimizeHTML(string $file): string {
            (int)$poster;
     }
 
-    $hash = hash('sha256',
-        $source .
-        $html .
-        implode('', $dependencies) .
-        implode('', $videoDependencies)
-    );
-    $baseHash = substr($hash, 0, 10);
+    $hash = substr(hash('sha256', $source),0,16) .
+            substr(hash('sha256', $html),0,16) .
+            substr(hash('sha256', implode('',$dependencies)),0,16) .
+            substr(hash('sha256', implode('', $videoDependencies)),0,16);
+    $baseHash = substr($hash, 0, 64);
     $cached = $shrink . '/' . $baseHash . '.html';
 
     // RETURN CACHED HTML
