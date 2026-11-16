@@ -44,12 +44,12 @@ body {
   background: var(--background-gradient);
   background-repeat: no-repeat;
 }
-body.landing,
 body.standalone {
   min-height: 100dvh;
 }
 body.landing {
   padding: 0 1rem;
+  min-height: calc(100dvh - 1rem);
 }
 body.standalone {
   background-image: linear-gradient(
@@ -197,6 +197,34 @@ button.button.nonext {
   text-decoration: none;
   text-align: center;
   line-height: 0;
+}
+/* ===================================================== */
+/* LANDING
+======================================================== */
+.landing .fullscreen {
+  position: fixed;
+  display: block;
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+}
+.landing img.fullscreen {
+  z-index: -1;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.landing video {
+  width: calc(100% - 2rem);
+  max-width: calc(650px - 2rem);
+  margin-top: 1rem;
+}
+.landing video.fullscreen {
+  max-height: 100%;
+  max-width: none;
+  object-fit: contain;
+  z-index: 0;
 }
 /* ===================================================== */
 /* PAGES

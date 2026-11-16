@@ -563,7 +563,8 @@ function renderLanding(string $file): void
         echo $file . ' not found';
         return;
     }
-    $html = file_get_contents($path);
+  //$html = file_get_contents($path);
+    $html = optimizeHTML($path);
     if ($html === false) {
         echo 'Could not load ' . $path;
         return;
