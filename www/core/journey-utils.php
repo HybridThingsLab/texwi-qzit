@@ -704,11 +704,13 @@ function cleanTrackingUrl(): void {
 function optimizeHTML(string $file): string {
 
     $root = realpath($_SERVER['DOCUMENT_ROOT']);
+    if (!$root) return '';
+
     $source = realpath(
         str_starts_with($file, '/') ? $file : $root . '/' . $file
     );
     // ALLOW ONLY FILES INSIDE WEBROOT
-    if (!$root || !$source ||
+    if (!$source ||
         !str_starts_with($source, $root . DIRECTORY_SEPARATOR) ||
         !is_file($source)) {
         return '';
@@ -718,9 +720,10 @@ function optimizeHTML(string $file): string {
     if ($html === false) return '';
 
     $shrink = $root . '/.shrink';
-    $images = $shrink . '/img';
-    if (!is_dir($images)) {
-        mkdir($images, 0755, true);
+    if (!is_dir($shrink) ||
+        !is_writable($shrink)) {
+      error_log('Optimizer: Shrink directory is not writable: ' . $shrink);
+      return '';
     }
 
     // PARSE HTML
@@ -729,16 +732,18 @@ function optimizeHTML(string $file): string {
     $dom->loadHTML('<?xml encoding="UTF-8">' . $html);
     libxml_clear_errors();
 
-    // RESOLVE IMAGE PATH AND COLLECT DEPENDENCIES
+    // RESOLVE IMAGE PATHS AND COLLECT DEPENDENCIES
     $imageFiles = [];
     foreach ($dom->getElementsByTagName('img') as $img) {
        $src = $img->getAttribute('src');
-       if (!$src || str_starts_with($src, 'data:') ||
+       if (!$src ||
+           str_starts_with($src, 'data:') ||
            preg_match('~^(https?:)?//~i', $src)) {
            continue;
        }
        $urlPath = parse_url($src, PHP_URL_PATH);
        if (!$urlPath) continue;
+
        $path = str_starts_with($urlPath, '/')
            ? $root . $urlPath
            : dirname($source) . '/' . $urlPath;
@@ -758,7 +763,10 @@ function optimizeHTML(string $file): string {
     $hash = hash('sha256',
         $source . $html . implode('', $dependencies)
     );
-    $cached = $shrink . '/' . $hash . '.html';
+    $baseHash = substr($hash, 0, 10);
+    $cached = $shrink . '/' . $baseHash . '.html';
+
+    // RETURN CACHED HTML
     if (is_file($cached)) {
         return file_get_contents($cached);
     }
@@ -786,11 +794,10 @@ function optimizeHTML(string $file): string {
        $original = @$loaders[$type]($real);
        if (!$original) continue;
 
+       // IMAGE CACHE: HASH ORIGINAL IMAGE CONTENT
        $imageHash = hash_file('sha256', $real);
        $srcset = [];
-       $widths = array_unique([
-            480, 960, 1440, $width
-       ]);
+       $widths = array_unique([480, 960, 1440, $width]);
        sort($widths);
        foreach ($widths as $targetWidth) {
            if ($targetWidth > $width) continue;
@@ -798,9 +805,12 @@ function optimizeHTML(string $file): string {
            $targetHeight = (int) round(
                $height * $targetWidth / $width
            );
-           $name = $imageHash . '-' . $targetWidth . '.webp';
-           $output = $images . '/' . $name;
-
+           // SHARED IMAGE CACHE
+           $name = $imageHash
+                 . '-'
+                 . str_pad($targetWidth, 4, '0', STR_PAD_LEFT)
+                 . '.webp';
+           $output = $shrink . '/' . $name;
            if (!is_file($output)) {
                $resized = imagecreatetruecolor(
                    $targetWidth,
@@ -818,14 +828,17 @@ function optimizeHTML(string $file): string {
                imagedestroy($resized);
            }
            if (is_file($output)) {
-               $srcset[] = '/.shrink/img/' . $name .
+               $srcset[] = '/.shrink/' . $name .
                    ' ' . $targetWidth . 'w';
            }
        }
        imagedestroy($original);
        if ($srcset) {
            $img->setAttribute('srcset', implode(', ', $srcset));
-           $img->setAttribute('sizes', '100vw');
+
+           if (!$img->hasAttribute('sizes')) {
+               $img->setAttribute('sizes', '100vw');
+           }
        }
     }
     // SAVE OPTIMIZED HTML
