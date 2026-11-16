@@ -474,6 +474,20 @@ main.factsheet p:first-of-type {
 .standalone #gamification {
   margin-bottom: -50px !important;
 }
+.standalone .fullscreen {
+  position: fixed;
+  margin: 0;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.standalone .fullscreen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
 
 /* SCOREBOARD
 -------------------------------------------------------- */
