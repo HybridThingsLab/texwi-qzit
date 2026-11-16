@@ -974,6 +974,7 @@ function optimizeVideos(DOMDocument $dom, string $source): void {
                $element->parentNode->removeChild($element);
            }
            // ADD RESPONSIVE SOURCES
+           $firstChild = $video->firstChild;
            foreach ($variants as $width) {
                $sourceElement = $dom->createElement('source');
                $sourceElement->setAttribute(
@@ -994,7 +995,7 @@ function optimizeVideos(DOMDocument $dom, string $source): void {
                }
                $video->insertBefore(
                    $sourceElement,
-                   $video->firstChild
+                   $firstChild
                );
            }
            // POSTER
