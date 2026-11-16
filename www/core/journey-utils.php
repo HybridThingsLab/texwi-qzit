@@ -760,8 +760,44 @@ function optimizeHTML(string $file): string {
     foreach ($imageFiles as $src => $path) {
        $dependencies[] = $src . ':' . hash_file('sha256', $path);
     }
+    // COLLECT VIDEO DEPENDENCIES
+    $videoDependencies = [];
+    foreach ($dom->getElementsByTagName('video') as $video) {
+       $src = $video->getAttribute('src');
+       if (!$src) continue;
+
+       $urlPath = parse_url($src, PHP_URL_PATH);
+       if (!$urlPath) continue;
+
+       $path = str_starts_with($urlPath, '/')
+           ? $root . $urlPath
+           : dirname($source) . '/' . $urlPath;
+       $real = realpath($path);
+       if (!$real || !is_file($real) ||
+           !str_starts_with($real, $root . DIRECTORY_SEPARATOR)) {
+           continue;
+       }
+
+       $videoHash = hash_file('sha256', $real);
+       $optimized = true;
+       foreach ([720, 1280, 1920] as $width) {
+          if (!is_file($shrink . '/' . $videoHash . '-' . $width . '.mp4')) {
+              $optimized = false;
+              break;
+          }
+       }
+       $poster = is_file($shrink . '/' . $videoHash . '.webp');
+       $videoDependencies[] = $src . ':' .
+           $videoHash . ':' .
+           (int)$optimized . ':' .
+           (int)$poster;
+    }
+
     $hash = hash('sha256',
-        $source . $html . implode('', $dependencies)
+        $source .
+        $html .
+        implode('', $dependencies) .
+        implode('', $videoDependencies)
     );
     $baseHash = substr($hash, 0, 10);
     $cached = $shrink . '/' . $baseHash . '.html';
@@ -846,6 +882,129 @@ function optimizeHTML(string $file): string {
     file_put_contents($cached, $optimized);
 
     return $optimized;
+}
+/*
+---------------------------------------------------------------------------- */
+function optimizeVideos(DOMDocument $dom, string $source): void {
+
+    $root = realpath($_SERVER['DOCUMENT_ROOT']);
+    if (!$root) return;
+
+    $shrink = $root . '/.shrink';
+    if (!is_dir($shrink) ||
+        !is_writable($shrink)) {
+      error_log('Optimizer: Shrink directory is not writable: ' . $shrink);
+      return;
+    }
+
+    // COLLECT ELEMENTS FIRST (DOMNodeList IS LIVE)
+    $videos = [];
+    foreach ($dom->getElementsByTagName('video') as $video) {
+       $videos[] = $video;
+    }
+    foreach ($videos as $video) {
+       $src = $video->getAttribute('src');
+       if (!$src) continue;
+
+       // ONLY LOCAL FILES
+       if (preg_match('~^(https?:)?//|^data:~i', $src)) {
+           continue;
+       }
+       $urlPath = parse_url($src, PHP_URL_PATH);
+       if (!$urlPath || !str_ends_with(strtolower($urlPath), '.mp4')) {
+           continue;
+       }
+
+       // RESOLVE SOURCE
+       $path = str_starts_with($urlPath, '/')
+           ? $root . $urlPath
+           : dirname($source) . '/' . $urlPath;
+       $real = realpath($path);
+
+       if (!$real || !is_file($real) ||
+           !str_starts_with($real, $root . DIRECTORY_SEPARATOR)) {
+           continue;
+       }
+
+       // CONTENT HASH
+       $hash = hash_file('sha256', $real);
+       if (!$hash) continue;
+
+       $optimized = $shrink . '/' . $hash . '.mp4';
+       $poster = $shrink . '/' . $hash . '.webp';
+       $task = $shrink . '/' . $hash . '.json';
+
+       // CREATE TASK IF OPTIMIZED VIDEO DOES NOT EXIST
+       if (!is_file($optimized) && !is_file($task)) {
+           $data = [
+               'hash' => $hash,
+               'source' => ltrim(str_replace($root, '', $real), '/'),
+               'filename' => basename($real),
+               'status' => 'pending',
+               'created' => time(),
+               'poster' => true
+           ];
+           $json = json_encode(
+               $data,
+               JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES
+           );
+           if ($json === false ||
+               file_put_contents($task, $json, LOCK_EX) === false) {
+               error_log('Video optimizer: Could not create task: ' . $task);
+           }
+       }
+       // USE OPTIMIZED VERSION IF EXISTING
+       $variants = [720, 1280, 1920];
+       $available = true;
+       foreach ($variants as $width) {
+           if (!is_file($shrink . '/' . $hash . '-' . $width . '.mp4')) {
+               $available = false;
+               break;
+           }
+       }
+       if ($available) {
+           $video->removeAttribute('src');
+           // REMOVE EXISTING SOURCE ELEMENTS
+           $sources = [];
+           foreach ($video->getElementsByTagName('source') as $element) {
+               $sources[] = $element;
+           }
+           foreach ($sources as $element) {
+               $element->parentNode->removeChild($element);
+           }
+           // ADD RESPONSIVE SOURCES
+           foreach ($variants as $width) {
+               $sourceElement = $dom->createElement('source');
+               $sourceElement->setAttribute(
+                   'src',
+                   '/.shrink/' . $hash . '-' . $width . '.mp4'
+               );
+               $sourceElement->setAttribute('type', 'video/mp4');
+               if ($width === 720) {
+                   $sourceElement->setAttribute(
+                       'media',
+                       '(max-width: 720px)'
+                   );
+               } elseif ($width === 1280) {
+                   $sourceElement->setAttribute(
+                       'media',
+                       '(max-width: 1280px)'
+                   );
+               }
+               $video->insertBefore(
+                   $sourceElement,
+                   $video->firstChild
+               );
+           }
+           // POSTER
+           if (is_file($poster) && !$video->hasAttribute('poster')) {
+               $video->setAttribute(
+                   'poster',
+                   '/.shrink/' . $hash . '.webp'
+               );
+           }
+       }
+    }
 }
 /*
 ---------------------------------------------------------------------------- */

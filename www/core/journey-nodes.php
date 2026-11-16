@@ -449,7 +449,7 @@ function renderStandalone(string $file, int $nid): void
         return;
     }
   //$html = file_get_contents($path);
-    $html = optimizeHTML($standaloneDir . $file);
+    $html = optimizeHTML($path);
     if ($html === false) {
         echo 'Could not load standalone node.';
         return;
@@ -466,6 +466,9 @@ function renderStandalone(string $file, int $nid): void
         LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
     );
     libxml_clear_errors();
+
+    // OPTIMIZE VIDEOS
+    optimizeVideos($dom, $path);
 
     /* HEAD
     ------------------------------------------------------------------- */

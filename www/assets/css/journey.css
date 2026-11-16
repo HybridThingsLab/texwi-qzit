@@ -488,6 +488,12 @@ main.factsheet p:first-of-type {
   object-position: center;
   display: block;
 }
+.standalone video {
+  width: 100%;
+  max-width: calc(650px - 2rem);
+  margin-top: 1rem;
+}
+
 
 /* SCOREBOARD
 -------------------------------------------------------- */
