@@ -448,7 +448,8 @@ function renderStandalone(string $file, int $nid): void
     ) { echo 'Standalone node not found.';
         return;
     }
-    $html = file_get_contents($path);
+  //$html = file_get_contents($path);
+    $html = optimizeHTML($standaloneDir . $file);
     if ($html === false) {
         echo 'Could not load standalone node.';
         return;

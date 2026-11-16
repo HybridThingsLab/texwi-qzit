@@ -701,4 +701,139 @@ function cleanTrackingUrl(): void {
 }
 /*
 ---------------------------------------------------------------------------- */
+function optimizeHTML(string $file): string {
+
+    $root = realpath($_SERVER['DOCUMENT_ROOT']);
+    $source = realpath(
+        str_starts_with($file, '/') ? $file : $root . '/' . $file
+    );
+    // ALLOW ONLY FILES INSIDE WEBROOT
+    if (!$root || !$source ||
+        !str_starts_with($source, $root . DIRECTORY_SEPARATOR) ||
+        !is_file($source)) {
+        return '';
+    }
+
+    $html = file_get_contents($source);
+    if ($html === false) return '';
+
+    $shrink = $root . '/.shrink';
+    $images = $shrink . '/img';
+    if (!is_dir($images)) {
+        mkdir($images, 0755, true);
+    }
+
+    // PARSE HTML
+    libxml_use_internal_errors(true);
+    $dom = new DOMDocument();
+    $dom->loadHTML('<?xml encoding="UTF-8">' . $html);
+    libxml_clear_errors();
+
+    // RESOLVE IMAGE PATH AND COLLECT DEPENDENCIES
+    $imageFiles = [];
+    foreach ($dom->getElementsByTagName('img') as $img) {
+       $src = $img->getAttribute('src');
+       if (!$src || str_starts_with($src, 'data:') ||
+           preg_match('~^(https?:)?//~i', $src)) {
+           continue;
+       }
+       $urlPath = parse_url($src, PHP_URL_PATH);
+       if (!$urlPath) continue;
+       $path = str_starts_with($urlPath, '/')
+           ? $root . $urlPath
+           : dirname($source) . '/' . $urlPath;
+       $real = realpath($path);
+       if (!$real || !is_file($real) ||
+           !str_starts_with($real, $root . DIRECTORY_SEPARATOR)) {
+           continue;
+       }
+       $imageFiles[$src] = $real;
+    }
+
+    // CACHE KEY: HTML + SOURCE PATH + IMAGE CONTENTS
+    $dependencies = [];
+    foreach ($imageFiles as $src => $path) {
+       $dependencies[] = $src . ':' . hash_file('sha256', $path);
+    }
+    $hash = hash('sha256',
+        $source . $html . implode('', $dependencies)
+    );
+    $cached = $shrink . '/' . $hash . '.html';
+    if (is_file($cached)) {
+        return file_get_contents($cached);
+    }
+
+    // OPTIMIZE IMAGES
+    foreach ($dom->getElementsByTagName('img') as $img) {
+       $src = $img->getAttribute('src');
+       if (!isset($imageFiles[$src])) continue;
+
+       $real = $imageFiles[$src];
+       $info = @getimagesize($real);
+       if (!$info) continue;
+
+       [$width, $height, $type] = $info;
+       $loaders = [
+           IMAGETYPE_JPEG => 'imagecreatefromjpeg',
+           IMAGETYPE_PNG  => 'imagecreatefrompng',
+           IMAGETYPE_WEBP => 'imagecreatefromwebp'
+       ];
+       if (!isset($loaders[$type]) ||
+           !function_exists($loaders[$type]) ||
+           !function_exists('imagewebp')) {
+           continue;
+       }
+       $original = @$loaders[$type]($real);
+       if (!$original) continue;
+
+       $imageHash = hash_file('sha256', $real);
+       $srcset = [];
+       $widths = array_unique([
+            480, 960, 1440, $width
+       ]);
+       sort($widths);
+       foreach ($widths as $targetWidth) {
+           if ($targetWidth > $width) continue;
+
+           $targetHeight = (int) round(
+               $height * $targetWidth / $width
+           );
+           $name = $imageHash . '-' . $targetWidth . '.webp';
+           $output = $images . '/' . $name;
+
+           if (!is_file($output)) {
+               $resized = imagecreatetruecolor(
+                   $targetWidth,
+                   $targetHeight
+               );
+               imagealphablending($resized, false);
+               imagesavealpha($resized, true);
+               imagecopyresampled(
+                   $resized, $original,
+                   0, 0, 0, 0,
+                   $targetWidth, $targetHeight,
+                   $width, $height
+               );
+               imagewebp($resized, $output, 80);
+               imagedestroy($resized);
+           }
+           if (is_file($output)) {
+               $srcset[] = '/.shrink/img/' . $name .
+                   ' ' . $targetWidth . 'w';
+           }
+       }
+       imagedestroy($original);
+       if ($srcset) {
+           $img->setAttribute('srcset', implode(', ', $srcset));
+           $img->setAttribute('sizes', '100vw');
+       }
+    }
+    // SAVE OPTIMIZED HTML
+    $optimized = $dom->saveHTML();
+    file_put_contents($cached, $optimized);
+
+    return $optimized;
+}
+/*
+---------------------------------------------------------------------------- */
 /* ========================================================================= */
