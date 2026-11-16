@@ -790,7 +790,7 @@ function optimizeHTML(string $file): string {
        $videoDependencies[] = $src . ':' .
            $videoHash . ':' .
            (int)$optimized . ':' .
-           (int)is_file($shrink . '/' . $videoHash . '.webp');
+           (int)$poster;
     }
 
     $hash = hash('sha256',
