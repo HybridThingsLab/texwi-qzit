@@ -13,7 +13,7 @@ RewriteRule ^cms/?$ /cms/r/manager [R=301,L]
 RewriteRule ^stats/?$ /stats/u/all [R=301,L]
 
 # DO NOT REWRITE THESE DIRECTORIES
-RewriteRule ^(?:assets|standalone|landing|\.cache|\.shrink)(?:/|$) - [L]
+RewriteRule ^(?:assets|standalone|landing|\.cache|\.shrink|core/upload-shrink.php)(?:/|$) - [L]
 
 # DO NOT REWRITE PHP ENTRY POINTS
 RewriteRule ^cms\.php$ - [L]
