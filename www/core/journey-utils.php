@@ -790,7 +790,7 @@ function optimizeHTML(string $file): string {
        $videoDependencies[] = $src . ':' .
            $videoHash . ':' .
            (int)$optimized . ':' .
-           (int)$poster;
+           (int)is_file($shrink . '/' . $videoHash . '.webp');
     }
 
     $hash = hash('sha256',
@@ -930,12 +930,20 @@ function optimizeVideos(DOMDocument $dom, string $source): void {
        $hash = hash_file('sha256', $real);
        if (!$hash) continue;
 
-       $optimized = $shrink . '/' . $hash . '.mp4';
-       $poster = $shrink . '/' . $hash . '.webp';
        $task = $shrink . '/' . $hash . '.json';
+       $poster = $shrink . '/' . $hash . '.webp';
 
-       // CREATE TASK IF OPTIMIZED VIDEO DOES NOT EXIST
-       if (!is_file($optimized) && !is_file($task)) {
+       $variants = [720, 1280, 1920];
+       $available = true;
+       foreach ($variants as $width) {
+           if (!is_file($shrink . '/' . $hash . '-' . $width . '.mp4')) {
+               $available = false;
+               break;
+           }
+       }
+
+       // CREATE TASK ONLY IF NOT OPTIMIZED  AND NO TASK EXISTS
+       if (!$available && !is_file($task)) {
            $data = [
                'hash' => $hash,
                'source' => ltrim(str_replace($root, '', $real), '/'),
@@ -954,15 +962,8 @@ function optimizeVideos(DOMDocument $dom, string $source): void {
            }
        }
        // USE OPTIMIZED VERSION IF EXISTING
-       $variants = [720, 1280, 1920];
-       $available = true;
-       foreach ($variants as $width) {
-           if (!is_file($shrink . '/' . $hash . '-' . $width . '.mp4')) {
-               $available = false;
-               break;
-           }
-       }
        if ($available) {
+
            $video->removeAttribute('src');
            // REMOVE EXISTING SOURCE ELEMENTS
            $sources = [];
