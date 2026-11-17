@@ -163,9 +163,11 @@ function renderNode(array $route, int $nid): void {
                      'question' => 'Oh?! Das ging aber schnell. Bist du ein Roboter?',],
                      'answers' => [
                     ['AID' => -1, 'fitness' => 100,
-                     'answer' => 'Nein! Ich bin ein Mensch.'],
+                     'answer' => 'Ich bin ein Mensch!'],
                     ['AID' => -2, 'fitness' => 0,
-                     'answer' => 'Stimmt. Ich bin eine Maschine.'],],
+                     'answer' => 'Gut erkannt. Ich bin ein Roboter.'],
+                    ['AID' => -2, 'fitness' => 0,
+                     'answer' => 'Stimmt. Ich bin ein Roboter.'],],
                     ];
             renderQuestion($data, $nid);
             break;
