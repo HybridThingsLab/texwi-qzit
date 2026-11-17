@@ -9,6 +9,10 @@ require __DIR__ . '/stat-utils.php';
 ---------------------------------------------------------------------------- */
 cleanTrackingUrl();
 
+/* BOTCHECK/BLOCK
+---------------------------------------------------------------------------- */
+botBlock();
+
 /* SET DEFAULTS/FALLBACKS
 ---------------------------------------------------------------------------- */
 $shareCode = ''; $routeUrl = ''; $nodeUrl = '';
@@ -171,6 +175,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $_SESSION['botcheckdone'] = true;
       $requestUrl = $_SERVER['REQUEST_URI'] ?? '';
       $nodeUrl = $siteUrl . $requestUrl;
+      $_SESSION['botcheckcount'] = ($_SESSION['botcheckcount'] ?? 0) + 1;
       header("Location: " . $nodeUrl);
       exit;
     }

@@ -1014,4 +1014,51 @@ function optimizeVideos(DOMDocument $dom, string $source): void {
 }
 /*
 ---------------------------------------------------------------------------- */
+function botBlock(): void {
+
+    global $db;
+
+    if (($_SESSION['botcheckcount'] ?? 0) >= 5) {
+      http_response_code(403);
+    ?>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/botcheck.css" />
+</head>
+<body>
+<main>
+<h1>Nicht für Bots. Sorrynotsorry.</h1>
+</main>
+</body>
+</html>
+    <?php
+
+    // SAVE BOTCHECK IN DATABASE (ONCE)
+    if (($_SESSION['botcheckcount'] ?? 0) == 5) {
+
+      $UserHash = setUser();
+      $blockTime = new DateTimeImmutable('now',
+                        new DateTimeZone('Europe/Berlin'));
+      $query = $db->prepare("
+          INSERT INTO _botblock (UserHash, blockTime)
+          VALUES (?, ?)
+          ON DUPLICATE KEY UPDATE
+              blockTime = VALUES(blockTime)
+      ");
+      $query->execute([
+          $UserHash,
+          $blockTime->format('Y-m-d H:i:s.u')
+      ]);
+    }
+
+    $_SESSION['botcheckcount']++;
+    exit;
+    }
+}
+/*
+---------------------------------------------------------------------------- */
 /* ========================================================================= */
