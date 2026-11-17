@@ -9,10 +9,13 @@ footer,
   display: none;
 }
 .quiz-option span {
-  background-color: #ff5252;
-  box-shadow: rgb(255, 150, 164) 0px -6px 0px 0px inset;
+  background-color: #ff5252 !important;
+  box-shadow: rgb(255, 150, 164) 0px -6px 0px 0px inset !important;
 }
 .quiz-option:hover span {
   background-color: #e80000;
+}
+.quiz-option input:checked + span {
+  background-color: #d50000 !important;
 }
 /* ===================================================== */

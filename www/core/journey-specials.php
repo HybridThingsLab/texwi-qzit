@@ -306,6 +306,42 @@ function soloQuestion(int $qid, string $mode = ''): void {
       }
   }
 
+  /* TRIGGER BOTCHECK BASED ON PREVIOUS RESPONSE TIME
+  ------------------------------------------------------------------- */
+  $nodes = $_SESSION[$JourneyHash]['nodes'] ?? [];
+  $latestNid = array_key_last($nodes);
+  $s = $nodes[$latestNid]['StartTime'] ?? 0;
+  $e = $nodes[$latestNid]['EndTime'] ?? 0;
+  $responseTime = $e - $s;
+  if ( $responseTime > 0 &&
+       $responseTime < 1.0 &&
+      ($_SESSION['botcheckdone'] ?? false) == false) {
+    $botcheck = true;
+    $_SESSION['botcheckdone'] = true;
+    $data = ['botcheck' => true,
+             'question' =>
+            ['QID' => 0,
+             'question' => 'Oh?! Das ging aber schnell. Bist du ein Roboter?',],
+             'answers' => [
+            ['AID' => -1, 'fitness' => 100,
+             'answer' => 'Ich bin ein Mensch!'],
+            ['AID' => -2, 'fitness' => 0,
+             'answer' => 'Gut erkannt. Ich bin ein Roboter.'],
+            ['AID' => -2, 'fitness' => 0,
+             'answer' => 'Stimmt. Ich bin ein Roboter.'],],
+            ];
+    $question = $data['question'];
+    $answers  = $data['answers'];
+    $factsheet = null;
+    $storedAnswer = null;
+    $storedAnswerRight = false;
+    $_SESSION['botcheck'] = true;
+    echo '<link rel="stylesheet" href="/assets/css/botcheck.css">' . "\n";
+  } else {
+    $botcheck = false;
+    $_SESSION['botcheckdone'] = false;
+  }
+
   /* PREPARE ANSWER SET
   ------------------------------------------------------------------- */
   $seed = $_SESSION['rndqseed'] ?? rand(); // SET SEED
