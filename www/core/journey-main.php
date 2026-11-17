@@ -113,6 +113,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pinCode  = $_POST['PinCode'] ?? '';
     $action   = $_POST['action'] ?? '';
 
+    /*
+    -------------------------------------------------------------------- */
     if ( $action == 'setnick' ||
          $action == 'keepon' ) {
 
@@ -141,6 +143,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       exit;
     }
 
+    /* HANDLE RESPONSES
+    ==================================================================== */
     $isAjax = str_contains(
         $_SERVER['HTTP_ACCEPT'] ?? '',
         'application/json'
@@ -149,12 +153,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nid = (int)$nid;
     $qid = filter_input(INPUT_POST, 'qid', FILTER_VALIDATE_INT);
     $aid = filter_input(INPUT_POST, 'answer', FILTER_VALIDATE_INT);
-
     $timebonus = filter_input(INPUT_POST, 'timebonus', FILTER_VALIDATE_INT);
     if ($timebonus === false || $timebonus === null) {
         $timebonus = 0;
     }
 
+    /* HANDLE BOTCHECK
+    -------------------------------------------------------------------- */
+    if ($qid === 0 && $aid === -1) {
+      $_SESSION['botcheckdone'] = true;
+      $requestUrl = $_SERVER['REQUEST_URI'] ?? '';
+      $nodeUrl = $siteUrl . $requestUrl;
+      header("Location: " . $nodeUrl);
+      exit;
+    }
+    if ($qid === 0 && $aid === -2) {
+      $_SESSION['botcheckdone'] = true;
+      $requestUrl = $_SERVER['REQUEST_URI'] ?? '';
+      $nodeUrl = $siteUrl . $requestUrl;
+      header("Location: " . $nodeUrl);
+      exit;
+    }
+
+    /* INVALID ANSWER
+    -------------------------------------------------------------------- */
     if (!$qid || !$aid) {
         http_response_code(400);
 
@@ -169,6 +191,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit('Invalid answer.');
     }
 
+    /* STORE ANSWER
+    -------------------------------------------------------------------- */
     storeAnswer($nid, $qid, $aid, $timebonus);
     $debugResponse = getStoredResponse($JourneyHash, $nid);
 

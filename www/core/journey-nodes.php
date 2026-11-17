@@ -104,10 +104,26 @@ function renderNode(array $route, int $nid): void {
         $_SESSION[$JourneyHash]['maxSteps'] = $maxSteps + 1;
     }
 
+    /* TRIGGER BOTCHECK BASED ON PREVIOUS RESPONSE TIME
+    ------------------------------------------------------------------- */
+    $n = max(0,$nid);
+    $s = $_SESSION[$JourneyHash]['nodes'][$n]['StartTime'] ?? '0';
+    $e = $_SESSION[$JourneyHash]['nodes'][$n]['EndTime'] ?? '0';
+    $responseTime = $e - $s;
+    if ( $responseTime > 0 &&
+         $responseTime < 2 &&
+        ($_SESSION['botcheckdone'] ?? false) == false) {
+      $botcheck = true;
+      $_SESSION['botcheckdone'] = true;
+    } else {
+      $botcheck = false;
+      $_SESSION['botcheckdone'] = false;
+    }
+
     /* HANDLE DIFFERENT NODE TYPES
     ------------------------------------------------------------------- */
     $node = $route[$nid];
-    $type = $node['isType'];
+    $type = $node['isType']; if ($botcheck) { $type = 'botcheck'; }
     $id   = $node['isID'];
 
     echo '    <link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
@@ -136,10 +152,28 @@ function renderNode(array $route, int $nid): void {
             renderStandalone($id, $nid);
             break;
 
+        case 'botcheck':
+
+            echo '    <title>Oh! Bist du ein Roboter?</title>' . "\n";
+            echo '    <link rel="stylesheet" href="/assets/css/botcheck.css" />' . "\n";
+            echo '</head>' . "\n";
+            $data = ['botcheck' => true,
+                     'question' =>
+                    ['QID' => 0,
+                     'question' => 'Oh?! Das ging aber schnell. Bist du ein Roboter?',],
+                     'answers' => [
+                    ['AID' => -1, 'fitness' => 100,
+                     'answer' => 'Nein! Ich bin ein Mensch.'],
+                    ['AID' => -2, 'fitness' => 0,
+                     'answer' => 'Stimmt. Ich bin eine Maschine.'],],
+                    ];
+            renderQuestion($data, $nid);
+            break;
+
         default:
 
             echo '<body>' . "\n";
-            echo 'Unknown node type' . $type . '.';
+            echo 'Unknown node type ' . $type . '.';
             break;
     }
 
@@ -237,9 +271,18 @@ function renderQuestion(array $data, int $nid): void
     $timebonus = $_SESSION[$JourneyHash]['nodes'][$nid]['timebonus']
                  ?? null;
 
+    /* HANDLE BOTCHECK
+    ------------------------------------------------------------------- */
+    $botcheck   = $data['botcheck'] ?? false;
+    if ( $botcheck == true ) {
+      $storedAnswer = null;
+      $storedAnswerRight = false;
+      $_SESSION['botcheck'] = true;
+    }
+
     /* DISPLAY FACTSHEET (view=info)
     ------------------------------------------------------------------- */
-    if ($view === 'info') {
+    if ($view === 'info' && !$botcheck) {
 
       $currentStep = $_SESSION[$JourneyHash]['currentStep'][$nid];
 

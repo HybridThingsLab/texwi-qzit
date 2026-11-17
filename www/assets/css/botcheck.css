@@ -1,0 +1,18 @@
+/* ===================================================== */
+/* BOTCHECK STYLING
+======================================================== */
+body {
+  background: #ff0000;
+}
+footer,
+#gamification {
+  display: none;
+}
+.quiz-option span {
+  background-color: #ff5252;
+  box-shadow: rgb(255, 150, 164) 0px -6px 0px 0px inset;
+}
+.quiz-option:hover span {
+  background-color: #e80000;
+}
+/* ===================================================== */
