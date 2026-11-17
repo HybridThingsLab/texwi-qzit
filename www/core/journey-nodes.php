@@ -111,7 +111,7 @@ function renderNode(array $route, int $nid): void {
     $e = $_SESSION[$JourneyHash]['nodes'][$n]['EndTime'] ?? '0';
     $responseTime = $e - $s;
     if ( $responseTime > 0 &&
-         $responseTime < 2 &&
+         $responseTime < 1 &&
         ($_SESSION['botcheckdone'] ?? false) == false) {
       $botcheck = true;
       $_SESSION['botcheckdone'] = true;
