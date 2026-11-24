@@ -1,5 +1,9 @@
 RewriteEngine On
 
+# REMOVE WWW FROM THE URL
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
 # TELL THE THE BROWSER THERE IS INTENTIONALLY NO FAVICON
 RewriteRule ^favicon\.ico$ - [R=204,L]
 
