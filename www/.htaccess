@@ -24,7 +24,8 @@ RewriteRule ^cms/?$ /cms/r/manager [R=301,L]
 RewriteRule ^stats/?$ /stats/u/all [R=301,L]
 
 # DO NOT REWRITE THESE DIRECTORIES/PATHS
-RewriteRule ^(?:assets|standalone|landing|robots.txt)(?:/|$) - [L]
+RewriteRule ^(?:assets|standalone|landing)(?:/|$) - [L]
+RewriteRule ^(?:robots.txt|sitemap.xml)(?:/|$) - [L]
 RewriteRule ^(?:\.shrink|core/upload-shrink.php)(?:/|$) - [L]
 
 # DO NOT REWRITE PHP ENTRY POINTS
