@@ -7,6 +7,7 @@ __MACOSX
 
 # CONFIGURATION FILES
 # -------------------
+/inc/config.php
 /inc/database.php
 /inc/yourls-api-key.php
 /inc/backend.htpasswd
