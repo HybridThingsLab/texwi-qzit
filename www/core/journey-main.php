@@ -266,7 +266,8 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-route') {
       $_SESSION[$JourneyHash] = []; // CLEAR JOURNEY
     }
 
-    header("Location: " . $randomRouteUrl );
+    header("Location: " . $randomRouteUrl, true, 302);
+    exit;
 }
 /* RANDOM QUESTION
 ---------------------------------------------------------------------------- */
@@ -277,7 +278,8 @@ else if (isset($_GET['special']) && $_GET['special'] === 'random-question') {
 
     $randomQID = getSoloQuestion();
     $randomQuestionUrl = $siteUrl . "/q/" . $randomQID;
-    header("Location: " . $randomQuestionUrl );
+    header("Location: " . $randomQuestionUrl, true, 302);
+    exit;
 }
 /* FIX WRONG ANSWER
 ---------------------------------------------------------------------------- */
