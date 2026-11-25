@@ -1,6 +1,10 @@
 /* ===================================================== */
 body.landing {
+  min-height: 100dvh;
   padding-bottom: 10vh;
+}
+body.landing h1,h2,h3,h4,h5,h6,p {
+  margin: 0;
 }
 /* BOXES
 -------------------------------------------------------- */
@@ -13,6 +17,9 @@ div.box {
   padding: 1rem;
   border-radius: 1rem;
 }
+div.box.button {
+  box-shadow: rgb(215, 215, 215) 0px -6px 0px 0px inset;
+}
 .box-link {
   display: block;
   text-decoration: none;
@@ -21,8 +28,8 @@ div.box {
 .box-link:hover {
   cursor: pointer;
 }
-.box-link:hover h2 {
-  color: #ff0000;
+.box-link:hover .topic h2 {
+  color: var(--uihover)!important;
 }
 /* TOPIC TXT/IMG
 -------------------------------------------------------- */
@@ -33,6 +40,10 @@ div.box {
   align-items: center;
   gap: 10px 20px;
   padding: 20px;
+  font-size: .8rem;
+}
+.topic h2 {
+  color: var(--uibase);
 }
 .topic h2,
 .topic p {
@@ -47,6 +58,27 @@ div.box {
   border-radius: 50%;
   object-fit: cover;
 }
+/* SUBTOPIC
+-------------------------------------------------------- */
+.subtopic a {
+  position: inherit;
+  height: auto;
+  width: 100%;
+  padding: .5em;
+  padding-bottom: .75em;
+  margin-bottom: .5em;
+  color: #ffffff;
+  background-image: none;
+  text-align: center;
+}
+.subtopic p + .button {
+  margin-top: 2rem;
+}
+.subtopic :is(h1, h2, h3, h4, h5, h6, p) {
+  padding-left: .5rem;
+  padding-right: .5rem;
+}
+
 /* SWITCH POSITION EVEN/ODD
 -------------------------------------------------------- */
 .box-link:nth-child(even) .topic {
