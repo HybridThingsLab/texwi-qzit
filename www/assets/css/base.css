@@ -49,7 +49,6 @@ body.standalone {
 }
 body.landing {
   padding: 0 1rem;
-  min-height: calc(100dvh - 1rem);
 }
 body.standalone {
   background-image: linear-gradient(

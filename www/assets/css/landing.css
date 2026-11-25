@@ -1,0 +1,73 @@
+/* ===================================================== */
+body.landing {
+  padding-bottom: 10vh;
+}
+/* BOXES
+-------------------------------------------------------- */
+div.box {
+  background-color: #ffffff;
+  width: 100%;
+  transform: none;
+  margin: auto;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+}
+.box-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.box-link:hover {
+  cursor: pointer;
+}
+.box-link:hover h2 {
+  color: #ff0000;
+}
+/* TOPIC TXT/IMG
+-------------------------------------------------------- */
+.topic {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 20px;
+}
+.topic h2,
+.topic p {
+  grid-column: 1;
+  margin: 0;
+}
+.topic img {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* SWITCH POSITION EVEN/ODD
+-------------------------------------------------------- */
+.box-link:nth-child(even) .topic {
+  grid-template-columns: 140px 1fr;
+}
+.box-link:nth-child(even) .topic h2,
+.box-link:nth-child(even) .topic p {
+  grid-column: 2;
+}
+.box-link:nth-child(even) .topic img {
+  grid-column: 1;
+}
+/* ===================================================== */
+/* R E S P O N S I V E
+-------------------------------------------------------- */
+@media ( max-width: 800px ) {
+  div.box {
+    font-size: .8rem;
+  }
+  div.box h2 {
+    font-size: 1.2em;
+  }
+}
+/* ===================================================== */
