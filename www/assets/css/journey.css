@@ -650,6 +650,9 @@ main.theend > p+p {
     padding-right: .5rem;
     line-height: 1.4;
   }
+  main.factsheet > div {
+    margin-bottom: 10vh;
+  }
   main.factsheet > div > :first-child {
     padding-right: 16%;
   }
