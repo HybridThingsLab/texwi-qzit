@@ -296,6 +296,11 @@ function renderQuestion(array $data, int $nid): void
            else { echo ' n '; }
       echo 'rnd-' . (int) date('s');
       echo '">';
+      echo '<div class="splash factsheet';
+           if ( $storedAnswerRight ) { echo ' y '; }
+           else { echo ' n '; }
+      echo 'rnd-' . (int) date('s');
+      echo '"></div>';
       echo '<div id="gamification">';
       echo '<div class="journey-steps">';
        for ($step = 1; $step <= $maxSteps; $step++) {

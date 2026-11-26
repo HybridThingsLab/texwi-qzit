@@ -318,7 +318,6 @@ body.done.y div.splash {
 body.done.n div.splash {
   background-color: rgb(250, 115, 155);
 }
-
 div.splash {
   z-index: 1000
 }
@@ -326,6 +325,17 @@ legend,
 .quiz-option.selected {
   position: relative;
   z-index: 1500;
+}
+.factsheet {
+  --factsheet-bgimg: url("/assets/svg/factsheet_03.svg");
+}
+.splash.factsheet {
+  display: inherit;
+  position: absolute;
+  background: var(--factsheet-bgimg);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
 }
 
 /* GAMIFICATION
@@ -405,13 +415,9 @@ html.js .quiz-timer {
 /* FACTSHEET
 -------------------------------------------------------- */
 body.factsheet {
-  --factsheet-bgimg: url("/assets/svg/factsheet_03.svg");
-  background: var(--factsheet-bgimg),
-              var(--background-gradient);
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100% auto;
+  background: var(--background-gradient);
 }
+*/
 main.factsheet {
 /*padding-top: 350px;*/
   padding-right: 0;
