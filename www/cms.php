@@ -53,8 +53,9 @@ if (isset($_GET['rid']) &&
 
 /* ROUTE EDITOR
 ---------------------------------------------------------------------------- */
-if (($_SERVER['REQUEST_METHOD'] === 'POST'
-    && (isset($_POST['action']))
+if (($_SERVER['REQUEST_METHOD'] === 'POST' &&
+    (isset($_POST['action']) ||
+     isset($_POST['create_endsheet']))
     ) ||
     isset($_GET['rid'])) {
 

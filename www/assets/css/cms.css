@@ -63,13 +63,15 @@ footer ul {
 /* ===================================================== */
 /* Q/A BACKEND
 ======================================================== */
-.qa.cms div {
+.qa.cms div,
+.routes.cms div.sheetedit {
   display: grid;
   grid-template-columns: 89% 10%;
   gap: 0 1%;
 }
 @media ( max-width: 600px ) {
-  .qa.cms div {
+  .qa.cms div,
+  .routes.cms div.sheetedit {
     grid-template-columns: 84% 15%;
   }
 }
@@ -89,7 +91,8 @@ div > a {
   margin-top: .5vw;
   margin-bottom: .5vw;
 }
-.qa.cms div.button {
+.qa.cms div.button,
+.routes.cms div.sheetedit {
   grid-template-columns: 69% 30%;
 }
 /* ===================================================== */
@@ -147,10 +150,13 @@ div.answers.select {
 }
 /* FACTSHEET
 -------------------------------------------------------- */
+#sheet_editor,
 #factsheet_editor,
+html.js textarea.sheetedit,
 html.js textarea.factsheet {
   display: none;
 }
+html.js #sheet_editor,
 html.js #factsheet_editor {
   display: grid;
   margin-top: 5px;
@@ -158,18 +164,27 @@ html.js #factsheet_editor {
   overflow: auto;
   resize: vertical;
 }
+textarea.sheetedit,
 textarea.factsheet {
   min-height: 20em;
 }
+#sheet_editor,
 #factsheet_editor {
   min-height: 20em;
   position: relative;
 }
+#sheet_editor > div,
 #factsheet_editor > div {
   display: block;
   position: absolute;
   width: 100%;
-
+}
+div.sheetedit.saveall {
+  grid-template-columns: 100%!important;
+  margin-bottom: 10vh;
+}
+form.unsaved button.save {
+  background-color: #ff0000;
 }
 .pell-actionbar {
   background-color: #d0d0d7 !important;
@@ -189,6 +204,9 @@ textarea.factsheet {
 }
 .pell-content a {
   color: var(--uibase);
+}
+.pell-content :is(ol, ul) {
+  margin-left: 1em;
 }
 
 /* SAVE
@@ -252,6 +270,9 @@ button.new.route,
 /* ===================================================== */
 /* ROUTE EDITOR
 ======================================================== */
+.routes.cms :target {
+  scroll-margin-top: 4vh;
+}
 #routeinfo {
   width: 100%;
   padding: 1em;
@@ -325,7 +346,7 @@ button.new.route,
   display: none;
 }
 #addNodeForm {
-  margin-top: 8vh;
+  margin-top: 4vh;
   margin-bottom: 2vh;
 }
 #addNodeForm button {
@@ -333,6 +354,9 @@ button.new.route,
 }
 .routetopics {
   margin-bottom: 2rem;
+}
+.routetopics h2 {
+  margin-top: 0;
 }
 
 /* ===================================================== */
