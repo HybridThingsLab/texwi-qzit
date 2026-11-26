@@ -626,19 +626,37 @@ function renderLanding(string $file): void
 ============================================================================ */
 function renderEnd(array $route): void
 {
+  global $db;
+  global $rid;
   global $routeUrl;
 
+  /* ENDSHEET ----------------------------------------------------------- */
+  $query = $db->prepare("
+      SELECT e.EID, e.endsheet
+      FROM route_endsheet re
+      JOIN endsheets e ON e.EID = re.endsheetID
+      WHERE re.routeID = ?
+      LIMIT 1
+  ");
+  $query->execute([$rid]);
+  $endsheet = $query->fetch(PDO::FETCH_ASSOC);
   echo '    <link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
   echo '</head>' . "\n";
   echo '<body class="journey theend">' . "\n";
   echo '<main class="theend">' . "\n";
-  echo '<h1>Geschafft! Vielen Dank für dein Interesse :)</h1>' . "\n";
-  echo '<p><a href="' . $routeUrl  . '/-/again">Nochmal probieren</a></p>' . "\n";
-  echo '<hr class="space xs">';
-  echo '<p><a href="/another/quiz">Anderes Quiz</a></p>' . "\n";
-  echo '<p><a href="/show/dashboard">Meine Statistik</a></p>' . "\n";
-  echo '</main>' . "\n";
+  if ($endsheet != '' ) {
 
+    echo $endsheet['endsheet'];
+
+  } else {
+
+    echo '<h1>Geschafft! Vielen Dank für dein Interesse :)</h1>' . "\n";
+    echo '<p><a href="' . $routeUrl  . '/-/again">Nochmal probieren</a></p>' . "\n";
+    echo '<hr class="space xs">';
+    echo '<p><a href="/another/quiz">Anderes Quiz</a></p>' . "\n";
+    echo '<p><a href="/show/dashboard">Meine Statistik</a></p>' . "\n";
+  }
+  echo '</main>' . "\n";
 }
 
 /* ========================================================================= */
