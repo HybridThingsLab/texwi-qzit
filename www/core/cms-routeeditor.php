@@ -458,19 +458,16 @@ $allEndsheets = $queryAllEndsheets->fetchAll();
 /* GET STANDALONE NODES
 ---------------------------------------------------------------------------- */
 $standaloneDir = $_SERVER['DOCUMENT_ROOT'] . '/standalone';
-
 $standalone = [];
-
 if (is_dir($standaloneDir)) {
     foreach (scandir($standaloneDir) as $file) {
         if ($file === '.' || $file === '..') {
             continue;
         }
-
         $path = $standaloneDir . '/' . $file;
-
-        if (is_file($path)) {
-            $standalone[] = $file;
+        if (is_file($path) &&
+            strtolower(pathinfo($file, PATHINFO_EXTENSION)) === 'html') {
+          $standalone[] = $file;
         }
     }
 }
