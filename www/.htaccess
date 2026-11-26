@@ -21,7 +21,7 @@ RewriteRule ^-/(.*)$ https://textilwissen.h-t-t-p.de/$1 [R=301,L]
 RewriteRule ^cms/?$ /cms/r/manager [R=301,L]
 
 # SEND /stats TO USER LIST
-RewriteRule ^stats/?$ /stats/u/all [R=301,L]
+RewriteRule ^stats/?$ /stats/j/all [R=301,L]
 
 # DO NOT REWRITE THESE DIRECTORIES/PATHS
 RewriteRule ^(?:assets|standalone|landing)(?:/|$) - [L]
