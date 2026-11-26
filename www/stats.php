@@ -103,6 +103,95 @@ if (isset($_GET['users'])) {
     echo '</table>';
 }
 
+/* PRINT A LIST OF ALL JOURNEYS
+---------------------------------------------------------------------------- */
+if (isset($_GET['journeys'])) {
+
+    echo '<h1>PRINT A LIST OF ALL JOURNEYS</h1>';
+    $journeys = listAllJourneys();
+
+    echo '<table id="table2sort">' . "\n";
+    echo '<thead>';
+    echo '<tr>';
+    echo '<th onclick="sortTable(0)" class="sort">Journey ↕</th>';
+    echo '<th onclick="sortTable(1)" class="sort">Route Name ↕</th>';
+    echo '<th onclick="sortTable(2)" class="sort">User ↕</th>';
+    echo '<th onclick="sortTable(3)" class="sort">Date ↕</th>';
+    echo '<th>Time</th>';
+    echo '<th onclick="sortTable(5)" class="sort">Duration ↕</th>';
+    echo '<th onclick="sortTable(6)" class="sort">Landing Page User ↕</th>';
+    echo '<th onclick="sortTable(7)" class="sort">Referrer ↕</th>';
+    echo '<th onclick="sortTable(8)" class="sort">URL Parameters ↕</th>';
+    echo '</tr>';
+    echo '</thead>' . "\n";
+    echo '<tbody>'  . "\n";
+    foreach ($journeys as $journey) {
+
+       $uHash = $journey['UserHash'];
+       $jHash = $journey['JourneyHash'];
+
+       if ( !empty(journeysPerUser($uHash)) ||
+            !empty(responsesForSoloQuestions($uHash)) ) {
+
+         $createdAt = date('Y-m-d H:i:s',strtotime($journey['StartTime']));
+         $createdAtDate = date('Y-m-d',strtotime($journey['StartTime']));
+         $createdAtTime = date('H:i:s',strtotime($journey['StartTime']));
+
+         $start = strtotime($journey['StartTime']);
+         $end = strtotime($journey['EndTime']);
+         if ($start != null && $end != null) {
+           $seconds = $end - $start;
+           $duration = $seconds >= 3600
+                     ? '> 1h'
+                     : sprintf('%02d:%02d', floor($seconds / 60), $seconds % 60);
+         } else {
+           $duration = '-';
+         }
+
+         echo '<tr id="' . $jHash . '">';
+         echo '<td class="limit jhash">'
+                     . '<a href="/stats/j/'
+                     . $jHash
+                     . '">'
+                     . $jHash
+                     . '</a>' .
+              '</td>';
+         echo '<td class="limit">' . $journey['RouteName'] . '</td>';
+         echo '<td class="limit">'
+                     . '<a href="/stats/u/'
+                     . $uHash
+                     . '">'
+                     . $uHash
+                     . '</a>' .
+              '</td>';
+         echo '<td>' . $createdAtDate . '</td>';
+         echo '<td>' . $createdAtTime . '</td>';
+         echo '<td>' . $duration . '</td>';
+         echo '<td title="' . $journey['LandingPage'] . '"';
+         echo ' class="limit">' . $journey['LandingPage']    . '</td>';
+         echo '<td title="' . $journey['Referrer'] . '"';
+         echo ' class="limit">' . $journey['Referrer']    . '</td>';
+         echo '<td>';
+         $utmParams = json_decode($journey['UTMParams'], true);
+         if (is_array($utmParams)) {
+             echo '<ul class="limit">';
+             foreach ($utmParams as $key => $value) {
+                echo '<li>';
+                echo htmlspecialchars($key);
+                echo ': ';
+                echo htmlspecialchars($value);
+                echo '</li>';
+             }
+             echo '</ul>';
+         }
+         echo '</td>';
+         echo '</tr>' . "\n";
+       }
+    }
+    echo '</tbody>' , "\n";
+    echo '</table>';
+}
+
 /* PRINT A LIST OF JOURNEYS PER USER HASH
 ---------------------------------------------------------------------------- */
 if (isset($_GET['uhash']) &&

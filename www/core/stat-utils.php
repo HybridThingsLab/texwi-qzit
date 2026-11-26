@@ -25,6 +25,34 @@ function listAllUsers(): array {
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
+/* RETURN A LIST OF ALL JOURNEYS
+---------------------------------------------------------------------------- */
+function listAllJourneys(): array {
+
+    global $db;
+
+    $query = $db->prepare("
+        SELECT
+            J.JID,
+            J.JourneyHash,
+            J.UserHash,
+            J.RouteID,
+            J.StartTime,
+            J.EndTime,
+            J.Referrer,
+            J.UTMParams,
+            R.RouteName,
+            U.LandingPage
+        FROM _journeys J
+        LEFT JOIN routes R ON R.RID = J.RouteID
+        LEFT JOIN _users U ON U.UserHash = J.UserHash
+        WHERE J.RouteID != -1
+        ORDER BY J.StartTime ASC
+    ");
+    $query->execute();
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
 /* RETURN NICKNAME FOR A USER (HASH)
 ---------------------------------------------------------------------------- */
 function getNickname(string $uHash): ?string {
