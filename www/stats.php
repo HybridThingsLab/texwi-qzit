@@ -149,14 +149,18 @@ if (isset($_GET['journeys'])) {
          }
 
          echo '<tr id="' . $jHash . '">';
-         echo '<td class="limit jhash">'
+         echo '<td class="limit jhash" '
+                     . 'title="' . $jHash . '"'
+                     . '>'
                      . '<a href="/stats/j/'
                      . $jHash
                      . '">'
                      . $jHash
                      . '</a>' .
               '</td>';
-         echo '<td class="limit">' . $journey['RouteName'] . '</td>';
+         echo '<td class="limit" ';
+         echo 'title="' . $journey['RouteName'] . '"';
+         echo '>' . $journey['RouteName'] . '</td>';
          echo '<td class="limit">'
                      . '<a href="/stats/u/'
                      . $uHash

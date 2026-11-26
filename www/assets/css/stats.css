@@ -49,6 +49,9 @@ table ul.limit li {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+td.limit.jhash {
+  max-width: 2em;
+}
 tbody tr.group {
   background: #ffd5d5;
 }
