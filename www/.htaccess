@@ -15,18 +15,18 @@ RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 RewriteRule ^favicon\.ico$ - [R=204,L]
 
 # REDIRECT TO GLOSSARY
-RewriteRule ^-/(.*)$ https://textilwissen.h-t-t-p.de/$1 [R=301,L]
+RewriteRule ^-/(.*)$ https://texikon.de/$1 [R=301,L]
 
 # SEND /cms TO ROUTE MANAGER
 RewriteRule ^cms/?$ /cms/r/manager [R=301,L]
 
 # SEND /stats TO USER LIST
-RewriteRule ^stats/?$ /stats/j/all [R=301,L]
+RewriteRule ^stats/?$ /stats/u/all [R=301,L]
 
-# DO NOT REWRITE THESE DIRECTORIES/PATHS
-RewriteRule ^(?:assets|standalone|landing)(?:/|$) - [L]
-RewriteRule ^(?:robots.txt|sitemap.xml)(?:/|$) - [L]
+# DO NOT REWRITE THESE DIRECTORIES
+RewriteRule ^(?:assets|standalone|landing|\.cache)(?:/|$) - [L]
 RewriteRule ^(?:\.shrink|core/upload-shrink.php)(?:/|$) - [L]
+RewriteRule ^(?:_82e1888c333148ee889bed1e8bedc27)(?:/|$) - [L]
 
 # DO NOT REWRITE PHP ENTRY POINTS
 RewriteRule ^cms\.php$ - [L]
