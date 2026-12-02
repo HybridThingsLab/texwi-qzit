@@ -60,7 +60,7 @@ function renderNode(array $route, int $nid): void {
          return;
         }
         // THIS IS THE END. THE ONLY END MY FRIEND
-        renderEnd($route);
+        renderEnd($route,$nodesMax);
         return;
     }
 
@@ -629,18 +629,72 @@ function renderLanding(string $file): void
 /* ========================================================================= */
 /* RENDER THE END
 ============================================================================ */
-function renderEnd(array $route): void
+function renderEnd(array $route, int $nodesMax): void
 {
+  global $db;
+  global $rid;
   global $routeUrl;
+  global $routeName;
+  global $JourneyHash;
 
-  echo '<main>' . "\n";
+  echo '    <link rel="stylesheet" href="/assets/css/journey.css" />' . "\n";
+  echo '</head>' . "\n";
+  echo '<body>' . "\n";
 
-  echo '<h1>Geschafft! Vielen Dank für dein Interesse :)</h1>' . "\n";
-  echo '<p><a href="' . $routeUrl  . '/-/again">Nochmal probieren</a></p>' . "\n";
-  echo '<hr class="space xs">';
-  echo '<p><a href="/another/quiz">Anderes Quiz</a></p>' . "\n";
-  echo '<p><a href="/show/dashboard">Meine Statistik</a></p>' . "\n";
+  $query = $db->prepare("
+      SELECT
+          r.RID,
+          r.routeName,
+          r.shareCode
+      FROM route_next rn
+      JOIN routes r
+          ON r.RID = rn.nextRouteID
+      WHERE rn.thisRouteID = ?
+      LIMIT 1
+  ");
+  $query->execute([$rid]);
+  $nextRoute = $query->fetch(PDO::FETCH_ASSOC);
 
+  $journeyResults = journeyScore($JourneyHash, $nodesMax);
+
+  $journeyScore = $journeyResults['averageHits'];
+  $journeyNumQuestions = $journeyResults['numQuestions'];
+  $journeyCorrectAnswers = $journeyResults['correctAnswers'];
+  if ( $journeyScore > 99 ) {
+    $classFeedback = ' excellent';
+    $textFeedback = 'Alles richtig! Stark!';
+  } elseif ( $journeyScore > 50 ) {
+   $classFeedback = ' good';
+   $textFeedback = 'Gut gemacht! Ein paar Fallen waren dabei.';
+  } elseif ( $journeyScore === 50 ) {
+   $classFeedback = ' ok';
+   $textFeedback = 'Nicht schlecht. Die Hälfte richtig.';
+  } else {
+   $classFeedback = ' notso';
+   $textFeedback = 'Nicht so dein Thema? '
+                 . '<a href="' . $routeUrl  . '/-/again">'
+                 . 'Noch mal probieren!</a>';
+  }
+
+  echo '<main class="theend' . $classFeedback . '">' . "\n";
+    echo '<h1 class="center">' . $routeName . '</h1>';
+    echo '<p class="center numcheck">'
+             . $journeyCorrectAnswers
+             . '/'
+             . $journeyNumQuestions .
+       '</p>';
+    echo '<p class="center feedback">' . $textFeedback . '</p>';
+    if ($nextRoute) {
+    echo '<a class="button next" href="/'
+         . $nextRoute['shareCode'] . '"></a>' . "\n";
+    }
+    echo '<a class="button next text" href="/topics">Anderes Thema wählen</a>' . "\n";
+    if ( $classFeedback != ' notso' &&
+         $classFeedback != ' excellent' ) {
+      echo '<p class="center again"><a href="' . $routeUrl. '/-/again">'
+                                               . 'Diese Route noch einmal'
+                                               . '</a></p>' . "\n";
+    }
   echo '</main>' . "\n";
 }
 

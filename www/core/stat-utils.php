@@ -334,7 +334,6 @@ function journeyScore(string $journeyHash, int $nid): ?array {
     $query->execute([
         $journeyHash
     ]);
-
     $responses = $query->fetchAll(PDO::FETCH_ASSOC);
 
     $count = 0;
@@ -342,6 +341,7 @@ function journeyScore(string $journeyHash, int $nid): ?array {
     $totalSpeed = 0;
     $totalFitness = 0;
     $totalResponseTime = 0;
+    $correctAnswers = 0;
 
     foreach ($responses as $response) {
 
@@ -360,6 +360,9 @@ function journeyScore(string $journeyHash, int $nid): ?array {
        $totalFitness += $fitness;
        $totalResponseTime += $responseTime;
        $count++;
+       if ($response['fitness'] === 100) {
+         $correctAnswers++;
+       }
    }
    if ($count === 0) {
        return null;
@@ -369,7 +372,9 @@ function journeyScore(string $journeyHash, int $nid): ?array {
        'score' => round($totalScore / $count, 1),
        'speed' => round($totalSpeed / $count, 1),
        'averageHits' => round($totalFitness / $count, 1),
-       'averageTime' => round($totalResponseTime / $count, 2)
+       'averageTime' => round($totalResponseTime / $count, 2),
+       'numQuestions' => $count,
+       'correctAnswers' => $correctAnswers
    ];
 }
 
