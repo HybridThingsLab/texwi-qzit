@@ -429,9 +429,6 @@ main.factsheet {
   line-height: 1.3;
   font-weight: 600;
 }
-main.factsheet .button {
-  translate: -.5rem; /* COMPENSATE ZERO PARENT PADDING */
-}
 main.factsheet > div {
   padding-top: 2vh;
   padding-bottom: 4vh;
