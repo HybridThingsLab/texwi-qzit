@@ -1,7 +1,6 @@
 <?php
 
   $rid = (int)($_GET['rid'] ?? 0);
-  $anchor = '';
 
 /* ========================================================================= */
 /* POST DATA
@@ -219,7 +218,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ------------------------------------------------------------------- */
     case 'save_route':
 
-        $anchor = '#routeinfo';
         $routeName = trim($_POST['routeName']);
         $shareCode = strtolower(trim($_POST['shareCode']));
         if (!preg_match('/^[a-z0-9_-]+$/', $shareCode)) {
@@ -280,106 +278,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
        ]);
    }
 /* ------------------------------------------------------------------------- */
-    /* UPDATE ENDSHEET
-    ------------------------------------------------------------------- */
-    // SET ANCHOR TO JUMP ENDSHEET (EDITOR)
-    if (isset($_POST['existing_endsheet_id']) ||
-        isset($_POST['create_endsheet']) ||
-        isset($_POST['endsheet_id'], $_POST['endsheet_text']) ) {
-        $anchor = "#endsheet";
-    }
-    // CONNECT EXISTING ENDSHEET
-    if (isset($_POST['existing_endsheet_id'])) {
-
-        $eid = (int)($_POST['existing_endsheet_id'] ?? 0);
-        if ($eid > 0) {
-            $db->prepare("
-                DELETE FROM route_endsheet
-                WHERE routeID = ?
-            ")->execute([$rid]);
-            $db->prepare("
-                INSERT INTO route_endsheet
-                (routeID, endsheetID)
-                VALUES (?, ?)
-            ")->execute([$rid, $eid]);
-        }
-    }
-    // CREATE NEW ENDSHEET
-    if (isset($_POST['create_endsheet'])) {
-        $db->prepare("
-            INSERT INTO endsheets (endsheet)
-            VALUES (?)
-        ")->execute(['']);
-        $newEid = $db->lastInsertId();
-        $db->prepare("
-            DELETE FROM route_endsheet
-            WHERE routeID = ?
-        ")->execute([$rid]);
-
-        $db->prepare("
-		INSERT INTO route_endsheet
-            (routeID, endsheetID)
-            VALUES (?, ?)
-        ")->execute([$rid, $newEid]);
-    }
-    // UPDATE ENDSHEET CONTENT
-    if (isset($_POST['endsheet_id'], $_POST['endsheet_text'])) {
-
-        $eid  = (int)$_POST['endsheet_id'];
-        $text = trim($_POST['endsheet_text']);
-
-        if ($text === '-') {
-            // UNLINK THE ENDSHEET FROM ALL ROUTES
-            // AND DELETE IT
-            $db->prepare("
-                DELETE FROM route_endsheet
-                WHERE endsheetID = ?
-            ")->execute([
-                $eid
-            ]);
-            $db->prepare("
-                DELETE FROM endsheets
-                WHERE EID = ?
-            ")->execute([
-                $eid
-            ]);
-        } elseif ($text === '') {
-
-            // UNLINK THE ENDSHEET FROM THIS ROUTE
-            $db->prepare("
-                DELETE FROM route_endsheet
-                WHERE routeID = ?
-                  AND endsheetID = ?
-            ")->execute([
-                $rid,
-                $eid
-            ]);
-        } else {
-            // UPDATE THE FACTSHEET
-            $db->prepare("
-                UPDATE endsheets
-                SET endsheet = ?
-                WHERE EID = ?
-            ")->execute([
-                $text,
-                $eid
-            ]);
-        }
-    }
-    // CLEAN-UP: DELETE EMPTY ENDSHEETS (+ REFERENCES)
-    $db->prepare("
-        DELETE FROM endsheets
-        WHERE TRIM(COALESCE(endsheet, '')) IN ('', '-')
-          AND NOT EXISTS (
-              SELECT 1
-              FROM route_endsheet re
-              WHERE re.endsheetID = endsheets.EID
-          )
-    ")->execute();
-/* ------------------------------------------------------------------------- */
    /* UPDATE (= GO TO) EDIT PAGE
    ------------------------------------------------------------------- */
-   header("Location: /cms/r/".$rid."$anchor");
+   header("Location: /cms/r/".$rid);
    exit;
 }
 
@@ -428,32 +329,6 @@ $routeTopicIDs = array_map(
     'strval',
     $query->fetchAll(PDO::FETCH_COLUMN)
 );
-
-/* GET ENDSHEETS
----------------------------------------------------------------------------- */
-$queryEndsheet = $db->prepare("
-    SELECT e.EID, e.endsheet
-    FROM route_endsheet re
-    JOIN endsheets e ON e.EID = re.endsheetID
-    WHERE re.routeID = ?
-    LIMIT 1
-");
-$queryEndsheet->execute([$rid]);
-$endsheet = $queryEndsheet->fetch();
-$currentEndsheetId = $endsheet['EID'] ?? 0;
-
-$queryAllEndsheets = $db->prepare("
-    SELECT e.EID, e.endsheet
-    FROM endsheets e
-    WHERE e.EID NOT IN (
-        SELECT endsheetID
-        FROM route_endsheet
-        WHERE routeID = ?
-    )
-    ORDER BY e.EID
-");
-$queryAllEndsheets->execute([$rid]);
-$allEndsheets = $queryAllEndsheets->fetchAll();
 
 /* GET STANDALONE NODES
 ---------------------------------------------------------------------------- */
@@ -517,7 +392,6 @@ $route = $query->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/cms.css" />
-    <link rel="stylesheet" type="text/css" href="/assets/vendor/pell.min.css">
 <script src="/assets/vendor/sortable.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -761,7 +635,7 @@ endif;
                 });
             </script>
     </label>
-    <button type="submit" class="save" name="action" value="save_route">
+    <button type="submit" name="action" value="save_route">
       Speichern
     </button>
 </form>
@@ -869,87 +743,6 @@ endif;
         </label>
     <?php endforeach; ?>
 </div>
-
-<form method="post">
-<h2 id="endsheet">Endsheet</h2>
-<div class="sheetedit">
-<?php if ($endsheet): ?>
-    <input type="hidden"
-           name="endsheet_id"
-           value="<?= $endsheet['EID'] ?>">
-    <textarea id="endsheet_content" name="endsheet_text" class="sheetedit"><?=
-      htmlspecialchars($endsheet['endsheet']) ?></textarea>
-    <div id="sheet_editor" class="sheetedit"></div>
-<?php endif; ?>
-<button type="submit" name="create_endsheet">
-    Leeres Endsheet anlegen
-</button>
-</div>
-<div class="sheetedit button">
-<select name="existing_endsheet_id" class="sheetedit">
-    <option value="" disabled selected>-- Bestehendes Endsheet auswählen --</option>
-    <?php foreach ($allEndsheets as $e): ?>
-        <option value="<?= $e['EID'] ?>">
-            <?= htmlspecialchars(substr(strip_tags($e['endsheet']), 0, 40)) ?> ...
-        </option>
-    <?PHP ENDforeach; ?>
-</select>
-<button type="submit" name="add_existing_endsheet" class="add factsheet">
-    Dieses Endsheet verwenden
-</button>
-</div>
-<div class="sheetedit saveall">
-<button type="submit" class="save">Endsheet speichern</button>
-</div>
-</form>
-<script src="/assets/vendor/purify.min.js"></script>
-<script src="/assets/js/pellclean.js"></script>
-<script src="/assets/vendor/pell.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const textarea = document.getElementById('endsheet_content');
-    const editorElement = document.getElementById('sheet_editor');
-    // NO ENDSHEET CURRENTLY ASSIGNED TO THIS ROUTE
-    if (!textarea || !editorElement) {
-        return;
-    }
-    const editor = pell.init({
-        element: editorElement,
-        defaultParagraphSeparator: 'p',
-        styleWithCSS: false,
-        actions: [
-            'heading1',
-            'bold',
-            'italic',
-            'underline',
-            'ulist',
-            'link'
-        ],
-        onChange: html => {
-            textarea.value = cleanFactsheetHtml(html);
-        }
-    });
-    // PASTE AS PLAIN TEXT ONLY
-    editor.content.addEventListener('paste', event => {
-        event.preventDefault();
-        const text = event.clipboardData.getData('text/plain');
-        document.execCommand('insertText', false, text);
-    });
-    //
-    installEnterHandler(editor.content);
-    // LOAD EXISTING CONTENT
-    editor.content.innerHTML = cleanFactsheetHtml(textarea.value);
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('form').forEach(form => {
-        form.addEventListener('input', () => {
-            form.classList.add('unsaved');
-        });
-    });
-});
-</script>
 
 <?php include __DIR__ . '/cms-footer.php'; ?>
 
