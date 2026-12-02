@@ -339,6 +339,17 @@ button.new.route,
 .routetopics h2 {
   margin-top: 0;
 }
+#setNext {
+  margin-bottom: 4vh;
+}
+#setNext button{
+  width: 100%;
+}
+select.missing,
+#saveNextRoute.changed {
+  color: #ffffff;
+  background-color: #ff0000;
+}
 
 /* ===================================================== */
 /* GLOSSAR CHECK

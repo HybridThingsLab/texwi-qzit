@@ -251,6 +251,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         break;
 
+    /* SET NEXT ROUTE
+    ------------------------------------------------------------------- */
+    case 'set_next':
+
+        if (!empty($_POST['node'])) {
+
+            [$type, $id] = explode(':', $_POST['node'], 2);
+            $nextRouteID = (int)$id;
+
+            if ($type === 'route' &&
+                $nextRouteID > 0 &&
+                $nextRouteID !== $rid) {
+
+                $db->beginTransaction();
+
+                try {
+                    $delete = $db->prepare("
+                        DELETE FROM route_next
+                        WHERE thisRouteID = ?
+                    ");
+                    $delete->execute([$rid]);
+
+                    $insert = $db->prepare("
+                        INSERT INTO route_next
+                        (thisRouteID, nextRouteID)
+                        VALUES (?, ?)
+                    ");
+                    $insert->execute([
+                        $rid,
+                        $nextRouteID
+                    ]);
+                    $db->commit();
+                } catch (PDOException $e) {
+                    $db->rollBack();
+                    throw $e;
+                }
+            }
+        }
+        break;
     /* --------------------------------------------------------------- */
    }
 /* ------------------------------------------------------------------------- */
@@ -381,6 +420,30 @@ $query = $db->prepare("
 ");
 $query->execute([$rid]);
 $route = $query->fetchAll(PDO::FETCH_ASSOC);
+
+/* GET ALL ROUTES
+---------------------------------------------------------------------------- */
+$query = $db->query("
+    SELECT
+        r.RID,
+        r.routeName,
+        r.shareCode
+    FROM routes r
+    GROUP BY r.RID
+    ORDER BY r.routeName
+");
+$allRoutes = $query->fetchAll(PDO::FETCH_ASSOC);
+
+/* GET NEXT ROUTE
+---------------------------------------------------------------------------- */
+$query = $db->prepare("
+    SELECT nextRouteID
+    FROM route_next
+    WHERE thisRouteID = ?
+    LIMIT 1
+");
+$query->execute([$rid]);
+$nextRouteID = (int)$query->fetchColumn();
 
 /* ========================================================================= */
 
@@ -743,6 +806,38 @@ endif;
         </label>
     <?php endforeach; ?>
 </div>
+
+<h2>Anschließende Route setzen</h2>
+<form method="post" id="setNext">
+<select name="node" required class="<?= $nextRouteID === 0 ? 'missing' : '' ?>">
+    <?php if ($nextRouteID === 0): ?>
+        <option value="" selected disabled> -- Anschließende Route wählen --</option>
+    <?php endif; ?>
+
+    <?php foreach ($allRoutes as $route): ?>
+        <?php if ((int)$route['RID'] === $rid) continue; ?>
+        <option
+            value="route:<?= (int)$route['RID'] ?>"
+            <?= (int)$route['RID'] === $nextRouteID ? 'selected' : '' ?>
+        >
+            <?= htmlspecialchars($route['routeName']) ?>
+        </option>
+    <?php endforeach; ?>
+</select>
+    <button type="submit" name="action" value="set_next" id="saveNextRoute">
+        Anschließende Route setzen
+    </button>
+</form>
+<script>
+const nextRouteSelect = document.querySelector('#setNext select');
+if (nextRouteSelect) {
+    nextRouteSelect.addEventListener('change', function() {
+        nextRouteSelect.classList.remove('missing');
+        const button = document.getElementById('saveNextRoute');
+        button.classList.add('changed');
+    });
+}
+</script>
 
 <?php include __DIR__ . '/cms-footer.php'; ?>
 
