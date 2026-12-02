@@ -782,7 +782,7 @@ endif;
         <?php endforeach; ?>
     </optgroup>
 </select>
-    <button type="submit" name="action" value="add_node">
+    <button type="submit" name="action" value="add_node" id="addNode">
         Hinzufügen
     </button>
 </form>
@@ -829,12 +829,23 @@ endif;
     </button>
 </form>
 <script>
+const addNodeSelect = document.querySelector('#addNodeForm select');
 const nextRouteSelect = document.querySelector('#setNext select');
 if (nextRouteSelect) {
     nextRouteSelect.addEventListener('change', function() {
         nextRouteSelect.classList.remove('missing');
         const button = document.getElementById('saveNextRoute');
         button.classList.add('changed');
+    });
+}
+const button = document.getElementById('addNode');
+if (addNodeSelect) {
+    addNodeSelect.addEventListener('change', function() {
+        addNodeSelect.classList.remove('missing');
+        button.classList.add('changed');
+    });
+    button.addEventListener('click', function() {
+        button.classList.remove('changed');
     });
 }
 </script>

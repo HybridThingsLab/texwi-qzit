@@ -295,7 +295,7 @@ button.new.route,
   padding: 12px;
   margin-bottom: 8px;
   color: #3e3e3e;
-  background-color: #e8e8e8;
+  background-color: #c5ffc0;
   border: 1px solid #767676;
 }
 @media ( max-width: 50rem ) {
@@ -332,6 +332,9 @@ button.new.route,
 }
 #addNodeForm button {
   width: 100%;
+}
+#addNodeForm button.changed {
+  background-color: #c5ffc0;
 }
 .routetopics {
   margin-bottom: 2rem;
