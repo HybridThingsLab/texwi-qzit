@@ -2,6 +2,8 @@
 /* ENHANCE THE DEFAULT 'required' WARNING 
 --------------------------------------------------- */
 const form = document.getElementById('quiz-form');
+
+if (form) { /* -------------------------------- */
 const fieldset = form.querySelector('fieldset');
 const radios = form.querySelectorAll('input[name="answer"]');
 
@@ -33,5 +35,4 @@ radios.forEach(radio => {
         error.hidden = true;
     });
 });
-/* ------------------------------------------------ */
-
+} /* ------------------------------------------- */
