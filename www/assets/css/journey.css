@@ -648,15 +648,21 @@ main.theend p.numcheck {
   color: #000000;
   margin-top: 0;
 }
-main.theend a.button {
+main.theend .button {
   width: 100%;
   margin-bottom: .5rem;
 }
-main.theend a.button.next.text {
+main.theend .button.next.text {
   color: #ffffff;
   background-image: none;
 }
-
+main.theend .button.share {
+  color: var(--primary);
+  box-shadow: none;
+  background-image: none;
+  background-color: #ffffff;
+  border: 3px solid var(--primary);
+}
 /* ===================================================== */
 /* R E S P O N S I V E
 -------------------------------------------------------- */

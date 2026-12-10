@@ -36,3 +36,25 @@ radios.forEach(radio => {
     });
 });
 } /* ------------------------------------------- */
+/* ------------------------------------------------ */
+/* SHARE VIA WEB SHARE API
+--------------------------------------------------- */
+document.querySelectorAll('a.share').forEach(link => {
+    link.addEventListener('click', async (event) => {
+        if (navigator.share) {
+            event.preventDefault();
+            try {
+                await navigator.share({
+                    title: 'Freund:innen einladen',
+                    url: link.href
+                });
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    console.error('Sharing failed:', error);
+                }
+            }
+        }
+    });
+});
+/* ------------------------------------------------ */
+

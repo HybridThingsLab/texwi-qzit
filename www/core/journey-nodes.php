@@ -695,7 +695,10 @@ function renderEnd(array $route, int $nodesMax): void
                                                . 'Diese Route noch einmal'
                                                . '</a></p>' . "\n";
     }
+  echo '<a class="button share text" href="/topics">';
+  echo 'Freund:innen einladen';
+  echo '</a>';
   echo '</main>' . "\n";
+  echo '<script src="/assets/js/ux.js"></script>';
 }
-
 /* ========================================================================= */
