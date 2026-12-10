@@ -300,8 +300,14 @@ p.colorbox.stats {
   background-position-y: 50%;
   background-size: auto 150px;
 }
-p.colorbox.stats.done {
+p.colorbox.stats.done.hits {
   background-image: url("/assets/svg/icon_hits-uibase.svg");
+}
+p.colorbox.stats.done.score {
+  background-image: url("/assets/svg/icon_score-uibase.svg");
+}
+p.colorbox.stats.done.time {
+  background-image: url("/assets/svg/icon_time-uibase.svg");
 }
 p.colorbox.stats span {
   display: block;
@@ -434,6 +440,7 @@ footer * { /* TMP */
   }
   p.colorbox.stats {
     background-size: auto;
+    background-position-x: 4%;
     padding-left: 5.5rem;
   }
   p.colorbox.stats span.num {

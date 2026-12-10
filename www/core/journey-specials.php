@@ -122,19 +122,19 @@ function showDashboard(): void {
       'correctPercentage' => $correctPercentage
   ];
 
-  echo '<p class="colorbox stats done">';
+  echo '<p class="colorbox stats done score">';
   echo '<span class="num">' . $stats['uniqueQuestions']  . '</span>';
   echo '<span class="description">verschiedene Fragen beantwortet</span>';
   echo '</p>';
 
-  echo '<p class="colorbox stats done">';
+  echo '<p class="colorbox stats done hits">';
   echo '<span class="num">' . $stats['correctPercentage']  . '&nbsp;% </span>';
   echo '<span class="description">davon waren richtig (';
   echo $stats['uniqueCorrect'];
   echo ' Fragen)</span>';
   echo '</p>';
 
-  echo '<p class="colorbox stats done">';
+  echo '<p class="colorbox stats done time">';
   echo '<span class="num">' . $stats['medianResponse']  . '</span>';
   echo '<span class="description">Sekunden durchschnittlich pro Frage</span>';
   echo '</p>';
