@@ -108,7 +108,7 @@ if (isset($_GET['users'])) {
 if (isset($_GET['journeys'])) {
 
     echo '<h1>PRINT A LIST OF ALL JOURNEYS</h1>';
-    $journeys = listAllJourneys();
+    $journeys = listJourneys();
 
     echo '<table id="table2sort">' . "\n";
     echo '<thead>';
