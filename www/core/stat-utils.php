@@ -579,24 +579,19 @@ function exportJourneysCSV(array $journeys): void {
     fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
     // CSV HEADER
     fputcsv($output, [
-        'JourneyHash',
-        'UserHash',
-        'RouteName',
-        'JourneyStart',
-        'JourneyEnd',
-        'Referrer',
-        'UTMParams',
-        'ResponseID',
-        'NodeID',
-        'QuestionID',
-        'Question',
-        'AnswerID',
-        'Answer',
-        'ResponseStart',
-        'ResponseEnd',
-        'ResponseTime',
-        'Fitness',
-        'TimeSincePrevious'
+        'user_id',
+        'journey_id',
+        'path_name',
+        'journey_started',
+        'journey_referrer',
+        'journey_completed',
+        'position',
+        'item_type',
+        'item_text',
+        'shown_at',
+        'answer_text',
+        'answered_at',
+        'is_correct'
     ], ';');
     // PREPARE JOURNEY QUERY ONCE
     $journeyQuery = $db->prepare("
@@ -611,6 +606,7 @@ function exportJourneysCSV(array $journeys): void {
         FROM _journeys J
         LEFT JOIN routes R ON R.RID = J.RouteID
         WHERE J.JourneyHash = ?
+
         AND J.RouteID != -1
         AND EXISTS (
             SELECT 1
@@ -629,24 +625,19 @@ function exportJourneysCSV(array $journeys): void {
         $responses = responsesPerJourney($jHash);
         foreach ($responses as $response) {
             fputcsv($output, [
-                $journey['JourneyHash'],
                 $journey['UserHash'],
+                $journey['JourneyHash'],
                 $journey['RouteName'],
                 $journey['StartTime'],
-                $journey['EndTime'],
                 $journey['Referrer'],
-                $journey['UTMParams'],
-                $response['RID'],
-                $response['NodeID'],
-                $response['QuestionID'],
+                $journey['EndTime'] === null ? 'FALSCH' : 'WAHR',
+                (int)$response['NodeID'] + 1,
+                'question',
                 $response['question'],
-                $response['AnswerID'],
-                $response['answer'],
                 $response['StartTime'],
+                $response['answer'],
                 $response['EndTime'],
-                $response['responseTime'],
-                $response['fitness'],
-                $response['timeSincePrevious']
+                (int)$response['fitness'] === 100 ? 'WAHR' : 'FALSCH'
             ], ';');
 
         }
