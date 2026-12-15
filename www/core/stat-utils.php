@@ -562,6 +562,99 @@ function journeysPerRouteByReferrerTime(int $routeID, string $referrer): array {
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
+/* EXPORT SELECTED JOURNEYS AS CSV
+---------------------------------------------------------------------------- */
+function exportJourneysCSV(array $journeys): void {
+
+    global $db;
+
+    if (empty($journeys)) {
+        exit('No journeys selected.');
+    }
+    // PREPARE CSV DOWNLOAD
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="journeys-export.csv"');
+    $output = fopen('php://output', 'w');
+    // UTF-8 BOM for Excel
+    fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
+    // CSV HEADER
+    fputcsv($output, [
+        'JourneyHash',
+        'UserHash',
+        'RouteName',
+        'JourneyStart',
+        'JourneyEnd',
+        'Referrer',
+        'UTMParams',
+        'ResponseID',
+        'NodeID',
+        'QuestionID',
+        'Question',
+        'AnswerID',
+        'Answer',
+        'ResponseStart',
+        'ResponseEnd',
+        'ResponseTime',
+        'Fitness',
+        'TimeSincePrevious'
+    ], ';');
+    // PREPARE JOURNEY QUERY ONCE
+    $journeyQuery = $db->prepare("
+        SELECT
+            J.JourneyHash,
+            J.UserHash,
+            J.StartTime,
+            J.EndTime,
+            J.Referrer,
+            J.UTMParams,
+            R.RouteName
+        FROM _journeys J
+        LEFT JOIN routes R ON R.RID = J.RouteID
+        WHERE J.JourneyHash = ?
+        AND J.RouteID != -1
+        AND EXISTS (
+            SELECT 1
+            FROM _responses RES
+            WHERE RES.JourneyHash = J.JourneyHash
+        )
+    ");
+    foreach ($journeys as $jHash) {
+        $journeyQuery->execute([$jHash]);
+        $journey = $journeyQuery->fetch(PDO::FETCH_ASSOC);
+
+        if (!$journey) {
+            continue;
+        }
+        // GET ALL RESPONSES FOR THIS JOURNEY
+        $responses = responsesPerJourney($jHash);
+        foreach ($responses as $response) {
+            fputcsv($output, [
+                $journey['JourneyHash'],
+                $journey['UserHash'],
+                $journey['RouteName'],
+                $journey['StartTime'],
+                $journey['EndTime'],
+                $journey['Referrer'],
+                $journey['UTMParams'],
+                $response['RID'],
+                $response['NodeID'],
+                $response['QuestionID'],
+                $response['question'],
+                $response['AnswerID'],
+                $response['answer'],
+                $response['StartTime'],
+                $response['EndTime'],
+                $response['responseTime'],
+                $response['fitness'],
+                $response['timeSincePrevious']
+            ], ';');
+
+        }
+    }
+    fclose($output);
+    exit;
+}
+
 /*
 ---------------------------------------------------------------------------- */
 /* ========================================================================= */

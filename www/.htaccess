@@ -46,6 +46,7 @@ RewriteRule ^a/([^/]+)/?$ index.php?special=question&qid=$1&wrong [L,QSA]
 RewriteRule ^show/dashboard/?$ index.php?special=dashboard [L,QSA]
 RewriteRule ^pin/?$ index.php?special=pinboard [L,QSA]
 RewriteRule ^show/([^/]+)/?$ index.php?special=page&page=$1 [L,QSA]
+RewriteRule ^export/csv/?$ stats.php?special=csv [L,QSA]
 
 # DOMAIN ROOT -> /index.php?route=index
 RewriteRule ^$ index.php?special=page&page=index [L,QSA]

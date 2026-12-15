@@ -21,6 +21,21 @@ require __DIR__ . '/core/stat-utils.php';
 ---------------------------------------------------------------------------- */
 require __DIR__ . '/core/auth.php';
 
+
+/* PRINT A LIST OF ALL USERS (ONLY IF WE HAVE DATA)
+---------------------------------------------------------------------------- */
+if (($_SERVER['REQUEST_METHOD'] === 'POST') && isset($_GET['special'])) {
+
+    $journeys = json_decode($_POST['journeys'] ?? '[]', true);
+    if (!is_array($journeys)) {
+        exit('Invalid journey selection.');
+    }
+    // ONLY ACCEPT STRING JOURNEY HASHES
+    $journeys = array_filter($journeys, 'is_string');
+    exportJourneysCSV($journeys);
+    exit;
+}
+
 /* ========================================================================= */
 /* HTML HEAD
 ============================================================================ */
@@ -108,20 +123,25 @@ if (isset($_GET['users'])) {
 if (isset($_GET['journeys'])) {
 
     echo '<h1>PRINT A LIST OF ALL JOURNEYS</h1>';
-    $journeys = listJourneys();
 
+    echo '<button type="button" id="exportCSV">
+           Ausgewählte journeys als CSV exportieren
+          </button>';
+
+    $journeys = listJourneys();
     echo '<table id="table2sort">' . "\n";
     echo '<thead>';
     echo '<tr>';
-    echo '<th onclick="sortTable(0)" class="sort">Journey ↕</th>';
-    echo '<th onclick="sortTable(1)" class="sort">Route Name ↕</th>';
-    echo '<th onclick="sortTable(2)" class="sort">User ↕</th>';
-    echo '<th onclick="sortTable(3)" class="sort">Date ↕</th>';
+    echo '<th><input type="checkbox" id="selectAll"></th>';
+    echo '<th onclick="sortTable(1)" class="sort">Journey ↕</th>';
+    echo '<th onclick="sortTable(2)" class="sort">Route Name ↕</th>';
+    echo '<th onclick="sortTable(3)" class="sort">User ↕</th>';
+    echo '<th onclick="sortTable(4)" class="sort">Date ↕</th>';
     echo '<th>Time</th>';
-    echo '<th onclick="sortTable(5)" class="sort">Duration ↕</th>';
-    echo '<th onclick="sortTable(6)" class="sort">Landing Page User ↕</th>';
-    echo '<th onclick="sortTable(7)" class="sort">Referrer ↕</th>';
-    echo '<th onclick="sortTable(8)" class="sort">URL Parameters ↕</th>';
+    echo '<th onclick="sortTable(6)" class="sort">Duration ↕</th>';
+    echo '<th onclick="sortTable(7)" class="sort">Landing Page User ↕</th>';
+    echo '<th onclick="sortTable(8)" class="sort">Referrer ↕</th>';
+    echo '<th onclick="sortTable(9)" class="sort">URL Parameters ↕</th>';
     echo '</tr>';
     echo '</thead>' . "\n";
     echo '<tbody>'  . "\n";
@@ -149,6 +169,11 @@ if (isset($_GET['journeys'])) {
          }
 
          echo '<tr id="' . $jHash . '">';
+         echo '<td>';
+         echo '<input type="checkbox" class="journeyCheckbox" value="'
+             . htmlspecialchars($jHash, ENT_QUOTES, 'UTF-8')
+             . '">';
+         echo '</td>';
          echo '<td class="limit jhash" '
                      . 'title="' . $jHash . '"'
                      . '>'
@@ -664,5 +689,36 @@ function groupRows(table, col) {
   });
 }
 </script>
+<script>
+// SELECT/DESELECT ALL JOURNEYS
+document.getElementById('selectAll').addEventListener('change', function() {
+    document.querySelectorAll('.journeyCheckbox').forEach(function(checkbox) {
+        checkbox.checked = this.checked;
+    }, this);
+});
+// EXPORT SELECTED JOURNEYS
+document.getElementById('exportCSV').addEventListener('click', function() {
+    const selected = [];
+    document.querySelectorAll('.journeyCheckbox:checked').forEach(function(checkbox) {
+        selected.push(checkbox.value);
+    });
+    if (selected.length === 0) {
+        alert('Please select at least one journey.');
+        return;
+    }
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '/export/csv';
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = 'journeys';
+    input.value = JSON.stringify(selected);
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+});
+</script>
+
 </body>
 </html>
